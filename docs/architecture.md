@@ -294,9 +294,11 @@ required, 4 user cancelled.
 - GitHub Actions CI: build and unit tests for net48 and net8; artifact publishing; release
   workflow that attaches the installer and portable ZIPs to a GitHub Release.
 - Versioning: SemVer. Tags `vX.Y.Z`. A changelog is kept in the release notes.
-- Code signing: no certificate is available now. The release pipeline reserves a signing
-  step (SignPath Foundation free signing for open-source projects); the repository is
-  private during development and becomes public at release.
+- Code signing: SignPath Foundation free signing for open-source projects, via the SignPath
+  GitHub Action. Signing is two-stage: the application binaries are signed first, the
+  installer is compiled from the signed binaries and then signed. The repository is
+  private during development and becomes public at release; the first public release is
+  unsigned and the SignPath application is filed after it. See `docs/signing.md`.
 
 ## 8. Out of scope for v1
 
@@ -313,6 +315,8 @@ required, 4 user cancelled.
 2. Modern .NET target: .NET 8 leaves support in November 2026; confirm whether to move to
    `net10.0-windows`.
 3. Win7/8 test coverage needs a VM matrix; not yet available.
-4. SignPath Foundation application (requires public repository) happens at release time.
+4. SignPath Foundation application (requires a public repository and an existing release)
+   is filed after the first release; the signing artifacts and workflow hooks are already
+   prepared in `docs/signing.md` and `.signpath/`.
 5. Placeholder translations need review by native speakers.
 6. Final icon artwork.

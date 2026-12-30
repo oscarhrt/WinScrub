@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SignPath artifact configuration "installer": the Inno Setup installer, built from
+  the already signed binaries. GitHub artifacts arrive zipped, hence the zip-file root.
+
+  The product name is Inno's AppName and the company name is Inno's AppPublisher.
+  Inno pads both to 60 characters, and SignPath compares them exactly (no wildcards),
+  so each restriction is the value followed by spaces up to 60 characters, written
+  as &#32; so no editor trims them. Its product version is padded to 50 characters
+  the same way, and a padded value cannot be passed as a parameter: SignPath trims
+  parameter values. The version restriction is on the signed binaries inside it
+  (binaries.xml) and is checked by the workflow.
+
+  Artifact name: WinScrub-<version>-<arch>-setup.exe, where arch is x64, x86 or
+  arm64. This file is the source of truth; paste it into the SignPath project when
+  it changes.
+-->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <zip-file>
+    <pe-file path="WinScrub-${version}-*-setup.exe" product-name="WinScrub&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;" company-name="OscarHRT&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;&#32;">
+      <authenticode-sign />
+    </pe-file>
+  </zip-file>
+</artifact-configuration>

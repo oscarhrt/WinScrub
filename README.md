@@ -134,6 +134,8 @@ Only the design documents exist today; the solution is created in milestone M1.
 - [Decisions](docs/decisions.md)
 - [Roadmap](docs/roadmap.md)
 - [Cleanup items draft](docs/cleanup-items.md)
+- [Code signing](docs/signing.md)
+- [Privacy policy](docs/PRIVACY.md)
 
 ## Building from source
 
@@ -145,6 +147,29 @@ installer, Inno Setup 6. The follow-up commands will be:
 dotnet build WinScrub.sln
 dotnet test WinScrub.sln
 ```
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org).
+
+The signed artifacts are the GUI executable (`WinScrub.exe`), the CLI executable
+(`cli.winscrub.exe`), and the per-architecture Inno Setup installers. Every release is built
+from this repository's source code in GitHub Actions on GitHub-hosted runners. Each
+signing request is approved by a team member before SignPath signs the artifact.
+
+- Committers and reviewers: [oscarhrt](https://github.com/oscarhrt)
+- Approvers: [oscarhrt](https://github.com/oscarhrt)
+
+The certificate is issued to SignPath Foundation, which is the publisher shown on the
+signed binaries. See [docs/PRIVACY.md](docs/PRIVACY.md) for the privacy policy.
+
+## Privacy
+
+WinScrub keeps its settings, history and logs on your computer. The update check contacts
+the GitHub Releases API, and optional anonymous telemetry is off by default and only sends
+data when you enable it and configure an endpoint. The full statement is in
+[docs/PRIVACY.md](docs/PRIVACY.md); the installer links to it.
 
 ## Contributing
 

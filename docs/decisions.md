@@ -104,3 +104,21 @@ Each entry records a decision taken during the planning interview.
   portable build.
 - D-045: The cleanup item list is not final. The current `Planning.txt` has 24 entries;
   `cleanup-items.md` drafts a complete list for user review before coding starts.
+
+## Code signing and privacy
+
+- D-046: Signing uses the free SignPath Foundation programme (MIT license, no proprietary
+  components, builds from GitHub Actions on GitHub-hosted runners). The certificate is
+  issued to SignPath Foundation. The first public release is unsigned; the application is
+  filed after that release exists and signing starts with the following release.
+- D-047: The signing team is the single maintainer `oscarhrt`, holding author, reviewer and
+  approver roles; MFA is enabled on GitHub and SignPath. Every signing request is approved
+  manually.
+- D-048: The startup update check stays and is disclosed in `PRIVACY.md`; the privacy policy
+  is the SignPath terms' privacy route (instead of the "no network transfers" declaration),
+  is linked from the README and must be shown by the installer with options to disable the
+  update check and telemetry.
+- D-049: Signing is two-stage (binaries first, then the installer built from the signed
+  binaries). The artifact configurations live in `.signpath/artifact-configurations/` and
+  restrict product name `WinScrub`, company `OscarHRT` and the release version; the release
+  workflow calls the composite action `.github/actions/signpath-sign`.
