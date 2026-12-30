@@ -1,0 +1,106 @@
+# WinScrub Decisions
+
+Status: draft planning baseline, 2026-12-30.
+Each entry records a decision taken during the planning interview.
+
+## Product and audience
+
+- D-001: WinScrub is a Windows disk cleanup utility for general users, released publicly.
+- D-002: Two front ends share one engine: WPF GUI and CLI. Both are part of v1.
+- D-003: UI and repository text are in English by default, with no emoji. The UI is
+  localized into 11 languages (see D-030).
+- D-004: No telemetry by default; optional anonymous feature counts, off unless enabled
+  and an endpoint is configured (see D-026).
+
+## Platform and stack
+
+- D-005: C# with WPF.
+- D-006: Dual target: .NET Framework 4.8 and .NET 8 (`net8.0-windows`). This is the way
+  to cover Windows 7 SP1 and 8.1 together with Windows 10 and 11.
+- D-007: OS support: Windows 7 SP1, 8.1, 10, 11; GUI and CLI. Architectures: x64, x86,
+  ARM64.
+- D-008: The GUI always requires administrator rights (manifest `requireAdministrator`).
+  The CLI runs as the invoking user and only asks to relaunch elevated when an item needs
+  administrator rights.
+- D-009: Inno Setup installer plus portable ZIP per architecture. The installer detects
+  and installs .NET Framework 4.8 when missing; the .NET 8 build is self-contained.
+- D-010: Third-party dependencies are limited to a few well-established libraries (for
+  example CommunityToolkit.Mvvm); use built-in JSON and networking where possible.
+- D-011: MIT license.
+- D-012: Repository workflow: direct commits to `main`.
+
+## Cleaning behaviour
+
+- D-013: Default flow: scan, show item sizes, user selects, clean. A one-click mode is
+  also available: scan safe items and clean after a single confirmation.
+- D-014: Only safe items are checked by default. Risk tiers: safe, caution, advanced.
+- D-015: Caution and advanced items need a secondary confirmation that explains the
+  impact.
+- D-016: Deletion is permanent. No undo, no quarantine folder.
+- D-017: A system restore point is attempted before every cleanup. If creation fails,
+  the GUI asks the user whether to continue.
+- D-018: Locked or in-use files are skipped and reported. Files that need a reboot are
+  reported, not scheduled for deletion.
+- D-019: A failure never aborts the run; the run continues and the summary aggregates
+  success, skipped and failed counts.
+- D-020: Scan and clean only the drives the user selects.
+- D-021: User-profile items (temp, thumbnails, browser caches, ...) cover the current
+  user only.
+- D-022: Custom cleanup folders are supported. They are maintained in settings and
+  scanned as their own safe item.
+- D-023: Cleanup items are declarative: a JSON manifest holds path templates, risk,
+  default selection and handler kind. New items of an existing handler kind need no code.
+- D-024: No scheduled or automatic cleaning; no tray icon or background agent.
+- D-025: Detailed summary after cleaning: totals, item breakdown, skipped and failed
+  files with reasons.
+
+## Item-specific choices
+
+- D-026: Outdated WinSxS files are cleaned by calling DISM component cleanup.
+- D-027: Windows Update cache: do not stop or restart services; delete what is not locked.
+- D-028: Recycle Bin: only the selected drives.
+- D-029: Web Cache and Cookies cover WinINET plus Chrome, Edge and Firefox caches of the
+  current user.
+- D-030: The Windows Defender item covers the scan cache and definition-file leftovers,
+  never the active definitions.
+
+## Data, logs and history
+
+- D-031: Settings, history and logs live in `%APPDATA%\WinScrub\` for an installed copy
+  and beside the executable for a portable copy (`WinScrub.config.json`).
+- D-032: History is an append-only JSONL file. Each run records date, mode, items, bytes,
+  success/skip/failure counts and the full path of every file handled. In-app history view
+  can browse, search and export.
+- D-033: History retention is configurable and keeps everything by default.
+- D-034: File logs with configurable level and directory, plus an in-app log viewer.
+- D-035: History stores the software/category name of every item (for example "Google
+  Chrome web cache") so the record says what software and what path was cleaned.
+
+## Updates and telemetry
+
+- D-036: Update check reads GitHub Releases of the public repository; it notifies and
+  links to the release, no self-installing.
+- D-037: Checked at startup at most once per 24 hours, and on demand.
+- D-038: Telemetry is optional and off by default; the first start asks once. It sends
+  only anonymous feature counts (item ids, mode, version, UI language) to a configurable
+  endpoint; no paths or identifiers. Empty endpoint means no upload.
+
+## Localization and branding
+
+- D-039: 11 languages: English, Simplified Chinese, Traditional Chinese, Japanese,
+  Korean, German, French, Spanish, Russian, Italian, Brazilian Portuguese.
+- D-040: `.resx` resources, compiled strongly typed. English is the source of truth;
+  other languages are placeholder machine translations marked `TODO review`.
+- D-041: Placeholder icon: a broom and a disk, simple line art.
+
+## Planning documents
+
+- D-042: Four local documents under `docs/`: `architecture.md`, `decisions.md`,
+  `roadmap.md`, `cleanup-items.md`. Not committed to GitHub yet.
+- D-043: Development order once the item list is confirmed: engine library, unit tests,
+  CLI, GUI, installer and release pipeline.
+- D-044: Release plan: safe items first as 0.x, the rest by 1.0. 1.0 requires all items,
+  GUI and CLI, 11 languages, net48 and net8, Windows 7/8/10/11 and installer plus
+  portable build.
+- D-045: The cleanup item list is not final. The current `Planning.txt` has 24 entries;
+  `cleanup-items.md` drafts a complete list for user review before coding starts.

@@ -1,0 +1,16 @@
+# Changelog
+
+All notable changes to WinScrub are documented in this file.
+
+The format follows Keep a Changelog; version numbers follow Semantic Versioning.
+
+## [Unreleased]
+
+### Added
+
+- Planning documents: architecture, decisions, roadmap, and the cleanup item draft.
+- Repository documentation: README, contributing guide, security policy, code of conduct,
+  and MIT license.
+
+Nothing has been released yet. The first 0.x release will cover the safe cleanup items;
+1.0 completes the full feature set described in the roadmap.

@@ -1,2 +1,158 @@
 # WinScrub
-A Windows disk cleanup utility for reclaiming space from caches, temporary files, logs, and other obsolete data.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Status: pre-release](https://img.shields.io/badge/status-pre--release-lightgrey.svg)](#status)
+[![Platform: Windows](https://img.shields.io/badge/platform-Windows%207%20%7C%208.1%20%7C%2010%20%7C%2011-blue.svg)](#platform-support)
+
+WinScrub is a Windows disk cleanup utility for reclaiming space from caches, temporary
+files, logs, dumps, and other obsolete data. It scans the drives you select, shows every
+cleanup category with its reclaimable size and risk level, and removes only the categories
+you choose.
+
+WinScrub has two front ends that share a single cleanup engine: a WPF desktop application
+and a command-line tool.
+
+## Status
+
+WinScrub is in early planning. There is no source code or release yet; this repository
+holds the design documents while development starts with the cleanup engine. See the
+[roadmap](docs/roadmap.md). Watch the repository or GitHub Releases for the first
+pre-release; safe cleanup items will ship as 0.x releases and the full feature set as 1.0.
+
+## Features (planned)
+
+- Broad coverage: temporary files, caches, logs, crash dumps, update leftovers, and more.
+  See the [cleanup items draft](docs/cleanup-items.md).
+- Safety first: three risk tiers (safe, caution, advanced), only safe items selected by
+  default, and a secondary confirmation for risky items.
+- A system restore point is attempted before every cleanup.
+- Scan, review, select, clean workflow, plus a one-click mode.
+- Detailed results after cleaning, file logs, and a history page showing the full path of
+  every cleaned file.
+- Custom cleanup folders maintained in settings.
+- 11 UI languages: English, Simplified Chinese, Traditional Chinese, Japanese, Korean,
+  German, French, Spanish, Russian, Italian, Brazilian Portuguese.
+- GUI and CLI with the same commands: scan, clean, list-items, history, config, update,
+  version, and help.
+- Update check against GitHub Releases.
+- Optional anonymous telemetry, off by default.
+
+## Platform support
+
+| Windows version | GUI | CLI |
+| --- | --- | --- |
+| Windows 7 SP1 | Planned | Planned |
+| Windows 8.1 | Planned | Planned |
+| Windows 10 | Planned | Planned |
+| Windows 11 | Planned | Planned |
+
+Architectures: x64, x86, and ARM64.
+
+WinScrub is built for two runtimes from one code base: .NET Framework 4.8 (which covers
+Windows 7 SP1 and Windows 8.1) and .NET 8 for the newer systems. The installer bundles the
+.NET Framework 4.8 offline installer when it is missing; the .NET 8 builds are
+self-contained.
+
+## Installation
+
+No release is available yet. Planned distribution:
+
+- Inno Setup installer per architecture.
+- Portable ZIP per architecture. Extract and run; settings and data stay beside the
+  executable.
+- Installed copies keep settings, history, and logs in `%APPDATA%\WinScrub\`.
+
+## Usage
+
+### GUI (planned)
+
+1. Start WinScrub. The GUI always runs elevated and shows a UAC prompt at startup.
+2. Choose the drives to scan. Disk capacity and free space are shown for the selection.
+3. Click Scan. Each category shows its name, description, reclaimable size, and risk badge.
+   Safe items are selected by default; "Select safe items" resets the selection.
+4. Review the total size, then click Clean. A confirmation dialog appears, and caution or
+   advanced items get a secondary confirmation that explains their impact.
+5. WinScrub attempts a restore point, cleans the selected items, and reports a detailed
+   summary: bytes freed, per-item breakdown, and skipped or failed files with reasons.
+6. The History page lists past runs. A run can be opened to browse or export the full path
+   of each handled file.
+
+A one-click mode switch runs a scan of the safe items and cleans them after a single
+confirmation.
+
+### CLI (planned)
+
+```text
+winscrub scan --drive C
+winscrub list-items
+winscrub clean --items windows-temp --drive C --yes
+winscrub history --limit 20
+winscrub config list
+winscrub update
+```
+
+`clean` only runs after `--yes`; without `--yes` it prints what would be cleaned and
+exits. Every command supports `--help`. The command reference lives in
+[docs/architecture.md](docs/architecture.md).
+
+## Safety
+
+- Risk tiers: safe (checked by default), caution (manual selection with warnings), and
+  advanced (high risk, secondary confirmation with explicit impact text).
+- A restore point is attempted before every cleanup. If creation fails, the GUI asks the
+  user whether to continue.
+- Deletion is permanent. There is no undo and no quarantine folder.
+- Locked or in-use files are skipped and reported. Files that require a reboot are
+  reported, not scheduled for deletion.
+- A failed file never aborts the run; the run continues and the summary aggregates the
+  succeeded, skipped, and failed counts.
+- Path checks ensure deletions stay inside each item's allowed root and never follow
+  reparse points outside it.
+- Only the drives the user selects are scanned and cleaned. User-profile items cover the
+  current user only.
+
+## Repository layout (planned)
+
+```text
+WinScrub.sln
+src/
+  WinScrub.Core/     cleanup engine and shared services  (netstandard2.0)
+  WinScrub.Cli/      command-line front end              (net48; net8.0)
+  WinScrub.Gui/      WPF front end                       (net48; net8.0-windows)
+tests/
+  WinScrub.Tests/    unit and integration tests          (net48; net8.0)
+installer/           Inno Setup script
+assets/              application icon and branding
+docs/                design documents
+```
+
+Only the design documents exist today; the solution is created in milestone M1.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Decisions](docs/decisions.md)
+- [Roadmap](docs/roadmap.md)
+- [Cleanup items draft](docs/cleanup-items.md)
+
+## Building from source
+
+WinScrub is not buildable yet. Once the solution exists, the build will need a Windows
+machine with a .NET SDK (8 or later), the .NET Framework 4.8 Developer Pack, and, for the
+installer, Inno Setup 6. The follow-up commands will be:
+
+```text
+dotnet build WinScrub.sln
+dotnet test WinScrub.sln
+```
+
+## Contributing
+
+Contributions are welcome once the source tree exists. Please read
+[CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and
+[SECURITY.md](SECURITY.md) first. Use the issue templates to report bugs or propose
+features.
+
+## License
+
+WinScrub is released under the [MIT License](LICENSE).

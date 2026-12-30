@@ -1,0 +1,57 @@
+name: Bug report
+description: Report a problem with WinScrub
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please do not include personal file paths or
+        screenshots that reveal private information unless needed.
+  - type: input
+    id: version
+    attributes:
+      label: WinScrub version
+      description: For example 0.1.0, or "no release yet" during planning.
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build
+      description: For example Windows 11 23H2, build 22631, x64.
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: A clear description of the bug, including the cleanup item involved.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open WinScrub
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and history
+      description: Paste relevant entries from the log or the history page.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: This report does not describe data deleted outside the selected cleanup items.
+          required: false

@@ -1,0 +1,36 @@
+# Build results
+bin/
+obj/
+out/
+
+# Visual Studio / Rider
+.vs/
+*.user
+*.suo
+.idea/
+
+# NuGet
+*.nupkg
+packages/
+*.snupkg
+project.assets.json
+*.nuget.props
+*.nuget.targets
+
+# Test results
+TestResults/
+coverage/
+
+# Installer output
+installer/Output/
+dist/
+
+# Local data (settings, history, logs, portable marker)
+WinScrub.config.json
+history.jsonl
+logs/
+
+# OS files
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
