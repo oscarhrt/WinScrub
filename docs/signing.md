@@ -135,6 +135,9 @@ M4 and is not committed yet.
 2. Apply at <https://signpath.org/apply> with the repository URL, license (MIT), the
    release and workflow links, the roles and the privacy policy. The form asks the
    maintainer for name, email and the consent fields; only the maintainer can complete it.
+   The answers to prepare are collected in
+   [signpath-application.md](signpath-application.md); the name and email are entered on
+   the form and are not stored in the public repository.
 3. Complete the SignPath portal setup above, then add `SIGNPATH_*` settings to GitHub.
 4. From the next release on, the release workflow signs the binaries and installer.
 

@@ -122,3 +122,7 @@ Each entry records a decision taken during the planning interview.
   binaries). The artifact configurations live in `.signpath/artifact-configurations/` and
   restrict product name `WinScrub`, company `OscarHRT` and the release version; the release
   workflow calls the composite action `.github/actions/signpath-sign`.
+- D-050: The SignPath application answers are kept in `docs/signpath-application.md`
+  (Category System Utilities, individual maintainer, GitHub Actions, discovery via
+  Microsoft Learn documentation). The maintainer's name and email are redacted in the
+  public repository and entered on the form directly.
