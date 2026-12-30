@@ -135,6 +135,7 @@ Only the design documents exist today; the solution is created in milestone M1.
 - [Roadmap](docs/roadmap.md)
 - [Cleanup items draft](docs/cleanup-items.md)
 - [Code signing](docs/signing.md)
+- [Funding](docs/funding.md)
 - [Privacy policy](docs/PRIVACY.md)
 
 ## Building from source
@@ -177,6 +178,16 @@ Contributions are welcome once the source tree exists. Please read
 [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and
 [SECURITY.md](SECURITY.md) first. Use the issue templates to report bugs or propose
 features.
+
+## Support
+
+WinScrub is free software under the MIT License. If you find it useful, you can support
+its development through [GitHub Sponsors](https://github.com/sponsors/oscarhrt) or
+[Buy Me a Coffee](https://buymeacoffee.com/oscarhrt).
+
+Support is a voluntary donation. It does not change the MIT license and does not buy any
+paid-only feature, priority support, or a promised feature or timeline. The same software
+is free for everyone. Setup notes are in [docs/funding.md](docs/funding.md).
 
 ## License
 

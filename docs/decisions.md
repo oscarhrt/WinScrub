@@ -126,3 +126,7 @@ Each entry records a decision taken during the planning interview.
   (Category System Utilities, individual maintainer, GitHub Actions, discovery via
   Microsoft Learn documentation). The maintainer's name and email are redacted in the
   public repository and entered on the form directly.
+- D-051: Funding uses GitHub Sponsors and Buy Me a Coffee (username `oscarhrt`). Donations
+  are voluntary and do not change the MIT license, add paid-only features, or promise a
+  feature or timeline; no paid memberships. Entered in `.github/FUNDING.yml`, the README
+  Support section, and the maintainer checklist in `docs/funding.md`.

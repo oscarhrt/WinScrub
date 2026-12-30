@@ -14,6 +14,8 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
 - Code signing preparation: SignPath Foundation policy and privacy policy, artifact
   configurations, the signing composite action, `docs/signing.md`, and the SignPath
   application draft `docs/signpath-application.md`.
+- Funding entries: GitHub Sponsors and Buy Me a Coffee links in `README.md`,
+  `.github/FUNDING.yml`, and the setup checklist in `docs/funding.md`.
 
 Nothing has been released yet. The first 0.x release will cover the safe cleanup items;
 1.0 completes the full feature set described in the roadmap.
