@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Status: pre-release](https://img.shields.io/badge/status-pre--release-lightgrey.svg)](#status)
 [![Platform: Windows](https://img.shields.io/badge/platform-Windows%207%20%7C%208.1%20%7C%2010%20%7C%2011-blue.svg)](#platform-support)
+[![Sponsor](https://img.shields.io/badge/%E2%9D%A4-Sponsor-ff69b4.svg)](#support)
 
 WinScrub is a Windows disk cleanup utility for reclaiming space from caches, temporary
 files, logs, dumps, and other obsolete data. It scans the drives you select, shows every
@@ -183,13 +184,17 @@ features.
 
 ## Support
 
-WinScrub is free software under the MIT License. If you find it useful, you can support
-its development through [GitHub Sponsors](https://github.com/sponsors/oscarhrt) or
-[Buy Me a Coffee](https://buymeacoffee.com/oscarhrt).
+WinScrub is free software under the MIT License. If you find it useful and want to
+support its development, the following channel is available:
+
+| Platform | Link | Notes |
+| --- | --- | --- |
+| 爱发电 (afdian) | [ifdian.net/a/oscarhrt](https://ifdian.net/a/oscarhrt) | One-time or monthly support (CNY) |
 
 Support is a voluntary donation. It does not change the MIT license and does not buy any
 paid-only feature, priority support, or a promised feature or timeline. The same software
-is free for everyone. Setup notes are in [docs/funding.md](docs/funding.md).
+is free for everyone, and sponsors are not listed or thanked unless they opt in. Setup
+notes and the maintainer checklist are in [docs/funding.md](docs/funding.md).
 
 ## License
 
