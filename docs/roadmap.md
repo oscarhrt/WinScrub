@@ -18,6 +18,14 @@ portable packages.
 | 0.x | Release with safe items only | Safe items clean correctly on the supported OS matrix |
 | 1.0 | All items, all features above | Full definition-of-done checklist below |
 
+## Progress
+
+- M0 complete: planning documents and the cleanup item list are settled.
+- M1 in progress: the cleanup item manifest schema v1 is implemented in WinScrub.Core
+  (all 38 items, strict loader and validation, English resources, unit tests, CI green).
+  Next: scanner and cleaner with path-safety checks, then handlers, settings, history,
+  logging and the restore point service.
+
 ## Definition of done for 1.0
 
 - Every confirmed cleanup item can be scanned and cleaned.
@@ -51,7 +59,8 @@ portable packages.
 
 ## Open items
 
-- Confirm the cleanup item list in `cleanup-items.md`.
+- Confirmed 2026-12-31: the cleanup item list in `cleanup-items.md` (all 38 items are in
+  the manifest).
 - Confirmed 2026-12-31: the modern target moves from `net8.0-windows` to
   `net10.0-windows` (net8 LTS support ends November 2026).
 - Plan the Windows 7/8 VM test matrix.
