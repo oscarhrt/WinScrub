@@ -131,3 +131,48 @@ Each entry records a decision taken during the planning interview.
   are voluntary and do not change the MIT license, add paid-only features, or promise a
   feature or timeline; no paid memberships. Entered in `.github/FUNDING.yml`, the README
   Support section, and the maintainer checklist in `docs/funding.md`.
+
+## Cleanup item manifest (v1)
+
+- D-052: The cleanup item manifest is the single source of truth for the item catalog.
+  `src/WinScrub.Core/Manifest/cleanup-items.json` is schema version 1, embedded in
+  WinScrub.Core as `WinScrub.Core.Manifest.cleanup-items.json`, and contains all 38 items
+  of `docs/cleanup-items.md`. Root shape: `{schemaVersion, items}`. Item fields: `id`
+  (lower-kebab, unique), `titleKey`, `descriptionKey`, `risk`, `defaultSelected`,
+  `requiresAdmin`, `handler`, optional `exclusiveGroup`, and `parameters`. The loader is
+  strict: unknown properties are rejected, `defaultSelected` is true only for `safe`
+  items, and every handler has its own parameter schema. Validation failures throw
+  `ManifestValidationException` with the full error list.
+- D-053: Handler parameter shapes. `files`: `locations[]` (`path`, optional `patterns`,
+  `excludePatterns`, `recursive` default true, `deleteRoot` default false), optional
+  `locator`. `dism`: `resetBase`. `appx` and `recycleBin`: empty. `browserCache`: `providers`
+  (`wininet`, `chrome`, `edge`, `firefox`) and `target` (`cache` or `cookies`). `customFolder`:
+  runtime-only from settings. `powercfg`: `action` (`turnOffHibernation`).
+- D-054: `exclusiveGroup` marks items whose scopes can overlap (browser, temp, minidump).
+  Members of a group may all be selected; the scanner deduplicates the counted bytes and
+  the cleaner deletes each path once.
+- D-055: Path templates accept only an allowlisted set of `%ENV%` variables
+  (`LOCALAPPDATA`, `APPDATA`, `WINDIR`, `SYSTEMDRIVE`, `PROGRAMDATA`, `TEMP`, `USERPROFILE`,
+  `PROGRAMFILES`, `PROGRAMFILES(X86)`, `PUBLIC`, `ALLUSERSPROFILE`). `..` segments and
+  rooted paths outside the templates are rejected. `*` wildcards are allowed in path
+  segments; `patterns`/`excludePatterns` are file-name globs. The `steam` locator resolves
+  the Steam root from the registry and rejects relative `..` escapes.
+- D-056: The hibernation file is handled by the dedicated `powercfg` handler with the fixed
+  action `turnOffHibernation` (`powercfg /hibernate off`). No arbitrary command strings in
+  the manifest; the action also disables Fast Startup.
+- D-057: Item strings live in the neutral `src/WinScrub.Core/Resources/Strings.resx`
+  (keys `Item.<id>.Title` and `Item.<id>.Description`, English for all 38 items; other
+  languages later). `Strings.Get` reads them; generated designer properties are kept in
+  sync by `tools/generate-item-resources.ps1` from `item-strings.csv`.
+- D-058: `requiresAdmin` is true for every item that touches a machine-wide location or a
+  system-owned service area; the CLI re-launches elevated only when a selected item needs
+  it (see D-008).
+- D-059: Vague path scopes were settled in the manifest: `dotnet-assembly-cache` covers
+  `%TEMP%\Temporary ASP.NET Files` only; `ts-lint-prettier-cache` covers
+  `%LOCALAPPDATA%\npm-cache\_npx`; `onedrive-cache` covers OneDrive `setup\logs`, `logs`, and
+  top-level `*.log` only (never synced files or the sync database); `sandbox-hyperv-cache`
+  covers `%LOCALAPPDATA%\Containers`; `wsl-docker-cache` covers `%LOCALAPPDATA%\Docker\log`
+  and excludes `*.vhdx`; `windows-old` is `%SYSTEMDRIVE%\Windows.old` with `deleteRoot`;
+  `app-installer-cache` and `windows-store-cache` use the exact Store package family names;
+  `steam-cache` uses the registry `steam` locator; `all-temp` covers `%TEMP%`, `%WINDIR%\Temp`
+  and `%WINDIR%\WinSxS\Temp`.

@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "terminal-server-cache",
+      "titleKey": "Item.terminal-server-cache.Title",
+      "descriptionKey": "Item.terminal-server-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\Microsoft\\Terminal Server Client\\Cache" }
+        ]
+      }
+    },
+    {
+      "id": "windows-update-cache",
+      "titleKey": "Item.windows-update-cache.Title",
+      "descriptionKey": "Item.windows-update-cache.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%WINDIR%\\SoftwareDistribution\\Download" }
+        ]
+      }
+    },
+    {
+      "id": "wininet-cache",
+      "titleKey": "Item.wininet-cache.Title",
+      "descriptionKey": "Item.wininet-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "browserCache",
+      "exclusiveGroup": "browser",
+      "parameters": {
+        "providers": ["wininet"],
+        "target": "cache"
+      }
+    },
+    {
+      "id": "cookies",
+      "titleKey": "Item.cookies.Title",
+      "descriptionKey": "Item.cookies.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": false,
+      "handler": "browserCache",
+      "exclusiveGroup": "browser",
+      "parameters": {
+        "providers": ["wininet", "chrome", "edge", "firefox"],
+        "target": "cookies"
+      }
+    },
+    {
+      "id": "thumbnail-cache",
+      "titleKey": "Item.thumbnail-cache.Title",
+      "descriptionKey": "Item.thumbnail-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          {
+            "path": "%LOCALAPPDATA%\\Microsoft\\Windows\\Explorer",
+            "patterns": ["thumbcache_*.db"],
+            "recursive": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "d3d-shader-cache",
+      "titleKey": "Item.d3d-shader-cache.Title",
+      "descriptionKey": "Item.d3d-shader-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\D3DSCache" }
+        ]
+      }
+    },
+    {
+      "id": "dotnet-assembly-cache",
+      "titleKey": "Item.dotnet-assembly-cache.Title",
+      "descriptionKey": "Item.dotnet-assembly-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "exclusiveGroup": "temp",
+      "parameters": {
+        "locations": [
+          { "path": "%TEMP%\\Temporary ASP.NET Files" }
+        ]
+      }
+    },
+    {
+      "id": "delivery-optimization-cache",
+      "titleKey": "Item.delivery-optimization-cache.Title",
+      "descriptionKey": "Item.delivery-optimization-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": true,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%WINDIR%\\ServiceProfiles\\NetworkService\\AppData\\Local\\Microsoft\\Windows\\DeliveryOptimization\\Cache" }
+        ]
+      }
+    },
+    {
+      "id": "winsxs-outdated",
+      "titleKey": "Item.winsxs-outdated.Title",
+      "descriptionKey": "Item.winsxs-outdated.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "dism",
+      "parameters": {
+        "resetBase": false
+      }
+    },
+    {
+      "id": "invalid-appx-packages",
+      "titleKey": "Item.invalid-appx-packages.Title",
+      "descriptionKey": "Item.invalid-appx-packages.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "appx",
+      "parameters": {}
+    },
+    {
+      "id": "windows-logs",
+      "titleKey": "Item.windows-logs.Title",
+      "descriptionKey": "Item.windows-logs.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%WINDIR%\\Logs" },
+          { "path": "%WINDIR%\\System32\\winevt\\Logs", "patterns": ["*.evtx"] }
+        ]
+      }
+    },
+    {
+      "id": "windows-error-reports",
+      "titleKey": "Item.windows-error-reports.Title",
+      "descriptionKey": "Item.windows-error-reports.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": true,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%PROGRAMDATA%\\Microsoft\\Windows\\WER\\ReportQueue" },
+          { "path": "%PROGRAMDATA%\\Microsoft\\Windows\\WER\\ReportArchive" },
+          { "path": "%LOCALAPPDATA%\\Microsoft\\Windows\\WER\\ReportQueue" },
+          { "path": "%LOCALAPPDATA%\\Microsoft\\Windows\\WER\\ReportArchive" }
+        ]
+      }
+    },
+    {
+      "id": "diagnostic-data",
+      "titleKey": "Item.diagnostic-data.Title",
+      "descriptionKey": "Item.diagnostic-data.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%PROGRAMDATA%\\Microsoft\\Diagnosis" }
+        ]
+      }
+    },
+    {
+      "id": "crash-dumps",
+      "titleKey": "Item.crash-dumps.Title",
+      "descriptionKey": "Item.crash-dumps.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": true,
+      "handler": "files",
+      "exclusiveGroup": "minidump",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\CrashDumps" },
+          { "path": "%WINDIR%\\Minidump", "patterns": ["*.dmp"] }
+        ]
+      }
+    },
+    {
+      "id": "windows-defender-scan",
+      "titleKey": "Item.windows-defender-scan.Title",
+      "descriptionKey": "Item.windows-defender-scan.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%PROGRAMDATA%\\Microsoft\\Windows Defender\\Scans\\History\\CacheManager" }
+        ]
+      }
+    },
+    {
+      "id": "winsxs-temp",
+      "titleKey": "Item.winsxs-temp.Title",
+      "descriptionKey": "Item.winsxs-temp.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": true,
+      "handler": "files",
+      "exclusiveGroup": "temp",
+      "parameters": {
+        "locations": [
+          { "path": "%WINDIR%\\WinSxS\\Temp" }
+        ]
+      }
+    },
+    {
+      "id": "windows-temp",
+      "titleKey": "Item.windows-temp.Title",
+      "descriptionKey": "Item.windows-temp.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": true,
+      "handler": "files",
+      "exclusiveGroup": "temp",
+      "parameters": {
+        "locations": [
+          { "path": "%WINDIR%\\Temp" }
+        ]
+      }
+    },
+    {
+      "id": "system-dump",
+      "titleKey": "Item.system-dump.Title",
+      "descriptionKey": "Item.system-dump.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "files",
+      "exclusiveGroup": "minidump",
+      "parameters": {
+        "locations": [
+          { "path": "%WINDIR%", "patterns": ["MEMORY.DMP"], "recursive": false },
+          { "path": "%WINDIR%\\Minidump", "patterns": ["*.dmp"] }
+        ]
+      }
+    },
+    {
+      "id": "recycle-bin",
+      "titleKey": "Item.recycle-bin.Title",
+      "descriptionKey": "Item.recycle-bin.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "recycleBin",
+      "parameters": {}
+    },
+    {
+      "id": "all-temp",
+      "titleKey": "Item.all-temp.Title",
+      "descriptionKey": "Item.all-temp.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": true,
+      "handler": "files",
+      "exclusiveGroup": "temp",
+      "parameters": {
+        "locations": [
+          { "path": "%TEMP%" },
+          { "path": "%WINDIR%\\Temp" },
+          { "path": "%WINDIR%\\WinSxS\\Temp" }
+        ]
+      }
+    },
+    {
+      "id": "prefetch",
+      "titleKey": "Item.prefetch.Title",
+      "descriptionKey": "Item.prefetch.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": true,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%WINDIR%\\Prefetch", "patterns": ["*.pf"] }
+        ]
+      }
+    },
+    {
+      "id": "nuget-cache",
+      "titleKey": "Item.nuget-cache.Title",
+      "descriptionKey": "Item.nuget-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\NuGet\\v3-cache" },
+          { "path": "%LOCALAPPDATA%\\NuGet\\plugins-cache" }
+        ]
+      }
+    },
+    {
+      "id": "maven-gradle-cache",
+      "titleKey": "Item.maven-gradle-cache.Title",
+      "descriptionKey": "Item.maven-gradle-cache.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%USERPROFILE%\\.m2\\repository" },
+          { "path": "%USERPROFILE%\\.gradle\\caches" }
+        ]
+      }
+    },
+    {
+      "id": "ts-lint-prettier-cache",
+      "titleKey": "Item.ts-lint-prettier-cache.Title",
+      "descriptionKey": "Item.ts-lint-prettier-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\npm-cache\\_npx" }
+        ]
+      }
+    },
+    {
+      "id": "steam-cache",
+      "titleKey": "Item.steam-cache.Title",
+      "descriptionKey": "Item.steam-cache.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "files",
+      "parameters": {
+        "locator": "steam",
+        "locations": [
+          { "path": "appcache" },
+          { "path": "steamapps\\shadercache" },
+          { "path": "steamapps\\downloading" }
+        ]
+      }
+    },
+    {
+      "id": "directx-shader-cache",
+      "titleKey": "Item.directx-shader-cache.Title",
+      "descriptionKey": "Item.directx-shader-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\Microsoft\\DirectX Shader Cache" }
+        ]
+      }
+    },
+    {
+      "id": "onedrive-cache",
+      "titleKey": "Item.onedrive-cache.Title",
+      "descriptionKey": "Item.onedrive-cache.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\Microsoft\\OneDrive\\setup\\logs" },
+          { "path": "%LOCALAPPDATA%\\Microsoft\\OneDrive\\logs" },
+          {
+            "path": "%LOCALAPPDATA%\\Microsoft\\OneDrive",
+            "patterns": ["*.log"],
+            "recursive": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "app-installer-cache",
+      "titleKey": "Item.app-installer-cache.Title",
+      "descriptionKey": "Item.app-installer-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\Packages\\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\\LocalCache" },
+          { "path": "%LOCALAPPDATA%\\Packages\\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\\TempState" }
+        ]
+      }
+    },
+    {
+      "id": "sandbox-hyperv-cache",
+      "titleKey": "Item.sandbox-hyperv-cache.Title",
+      "descriptionKey": "Item.sandbox-hyperv-cache.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\Containers" }
+        ]
+      }
+    },
+    {
+      "id": "wsl-docker-cache",
+      "titleKey": "Item.wsl-docker-cache.Title",
+      "descriptionKey": "Item.wsl-docker-cache.Description",
+      "risk": "advanced",
+      "defaultSelected": false,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\Docker\\log", "excludePatterns": ["*.vhdx"] }
+        ]
+      }
+    },
+    {
+      "id": "browser-cache",
+      "titleKey": "Item.browser-cache.Title",
+      "descriptionKey": "Item.browser-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "browserCache",
+      "exclusiveGroup": "browser",
+      "parameters": {
+        "providers": ["chrome", "edge", "firefox"],
+        "target": "cache"
+      }
+    },
+    {
+      "id": "font-cache",
+      "titleKey": "Item.font-cache.Title",
+      "descriptionKey": "Item.font-cache.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%WINDIR%\\ServiceProfiles\\LocalService\\AppData\\Local\\FontCache" }
+        ]
+      }
+    },
+    {
+      "id": "office-wps-cache",
+      "titleKey": "Item.office-wps-cache.Title",
+      "descriptionKey": "Item.office-wps-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\Microsoft\\Office\\16.0\\OfficeFileCache" },
+          { "path": "%LOCALAPPDATA%\\Microsoft\\Office\\16.0\\Wef" },
+          { "path": "%LOCALAPPDATA%\\Microsoft\\Office\\16.0\\WefCache" },
+          {
+            "path": "%APPDATA%\\Microsoft\\Office\\Recent",
+            "patterns": ["*.url", "*.lnk"],
+            "recursive": false
+          },
+          { "path": "%APPDATA%\\Kingsoft\\office6\\log" }
+        ]
+      }
+    },
+    {
+      "id": "pip-cache",
+      "titleKey": "Item.pip-cache.Title",
+      "descriptionKey": "Item.pip-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\pip\\cache" }
+        ]
+      }
+    },
+    {
+      "id": "npm-yarn-pnpm-cache",
+      "titleKey": "Item.npm-yarn-pnpm-cache.Title",
+      "descriptionKey": "Item.npm-yarn-pnpm-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\npm-cache\\_cacache" },
+          { "path": "%LOCALAPPDATA%\\Yarn\\Cache" },
+          { "path": "%LOCALAPPDATA%\\pnpm\\store" }
+        ]
+      }
+    },
+    {
+      "id": "windows-old",
+      "titleKey": "Item.windows-old.Title",
+      "descriptionKey": "Item.windows-old.Description",
+      "risk": "advanced",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%SYSTEMDRIVE%\\Windows.old", "deleteRoot": true }
+        ]
+      }
+    },
+    {
+      "id": "hibernation-file",
+      "titleKey": "Item.hibernation-file.Title",
+      "descriptionKey": "Item.hibernation-file.Description",
+      "risk": "advanced",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "powercfg",
+      "parameters": {
+        "action": "turnOffHibernation"
+      }
+    },
+    {
+      "id": "windows-store-cache",
+      "titleKey": "Item.windows-store-cache.Title",
+      "descriptionKey": "Item.windows-store-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\LocalCache" },
+          { "path": "%LOCALAPPDATA%\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\TempState" }
+        ]
+      }
+    }
+  ]
+}

@@ -14,10 +14,11 @@ and a command-line tool.
 
 ## Status
 
-WinScrub is in early planning. There is no source code or release yet; this repository
-holds the design documents while development starts with the cleanup engine. See the
-[roadmap](docs/roadmap.md). Watch the repository or GitHub Releases for the first
-pre-release; safe cleanup items will ship as 0.x releases and the full feature set as 1.0.
+WinScrub is in early development. The design documents and the cleanup item manifest
+(`WinScrub.Core`) exist; there is no release yet. Development starts with the cleanup
+engine. See the [roadmap](docs/roadmap.md). Watch the repository or GitHub Releases for
+the first pre-release; safe cleanup items will ship as 0.x releases and the full feature
+set as 1.0.
 
 ## Features (planned)
 

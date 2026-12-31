@@ -59,25 +59,30 @@ interfaces (`IPlatform`, `IRestorePointService`) so tests can substitute fakes.
 
 ### 3.1 Declarative cleanup item manifest
 
-Cleanup items are data, not code. `cleanup-items.json` ships as an embedded resource in
-WinScrub.Core and defines every item:
+Cleanup items are data, not code. `src/WinScrub.Core/Manifest/cleanup-items.json` ships as
+an embedded resource in WinScrub.Core (logical name
+`WinScrub.Core.Manifest.cleanup-items.json`) and defines every item. Schema version 1 has
+the root shape `{schemaVersion, items}` and these item fields:
 
 | Field | Meaning |
 | --- | --- |
-| `id` | Stable machine identifier, lower-kebab-case |
-| `titleKey`, `descriptionKey` | Resource keys in the `.resx` localization files |
+| `id` | Stable machine identifier, lower-kebab-case, unique |
+| `titleKey`, `descriptionKey` | Resource keys in the `.resx` localization files (`Item.<id>.Title` / `.Description`) |
 | `risk` | `safe`, `caution` or `advanced` |
 | `defaultSelected` | True only for safe items |
 | `requiresAdmin` | Whether the scan or clean needs elevation |
-| `handler` | Built-in handler kind, for example `files`, `dism`, `recycleBin`, `appx`, `browserCache` |
+| `handler` | Built-in handler kind: `files`, `dism`, `recycleBin`, `appx`, `browserCache`, `powercfg` |
+| `exclusiveGroup` | Optional overlap marker (`browser`, `temp`, `minidump`) so the UI can show the overlap and the scan can dedupe deterministically |
 | `parameters` | Handler-specific data: path templates, file patterns, exclusions |
 
 Adding a new item that fits an existing handler is a manifest plus translation change; no
 code change is required. Handlers that need system APIs (DISM, recycle bin, AppX) are
 implemented once in Core.
 
-The manifest is validated at startup (unique ids, known handler kinds, known risk values)
-and a unit test guards the schema and translation completeness.
+The manifest is validated at startup by `ManifestLoader` (schema version, unique ids, known
+handler kinds, known risk values, handler-specific parameter schemas) and throws
+`ManifestValidationException` with the full error list. A unit test guards the schema and
+translation completeness. The manifest embeds all 38 items of `docs/cleanup-items.md`.
 
 ### 3.2 Scan
 
@@ -124,6 +129,7 @@ Special handlers:
 | `recycleBin` | Recycle Bin | `SHQueryRecycleBin` / `SHEmptyRecycleBin` limited to the selected drives |
 | `browserCache` | Web Cache, Cookies | WinINET caches plus Chrome, Edge and Firefox profile caches for the current user |
 | `appx` | Invalid App Packages | AppX cmdlets; only packages that are no longer registered are eligible |
+| `powercfg` | Hibernation File | Fixed action `turnOffHibernation`: runs `powercfg /hibernate off`, capturing output; also disables Fast Startup |
 | `customFolder` | User-defined folders | Paths from settings; treated as their own safe item |
 
 Item-specific decisions already taken:

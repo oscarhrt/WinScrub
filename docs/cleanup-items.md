@@ -1,6 +1,8 @@
 # WinScrub Cleanup Items Draft
 
-Status: draft for user review, 2026-12-30.
+Status: all 38 items are implemented in `src/WinScrub.Core/Manifest/cleanup-items.json`
+(schema version 1). The paths below are aligned with that manifest, which is the single
+source of truth.
 Source: `Planning.txt` (updated, 33 entries) plus suggested additions marked `[proposed]`.
 
 This file is the working list for review before coding starts. Risk levels follow the
@@ -22,7 +24,7 @@ Each row lists the item id, the display name, risk, default selection, handler, 
 | `cookies` | Cookies | caution | no | browserCache | WinINET `INetCookies`, Chrome, Edge, Firefox cookie stores | Signs the user out of sites; caution per user decision (2026-12-31) |
 | `thumbnail-cache` | Thumbnail Cache | safe | yes | files | `%LOCALAPPDATA%\Microsoft\Windows\Explorer\thumbcache_*.db` | Current user |
 | `d3d-shader-cache` | D3D Shader Cache | safe | yes | files | `%LOCALAPPDATA%\D3DSCache` | Shader cache; games rebuild it |
-| `dotnet-assembly-cache` | .NET Assembly Cache | safe | yes | files | `%TEMP%\Temporary ASP.NET Files`, `%LOCALAPPDATA%\Microsoft\dotnet\` caches | Current user; does not touch the GAC or installed frameworks |
+| `dotnet-assembly-cache` | .NET Assembly Cache | safe | yes | files | `%TEMP%\Temporary ASP.NET Files` | Current user; does not touch the GAC, installed frameworks, or the .NET runtime directory |
 | `delivery-optimization-cache` | Delivery Optimization Cache | safe | yes | files | `%WINDIR%\ServiceProfiles\NetworkService\AppData\Local\Microsoft\Windows\DeliveryOptimization\Cache` | System drive only; needs admin |
 | `winsxs-outdated` | Outdated WinSxS Files | caution | no | dism | `DISM /Online /Cleanup-Image /StartComponentCleanup` | Slow; no `/ResetBase` unless the user opts in in the confirmation dialog |
 | `invalid-appx-packages` | Invalid App Packages | caution | no | appx | AppX packages that are no longer registered | Never touches registered packages |
@@ -35,17 +37,17 @@ Each row lists the item id, the display name, risk, default selection, handler, 
 | `windows-temp` | System Temporary Files | safe | yes | files | `%WINDIR%\Temp` | System drive only; admin; locked files skipped |
 | `system-dump` | System Dump Files | caution | no | files | `%WINDIR%\MEMORY.DMP`, `%WINDIR%\Minidump` | Warns the user; `MEMORY.DMP` can be large |
 | `recycle-bin` | Recycle Bin | safe | yes | recycleBin | Windows Recycle Bin, selected drives only | Empties the Windows Recycle Bin; permanent |
-| `all-temp` | All Temporary Files | safe | yes | files | Current user `%TEMP%` (+ system temp items above) | Current user only; deduplicates against specific items |
+| `all-temp` | All Temporary Files | safe | yes | files | `%TEMP%`, `%WINDIR%\Temp`, `%WINDIR%\WinSxS\Temp` | Deduplicates against windows-temp, winsxs-temp and dotnet-assembly-cache |
 | `prefetch` | Prefetch Files | safe | yes | files | `%WINDIR%\Prefetch` | Rebuilt by Windows; can slow first launches |
 | `nuget-cache` | NuGet Cache | safe | yes | files | `%LOCALAPPDATA%\NuGet\v3-cache`, `%LOCALAPPDATA%\NuGet\plugins-cache` | HTTP/plugin cache; keeps the global packages folder unless the user opts in |
 | `maven-gradle-cache` | Maven / Gradle Cache | caution | no | files | `<user>\.m2\repository`, `<user>\.gradle\caches` | Re-downloads on next build; warn |
-| `ts-lint-prettier-cache` | TypeScript / ESLint / Prettier Cache | safe | yes | files | npm/npx `_cacache` entries for these tools, project `.eslintcache` not touched | Only tool caches, never project files |
-| `steam-cache` | Steam Cache | caution | no | files | Steam `appcache`, `shadercache`, `steamapps\downloading` | Locates the Steam library from the registry; downloaded games unaffected |
+| `ts-lint-prettier-cache` | TypeScript / ESLint / Prettier Cache | safe | yes | files | `%LOCALAPPDATA%\npm-cache\_npx` | Only the npx cache; project `.eslintcache` and other caches are not touched |
+| `steam-cache` | Steam Cache | caution | no | files | Steam root from the registry: `appcache`, `steamapps\shadercache`, `steamapps\downloading` | Locates the Steam library from the registry; downloaded games unaffected |
 | `directx-shader-cache` | DirectX Shader Cache | safe | yes | files | `%LOCALAPPDATA%\Microsoft\DirectX Shader Cache` | Distinct directory from D3D Shader Cache; both can be listed |
-| `onedrive-cache` | OneDrive Cache | caution | no | files | OneDrive `setup\logs`, `*.log`, thumbnails/cache under `%LOCALAPPDATA%\Microsoft\OneDrive` | Never touches synced files or the sync database |
-| `app-installer-cache` | App Installer / MSIX Cache | safe | yes | files | `%LOCALAPPDATA%\Packages\Microsoft.DesktopAppInstaller_*\LocalCache`, installer temp files | Current user |
-| `sandbox-hyperv-cache` | Windows Sandbox / Hyper-V Cache | caution | no | files | Hyper-V swap file, snapshot caches, sandbox temp state | Verify VM state before delete; no running VM is touched |
-| `wsl-docker-cache` | WSL / Docker Cache | advanced | no | files | WSL local-state caches; Docker cache directories | Never deletes ext4.vhdx or named volumes; explicit impact text required |
+| `onedrive-cache` | OneDrive Cache | caution | no | files | OneDrive `setup\logs`, `logs`, top-level `*.log` under `%LOCALAPPDATA%\Microsoft\OneDrive` | Never touches synced files, thumbnails, or the sync database |
+| `app-installer-cache` | App Installer / MSIX Cache | safe | yes | files | `%LOCALAPPDATA%\Packages\Microsoft.DesktopAppInstaller_8wekyb3d8bbwe\LocalCache` and `TempState` | Current user; exact Store package family name |
+| `sandbox-hyperv-cache` | Windows Sandbox / Hyper-V Cache | caution | no | files | `%LOCALAPPDATA%\Containers` | Sandbox container state only; no running VM is touched |
+| `wsl-docker-cache` | WSL / Docker Cache | advanced | no | files | `%LOCALAPPDATA%\Docker\log`, excluding `*.vhdx` | Never deletes ext4.vhdx or named volumes; explicit impact text required |
 | `browser-cache` | Browser Cache | safe | yes | browserCache | Chrome, Edge, Firefox caches for current user | Overlaps with `wininet-cache`; deduplicates counted bytes |
 | `font-cache` | Font Cache | caution | no | files | `%WINDIR%\ServiceProfiles\LocalService\AppData\Local\FontCache` | Rebuilt on reboot; admin; can affect fonts until rebuilt |
 | `office-wps-cache` | Office / WPS Cache | safe | yes | files | Office and WPS local caches, recent-file cache, temporary autosave leftovers | Never touches documents |
@@ -56,21 +58,22 @@ Each row lists the item id, the display name, risk, default selection, handler, 
 | --- | --- | --- | --- | --- |
 | `pip-cache` | pip Cache | safe | files | `%LOCALAPPDATA%\pip\cache`; re-downloads on demand |
 | `npm-yarn-pnpm-cache` | npm / Yarn / pnpm Cache | safe | files | npm `_cacache`, Yarn and pnpm stores; only stores, never global `node_modules` of projects |
-| `windows-old` | Previous Windows Installation | advanced | files | `%WINDIR%\..\Windows.old`; removes rollback ability; admin; explicit confirmation |
-| `hibernation-file` | Hibernation File | advanced | special | `hiberfil.sys`; requires disabling hibernation (`powercfg /hibernate off`), which also removes Fast Startup |
+| `windows-old` | Previous Windows Installation | advanced | files | `%SYSTEMDRIVE%\Windows.old` (whole folder); removes rollback ability; admin; explicit confirmation |
+| `hibernation-file` | Hibernation File | advanced | special | `hiberfil.sys`; handled by the dedicated `powercfg` handler (`turnOffHibernation`), which also removes Fast Startup |
 | `windows-store-cache` | Microsoft Store Cache | safe | files | Store app cache directories under `%LOCALAPPDATA%\Packages\Microsoft.WindowsStore_*` |
 
-## Items needing a decision
+## Resolved items (2026-12-31)
 
-- `cookies`: decided caution (2026-12-31): cleaning cookies signs the user out of
-  websites. Off by default, manual selection with warning.
+- `cookies`: decided caution: cleaning cookies signs the user out of websites. Off by
+  default, manual selection with warning.
 - `prefetch`: no user impact on modern Windows; keep safe.
-- `nuget-cache`, `maven-gradle-cache`, `steam-cache`, `onedrive-cache`: path and scope
-  details above are proposals; confirm the exact directories and whether they should be
-  safe or caution.
-- `wsl-docker-cache`: risk of breaking a distribution if done loosely; propose to allow
-  only a narrow set of cache directories and mark advanced. Confirm the exact scope.
-- `font-cache`, `sandbox-hyperv-cache`: confirm that system services may rebuild them.
+- `nuget-cache`, `maven-gradle-cache`, `steam-cache`, `onedrive-cache`: exact directories
+  and risk levels are settled in the manifest (see D-059). `nuget-cache` is safe;
+  `maven-gradle-cache`, `steam-cache` and `onedrive-cache` are caution.
+- `wsl-docker-cache`: risk of breaking a distribution if done loosely; scope is narrowed to
+  `%LOCALAPPDATA%\Docker\log` excluding `*.vhdx`, risk advanced.
+- `font-cache`, `sandbox-hyperv-cache`: caution; Windows rebuilds both (reboot for font
+  cache); the sandbox covers `%LOCALAPPDATA%\Containers` only.
 
 ## Overlap and deduplication rules
 
