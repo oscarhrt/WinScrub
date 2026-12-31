@@ -11,7 +11,7 @@ portable packages.
 | Milestone | Content | Exit criteria |
 | --- | --- | --- |
 | M0 Planning | Interview decisions, architecture, roadmap, cleanup item draft | This document set reviewed by the user; item list confirmed |
-| M1 Engine | WinScrub.Core: manifest schema, scanner, cleaner, handlers, safety checks, settings, history, logging, restore point service | Unit tests green on net48 and net8; manifest validation test; path safety tests |
+| M1 Engine | WinScrub.Core: manifest schema, scanner, cleaner, handlers, safety checks, settings, history, logging, restore point service | Unit tests green on net48 and net10; manifest validation test; path safety tests |
 | M2 CLI | `scan`, `clean`, `list-items`, `history`, `config`, `update`, `version`, `help`; JSON output; `--yes` requirement | CLI usable end to end on a test machine; exit codes documented |
 | M3 GUI | WPF shell, Cleaner page, History page, Settings page, About page, dialogs, one-click mode, themes, 11 languages | Manual smoke test on Windows 10/11; screenshot review; keyboard navigation works |
 | M4 Packaging | Inno Setup installer (x64/x86/ARM64), portable ZIP, .NET Framework 4.8 bootstrap, GitHub Actions CI and release workflow, SignPath signing step | Installer and portable builds produced by CI; install/clean/uninstall verified in VMs; signing hook and artifact configurations validated in a dry run |
@@ -23,7 +23,7 @@ portable packages.
 - Every confirmed cleanup item can be scanned and cleaned.
 - GUI and CLI both work.
 - 11 languages compiled; every language file has the English key set.
-- Dual-target builds (net48 and net8) pass tests in CI.
+- Dual-target builds (net48 and net10) pass tests in CI.
 - Windows 7 SP1, 8.1, 10 and 11 verified in VMs for GUI and CLI (one architecture minimum,
   with x64 the primary target).
 - Installer and portable ZIP available for x64, x86, ARM64.
@@ -52,8 +52,8 @@ portable packages.
 ## Open items
 
 - Confirm the cleanup item list in `cleanup-items.md`.
-- Decide whether the modern target moves from `net8.0-windows` to `net10.0-windows`
-  (net8 LTS support ends November 2026).
+- Confirmed 2026-12-31: the modern target moves from `net8.0-windows` to
+  `net10.0-windows` (net8 LTS support ends November 2026).
 - Plan the Windows 7/8 VM test matrix.
 - Review placeholder translations with native speakers.
 - Replace the placeholder icon when final artwork is supplied.

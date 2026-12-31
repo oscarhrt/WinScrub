@@ -49,8 +49,8 @@ pre-release; safe cleanup items will ship as 0.x releases and the full feature s
 Architectures: x64, x86, and ARM64.
 
 WinScrub is built for two runtimes from one code base: .NET Framework 4.8 (which covers
-Windows 7 SP1 and Windows 8.1) and .NET 8 for the newer systems. The installer bundles the
-.NET Framework 4.8 offline installer when it is missing; the .NET 8 builds are
+Windows 7 SP1 and Windows 8.1) and .NET 10 for the newer systems. The installer bundles the
+.NET Framework 4.8 offline installer when it is missing; the .NET 10 builds are
 self-contained.
 
 ## Installation
@@ -117,16 +117,17 @@ exits. Every command supports `--help`. The command reference lives in
 WinScrub.sln
 src/
   WinScrub.Core/     cleanup engine and shared services  (netstandard2.0)
-  WinScrub.Cli/      command-line front end              (net48; net8.0)
-  WinScrub.Gui/      WPF front end                       (net48; net8.0-windows)
+  WinScrub.Cli/      command-line front end              (net48; net10.0)
+  WinScrub.Gui/      WPF front end                       (net48; net10.0-windows)
 tests/
-  WinScrub.Tests/    unit and integration tests          (net48; net8.0)
+  WinScrub.Tests/    unit and integration tests          (net48; net10.0)
 installer/           Inno Setup script
 assets/              application icon and branding
 docs/                design documents
 ```
 
-Only the design documents exist today; the solution is created in milestone M1.
+The skeleton (solution, projects, CI workflow) exists; the cleanup engine is implemented in
+milestone M1 (see the roadmap).
 
 ## Documentation
 
@@ -140,9 +141,9 @@ Only the design documents exist today; the solution is created in milestone M1.
 
 ## Building from source
 
-WinScrub is not buildable yet. Once the solution exists, the build will need a Windows
-machine with a .NET SDK (8 or later), the .NET Framework 4.8 Developer Pack, and, for the
-installer, Inno Setup 6. The follow-up commands will be:
+WinScrub is a skeleton at present: it builds and the test project runs, but no cleanup
+engine exists yet. Building needs a Windows machine with a .NET SDK (10 or later), the .NET
+Framework 4.8 Developer Pack, and, for the installer, Inno Setup 6. The commands are:
 
 ```text
 dotnet build WinScrub.sln

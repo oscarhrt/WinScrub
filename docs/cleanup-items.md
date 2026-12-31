@@ -19,7 +19,7 @@ Each row lists the item id, the display name, risk, default selection, handler, 
 | `terminal-server-cache` | Terminal Server Client Cache | safe | yes | files | `%LOCALAPPDATA%\Microsoft\Terminal Server Client\Cache` | RDP bitmap cache; rebuilt on next connection |
 | `windows-update-cache` | Windows Update Cache | caution | no | files | `%WINDIR%\SoftwareDistribution\Download` | System drive only; no service stop; locked files skipped |
 | `wininet-cache` | Web Cache (Internet Cache) | safe | yes | browserCache | WinINET `INetCache` for current user | Windows system web cache; part of Browser Cache (see below) |
-| `cookies` | Cookies | safe | yes | browserCache | WinINET `INetCookies`, Chrome, Edge, Firefox cookie stores | Signs the user out of sites; safe per agreed rule |
+| `cookies` | Cookies | caution | no | browserCache | WinINET `INetCookies`, Chrome, Edge, Firefox cookie stores | Signs the user out of sites; caution per user decision (2026-12-31) |
 | `thumbnail-cache` | Thumbnail Cache | safe | yes | files | `%LOCALAPPDATA%\Microsoft\Windows\Explorer\thumbcache_*.db` | Current user |
 | `d3d-shader-cache` | D3D Shader Cache | safe | yes | files | `%LOCALAPPDATA%\D3DSCache` | Shader cache; games rebuild it |
 | `dotnet-assembly-cache` | .NET Assembly Cache | safe | yes | files | `%TEMP%\Temporary ASP.NET Files`, `%LOCALAPPDATA%\Microsoft\dotnet\` caches | Current user; does not touch the GAC or installed frameworks |
@@ -62,8 +62,8 @@ Each row lists the item id, the display name, risk, default selection, handler, 
 
 ## Items needing a decision
 
-- `cookies`: the agreed rule put cookies in safe. Cleaning cookies signs the user out of
-  websites. Ask whether to keep safe (as agreed) or move to caution.
+- `cookies`: decided caution (2026-12-31): cleaning cookies signs the user out of
+  websites. Off by default, manual selection with warning.
 - `prefetch`: no user impact on modern Windows; keep safe.
 - `nuget-cache`, `maven-gradle-cache`, `steam-cache`, `onedrive-cache`: path and scope
   details above are proposals; confirm the exact directories and whether they should be

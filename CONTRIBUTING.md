@@ -50,7 +50,7 @@ example "Add nuget-cache cleanup item (D-023)".
 
 ## Testing
 
-- Unit tests run on both target frameworks: .NET Framework 4.8 and .NET 8.
+- Unit tests run on both target frameworks: .NET Framework 4.8 and .NET 10.
 - Path safety, manifest validation, deduplication, and history serialization must have
   tests.
 - Behaviour that depends on Windows APIs is isolated behind interfaces and tested with

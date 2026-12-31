@@ -18,12 +18,12 @@ default flow is scan, review, select, clean; a one-click mode is available as an
 | --- | --- |
 | Language | C# |
 | GUI framework | WPF |
-| Runtimes (dual target) | .NET Framework 4.8 and .NET 8 (`net8.0-windows`) |
+| Runtimes (dual target) | .NET Framework 4.8 and .NET 10 (`net10.0-windows`) |
 | OS support | Windows 7 SP1, Windows 8.1, Windows 10, Windows 11; GUI and CLI both |
 | Architectures | x64, x86, ARM64 |
 | Installer | Inno Setup |
 | Distribution | Inno Setup installer plus portable ZIP |
-| Runtime packaging | Self-contained .NET 8 build; .NET Framework 4.8 offline installer bundled |
+| Runtime packaging | Self-contained .NET 10 build; .NET Framework 4.8 offline installer bundled |
 | Third-party dependencies | Few, well-established libraries only |
 | License | MIT |
 | Versioning | SemVer; releases on GitHub Releases |
@@ -31,11 +31,10 @@ default flow is scan, review, select, clean; a one-click mode is available as an
 Notes:
 
 - .NET Framework 4.8 is the only target that covers Windows 7 SP1 and Windows 8.1.
-- ARM64 is served natively by the .NET 8 build. On ARM64 devices the .NET Framework build
+- ARM64 is served natively by the .NET 10 build. On ARM64 devices the .NET Framework build
   requires .NET Framework 4.8.1.
-- Open question: .NET 8 reaches end of support in November 2026, which is before the first
-  release. The modern target should probably move to a newer LTS (`net10.0-windows`); see
-  Open questions at the bottom.
+- The modern target is .NET 10 (LTS), chosen on 2026-12-31 over .NET 8, whose support ends
+  in November 2026, before the first release.
 
 ### Project layout
 
@@ -43,17 +42,17 @@ Notes:
 WinScrub.sln
 src/
   WinScrub.Core/     cleanup engine and shared services   (netstandard2.0)
-  WinScrub.Cli/      command-line front end               (net48; net8.0)
-  WinScrub.Gui/      WPF front end                        (net48; net8.0-windows)
+  WinScrub.Cli/      command-line front end               (net48; net10.0)
+  WinScrub.Gui/      WPF front end                        (net48; net10.0-windows)
 tests/
-  WinScrub.Tests/    unit and integration tests           (net48; net8.0)
+  WinScrub.Tests/    unit and integration tests           (net48; net10.0)
 installer/           Inno Setup script
 assets/              application icon and branding
 docs/                planning documents (this folder)
 ```
 
 WinScrub.Core targets `netstandard2.0` so the same engine assembly is consumed by the
-net48 and net8 builds of both front ends. Platform-specific code sits behind small
+net48 and net10 builds of both front ends. Platform-specific code sits behind small
 interfaces (`IPlatform`, `IRestorePointService`) so tests can substitute fakes.
 
 ## 3. Core engine
@@ -289,9 +288,9 @@ required, 4 user cancelled.
 
 - Inno Setup installer, built per architecture (x64, x86, ARM64) from the same script.
 - Portable ZIP per architecture: extract and run.
-- .NET 8 builds are self-contained. The installer detects .NET Framework 4.8 and runs the
+- .NET 10 builds are self-contained. The installer detects .NET Framework 4.8 and runs the
   bundled offline installer when missing.
-- GitHub Actions CI: build and unit tests for net48 and net8; artifact publishing; release
+- GitHub Actions CI: build and unit tests for net48 and net10; artifact publishing; release
   workflow that attaches the installer and portable ZIPs to a GitHub Release.
 - Versioning: SemVer. Tags `vX.Y.Z`. A changelog is kept in the release notes.
 - Code signing: SignPath Foundation free signing for open-source projects, via the SignPath
@@ -312,8 +311,8 @@ required, 4 user cancelled.
 ## 9. Open questions
 
 1. Final cleanup item list: `cleanup-items.md` is a draft for user confirmation.
-2. Modern .NET target: .NET 8 leaves support in November 2026; confirm whether to move to
-   `net10.0-windows`.
+2. Modern .NET target: resolved 2026-12-31 — .NET 10 (`net10.0-windows`), replacing
+   .NET 8, which leaves support in November 2026.
 3. Win7/8 test coverage needs a VM matrix; not yet available.
 4. SignPath Foundation application (requires a public repository and an existing release)
    is filed after the first release; the signing artifacts and workflow hooks are already

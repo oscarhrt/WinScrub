@@ -15,15 +15,16 @@ Each entry records a decision taken during the planning interview.
 ## Platform and stack
 
 - D-005: C# with WPF.
-- D-006: Dual target: .NET Framework 4.8 and .NET 8 (`net8.0-windows`). This is the way
-  to cover Windows 7 SP1 and 8.1 together with Windows 10 and 11.
+- D-006: Dual target: .NET Framework 4.8 and .NET 10 (`net10.0-windows`). This is the
+  way to cover Windows 7 SP1 and 8.1 together with Windows 10 and 11. Revised from .NET 8
+  (decided 2026-12-31: .NET 8 support ends November 2026, before the first release).
 - D-007: OS support: Windows 7 SP1, 8.1, 10, 11; GUI and CLI. Architectures: x64, x86,
   ARM64.
 - D-008: The GUI always requires administrator rights (manifest `requireAdministrator`).
   The CLI runs as the invoking user and only asks to relaunch elevated when an item needs
   administrator rights.
 - D-009: Inno Setup installer plus portable ZIP per architecture. The installer detects
-  and installs .NET Framework 4.8 when missing; the .NET 8 build is self-contained.
+  and installs .NET Framework 4.8 when missing; the .NET 10 build is self-contained.
 - D-010: Third-party dependencies are limited to a few well-established libraries (for
   example CommunityToolkit.Mvvm); use built-in JSON and networking where possible.
 - D-011: MIT license.
@@ -100,7 +101,7 @@ Each entry records a decision taken during the planning interview.
 - D-043: Development order once the item list is confirmed: engine library, unit tests,
   CLI, GUI, installer and release pipeline.
 - D-044: Release plan: safe items first as 0.x, the rest by 1.0. 1.0 requires all items,
-  GUI and CLI, 11 languages, net48 and net8, Windows 7/8/10/11 and installer plus
+  GUI and CLI, 11 languages, net48 and net10, Windows 7/8/10/11 and installer plus
   portable build.
 - D-045: The cleanup item list is not final. The current `Planning.txt` has 24 entries;
   `cleanup-items.md` drafts a complete list for user review before coding starts.

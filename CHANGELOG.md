@@ -8,6 +8,9 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
 
 ### Added
 
+- Solution skeleton: `WinScrub.sln` with WinScrub.Core (netstandard2.0), WinScrub.Cli
+  (net48; net10.0), WinScrub.Gui (WPF, net48; net10.0-windows), and WinScrub.Tests
+  (MSTest, net48; net10.0), plus a GitHub Actions CI workflow.
 - Planning documents: architecture, decisions, roadmap, and the cleanup item draft.
 - Repository documentation: README, contributing guide, security policy, code of conduct,
   and MIT license.
