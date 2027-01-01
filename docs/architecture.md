@@ -319,7 +319,8 @@ required, 4 user cancelled.
 1. Final cleanup item list: `cleanup-items.md` is a draft for user confirmation.
 2. Modern .NET target: resolved 2026-12-31 — .NET 10 (`net10.0-windows`), replacing
    .NET 8, which leaves support in November 2026.
-3. Win7/8 test coverage needs a VM matrix; not yet available.
+3. Win7/8 test coverage: resolved 2027-01-01 — the VM matrix in `docs/vm-test-matrix.md`
+   passed on x64 (Windows 7 SP1, 8.1, 10 and 11 all install → clean → uninstall).
 4. SignPath Foundation application (requires a public repository) is filed now that the
    repository is public; the signing artifacts and workflow hooks are already prepared in
    `docs/signing.md` and `.signpath/`.
