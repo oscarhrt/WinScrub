@@ -3,8 +3,9 @@
   SignPath artifact configuration "binaries": the executables the build produces.
   GitHub artifacts arrive zipped, hence the zip-file root.
 
-  WinScrub.exe, cli.winscrub.exe and the project's own WinScrub*.dll assemblies are
-  signed. Third-party and .NET runtime files are not ours to sign and are not matched.
+  WinScrub.exe, cli.winscrub.exe and the project's own managed assemblies
+  (WinScrub.dll, WinScrub.Core.dll, cli.winscrub.dll) are signed. Third-party and
+  .NET runtime files are not ours to sign and are not matched.
 
   Product name, product version and company name must match the PE metadata set in
   the project files; the workflow passes the build's version as the "version"
@@ -16,10 +17,15 @@
     <parameter name="version" required="true" />
   </parameters>
   <zip-file>
-    <pe-file-set product-name="WinScrub" company-name="OscarHRT" product-version="${version}" file-version="${version}" original-filename="${file.name}">
-      <include path="WinScrub.exe" />
-      <include path="cli.winscrub.exe" />
-      <include path="WinScrub*.dll" max-matches="unbounded" />
+    <pe-file-set product-name="WinScrub" company-name="OscarHRT" product-version="${version}" file-version="${version}">
+      <!-- .NET apphost executables report the managed assembly name as their
+           OriginalFilename (WinScrub.exe -> "WinScrub.dll"), so the generic
+           original-filename="${file.name}" restriction is overridden per file. -->
+      <include path="WinScrub.exe" original-filename="WinScrub.dll" />
+      <include path="cli.winscrub.exe" original-filename="cli.winscrub.dll" />
+      <!-- WinScrub*.dll does not match cli.winscrub.dll, so it is listed explicitly. -->
+      <include path="WinScrub*.dll" max-matches="unbounded" original-filename="${file.name}" />
+      <include path="cli.winscrub.dll" original-filename="${file.name}" />
       <for-each>
         <authenticode-sign />
       </for-each>

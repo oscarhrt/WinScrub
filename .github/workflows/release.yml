@@ -65,28 +65,15 @@ jobs:
         run: |
           .\tools\package.ps1 -Architecture ${{ matrix.arch }} -Version ${{ github.event.inputs.version }} -Configuration Release
 
-      - name: Create portable ZIP
-        id: portable
-        shell: pwsh
-        run: |
-          $ver = '${{ github.event.inputs.version }}'
-          $arch = '${{ matrix.arch }}'
-          $src = "staging/portable"
-          $dest = "staging/WinScrub-$ver-$arch-portable.zip"
-          if (Test-Path $dest) { Remove-Item $dest -Force }
-          Compress-Archive -Path "$src\*" -DestinationPath $dest -CompressionLevel Optimal
-          Write-Host "path=$dest" >> $env:GITHUB_OUTPUT
-          Write-Host "Created $dest"
-
       - name: Arrange unsigned binaries for signing
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force staging/binaries | Out-Null
-          Copy-Item staging/portable/WinScrub.exe, staging/portable/cli.winscrub.exe, staging/portable/WinScrub*.dll staging/binaries/
+          Copy-Item staging/portable/WinScrub.exe, staging/portable/cli.winscrub.exe, staging/portable/WinScrub*.dll, staging/portable/cli.winscrub.dll staging/binaries/
 
       - name: Sign binaries with SignPath
         id: sign-binaries
-        if: env.SIGNPATH_ORG_ID != ''
+        if: vars.SIGNPATH_ORGANIZATION_ID != ''
         uses: ./.github/actions/signpath-sign
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -102,15 +89,29 @@ jobs:
             WinScrub.exe
             cli.winscrub.exe
             WinScrub*.dll
+            cli.winscrub.dll
           wait-timeout-seconds: 3600
 
       - name: Use signed binaries for installer
-        if: env.SIGNPATH_ORG_ID != ''
+        if: vars.SIGNPATH_ORGANIZATION_ID != ''
         shell: pwsh
         run: |
           # Replace portable payload with signed binaries for installer build
-          Remove-Item staging/portable/WinScrub.exe, staging/portable/cli.winscrub.exe, staging/portable/WinScrub*.dll -Force -ErrorAction SilentlyContinue
+          Remove-Item staging/portable/WinScrub.exe, staging/portable/cli.winscrub.exe, staging/portable/WinScrub*.dll, staging/portable/cli.winscrub.dll -Force -ErrorAction SilentlyContinue
           Copy-Item staging/binaries-signed/* staging/portable/ -Force
+
+      - name: Create portable ZIP
+        id: portable
+        shell: pwsh
+        run: |
+          $ver = '${{ github.event.inputs.version }}'
+          $arch = '${{ matrix.arch }}'
+          $src = "staging/portable"
+          $dest = "staging/WinScrub-$ver-$arch-portable.zip"
+          if (Test-Path $dest) { Remove-Item $dest -Force }
+          Compress-Archive -Path "$src\*" -DestinationPath $dest -CompressionLevel Optimal
+          Write-Host "path=$dest" >> $env:GITHUB_OUTPUT
+          Write-Host "Created $dest"
 
       - name: Download .NET Framework 4.8 offline installer
         if: runner.os == 'Windows'
@@ -151,7 +152,7 @@ jobs:
 
       - name: Sign installer with SignPath
         id: sign-installer
-        if: env.SIGNPATH_ORG_ID != ''
+        if: vars.SIGNPATH_ORGANIZATION_ID != ''
         uses: ./.github/actions/signpath-sign
         with:
           api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
@@ -168,7 +169,7 @@ jobs:
           wait-timeout-seconds: 3600
 
       - name: Copy signed installer to staging
-        if: env.SIGNPATH_ORG_ID != ''
+        if: vars.SIGNPATH_ORGANIZATION_ID != ''
         shell: pwsh
         run: |
           $ver = '${{ github.event.inputs.version }}'
@@ -185,13 +186,14 @@ jobs:
 
       - name: Finalize installer path
         id: installer
-        if: env.SIGNPATH_ORG_ID == ''
         shell: pwsh
         run: |
           $ver = '${{ github.event.inputs.version }}'
           $arch = '${{ matrix.arch }}'
           $final = "staging/WinScrub-$ver-$arch-setup.exe"
-          Copy-Item "staging/installer/WinScrub-$ver-$arch-setup.exe" $final -Force
+          if (-not (Test-Path $final)) {
+            Copy-Item "staging/installer/WinScrub-$ver-$arch-setup.exe" $final -Force
+          }
           Write-Host "path=$final" >> $env:GITHUB_OUTPUT
 
       - name: Generate SHA256SUMS for release assets
@@ -269,7 +271,13 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     permissions:
       contents: write
+      actions: read
     steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - name: Download all artifacts
         uses: actions/download-artifact@v4
         with:
