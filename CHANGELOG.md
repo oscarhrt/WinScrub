@@ -6,6 +6,8 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.1.1] - 2027-01-01
+
 ### Fixed
 
 - Cleaner page: the selected total and Clean button no longer show a misleading `0 B`
