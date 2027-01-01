@@ -110,7 +110,7 @@ jobs:
           $dest = "staging/WinScrub-$ver-$arch-portable.zip"
           if (Test-Path $dest) { Remove-Item $dest -Force }
           Compress-Archive -Path "$src\*" -DestinationPath $dest -CompressionLevel Optimal
-          Write-Host "path=$dest" >> $env:GITHUB_OUTPUT
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "path=$dest"
           Write-Host "Created $dest"
 
       - name: Download .NET Framework 4.8 offline installer
@@ -136,7 +136,7 @@ jobs:
           & $issc "installer/WinScrub.iss" "/DArch=$arch" "/DAppVersion=$ver" "/Ostaging/installer"
           $exe = "staging/installer/WinScrub-$ver-$arch-setup.exe"
           if (-not (Test-Path $exe)) { throw "Installer not found at $exe" }
-          Write-Host "path=$exe" >> $env:GITHUB_OUTPUT
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "path=$exe"
           Write-Host "Installer created: $exe"
 
       - name: Verify installer version
@@ -194,7 +194,7 @@ jobs:
           if (-not (Test-Path $final)) {
             Copy-Item "staging/installer/WinScrub-$ver-$arch-setup.exe" $final -Force
           }
-          Write-Host "path=$final" >> $env:GITHUB_OUTPUT
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "path=$final"
 
       - name: Generate SHA256SUMS for release assets
         id: sha256sums
@@ -216,7 +216,7 @@ jobs:
           }
           $sumsPath = "staging/SHA256SUMS-$arch.txt"
           $sums -join "`n" | Set-Content -Encoding UTF8 $sumsPath
-          Write-Host "path=$sumsPath" >> $env:GITHUB_OUTPUT
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "path=$sumsPath"
           Write-Host "SHA256SUMS for $arch:"
           $sums | ForEach-Object { Write-Host "  $_" }
 
