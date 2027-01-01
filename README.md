@@ -1,7 +1,7 @@
 # WinScrub
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v0.1.0-blue.svg)](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.0)
+[![Release](https://img.shields.io/badge/release-v0.1.0-brightgreen.svg)](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.0)
 [![Platform: Windows](https://img.shields.io/badge/platform-Windows%207%20%7C%208.1%20%7C%2010%20%7C%2011-blue.svg)](#platform-support)
 [![Sponsor](https://img.shields.io/badge/%E2%9D%A4-Sponsor-ff69b4.svg)](#support)
 
