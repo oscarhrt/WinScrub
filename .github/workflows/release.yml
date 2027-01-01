@@ -217,7 +217,7 @@ jobs:
           $sumsPath = "staging/SHA256SUMS-$arch.txt"
           $sums -join "`n" | Set-Content -Encoding UTF8 $sumsPath
           Add-Content -Path $env:GITHUB_OUTPUT -Value "path=$sumsPath"
-          Write-Host "SHA256SUMS for $arch:"
+          Write-Host "SHA256SUMS for ${arch}:"
           $sums | ForEach-Object { Write-Host "  $_" }
 
       - name: Upload artifacts
