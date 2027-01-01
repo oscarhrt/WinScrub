@@ -157,6 +157,9 @@
   <data name="Cleaner.CleanButton" xml:space="preserve">
     <value>清理(_C) ({0})</value>
   </data>
+  <data name="Cleaner.CleanButtonUnscanned" xml:space="preserve">
+    <value>清理(_C)</value>
+  </data>
   <data name="Cleaner.OneClickLabel" xml:space="preserve">
     <value>一鍵模式(_N)</value>
   </data>
@@ -165,6 +168,9 @@
   </data>
   <data name="Cleaner.SelectedTotal" xml:space="preserve">
     <value>已選取：{0}</value>
+  </data>
+  <data name="Cleaner.SelectedTotalUnscanned" xml:space="preserve">
+    <value>已選取：尚未掃描</value>
   </data>
   <data name="Cleaner.ScanSummary" xml:space="preserve">
     <value>可釋放：{0}，共 {1} 個檔案</value>
