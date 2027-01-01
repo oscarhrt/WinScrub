@@ -122,6 +122,15 @@ public sealed class CleaningFlow
             return;
         }
 
+        // The confirm dialog must show a real reclaimable size. When nothing has been
+        // scanned yet (row.Scan is null), scan first and then clean, instead of showing
+        // a misleading "0 B" estimate.
+        if (!HasScanData(selectedItems))
+        {
+            ScanThenClean(platform);
+            return;
+        }
+
         var drives = viewModel.SelectedDrives();
         var estimated = EstimatedBytes(selectedItems);
         if (!dialogs.ConfirmClean(selectedItems, drives, estimated))
@@ -130,6 +139,41 @@ public sealed class CleaningFlow
         }
 
         RunClean(platform, new PendingClean(viewModel.IsOneClick, drives, viewModel.SelectedItemIds()));
+    }
+
+    private void ScanThenClean(IPlatform platform)
+    {
+        // Standard clean pressed before any scan: scan the current selection, then clean
+        // with a real estimate. Do not flip IsOneClick: the user asked for a standard clean.
+        viewModel.IsOneClick = false;
+        var started = viewModel.Scan(platform);
+        if (!started)
+        {
+            return;
+        }
+
+        void Handler(ScanResult result)
+        {
+            viewModel.ScanCompleted -= Handler;
+            RunCleanAfterScan(platform, result);
+        }
+
+        viewModel.ScanCompleted += Handler;
+    }
+
+    private static bool HasScanData(IReadOnlyList<CleanItemRow> rows)
+    {
+        foreach (var row in rows)
+        {
+            // Skipped/Failed rows legitimately contribute 0 B, but a row that was never
+            // scanned (Scan == null) would be silently undercounted, so re-scan instead.
+            if (row.Scan is null)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private void RunCleanAfterScan(IPlatform platform, ScanResult scan)
@@ -292,6 +336,7 @@ public sealed class CleaningFlow
         };
 
         var items = new List<CleanHistoryItem>();
+        var files = new List<CleanHistoryFile>();
         foreach (var item in result.Items)
         {
             var titleKey = "Item." + item.ItemId + ".Title";
@@ -310,7 +355,6 @@ public sealed class CleaningFlow
 
         record.Items = items;
 
-        var files = new List<CleanHistoryFile>();
         foreach (var item in result.Items)
         {
             if (item.Files is null)
