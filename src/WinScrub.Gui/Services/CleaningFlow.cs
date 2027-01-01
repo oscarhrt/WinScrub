@@ -336,7 +336,6 @@ public sealed class CleaningFlow
         };
 
         var items = new List<CleanHistoryItem>();
-        var files = new List<CleanHistoryFile>();
         foreach (var item in result.Items)
         {
             var titleKey = "Item." + item.ItemId + ".Title";
@@ -355,6 +354,7 @@ public sealed class CleaningFlow
 
         record.Items = items;
 
+        var files = new List<CleanHistoryFile>();
         foreach (var item in result.Items)
         {
             if (item.Files is null)
