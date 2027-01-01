@@ -1,9 +1,9 @@
 # WinScrub Cleanup Items Draft
 
-Status: all 38 items are implemented in `src/WinScrub.Core/Manifest/cleanup-items.json`
+Status: all 45 items are implemented in `src/WinScrub.Core/Manifest/cleanup-items.json`
 (schema version 1). The paths below are aligned with that manifest, which is the single
 source of truth.
-Source: `Planning.txt` (updated, 33 entries) plus suggested additions marked `[proposed]`.
+Source: `Planning.txt` (updated, 42 entries) plus suggested additions marked `[proposed]`.
 
 This file is the working list for review before coding starts. Risk levels follow the
 agreed model: **safe** (checked by default), **caution** (manual selection, warning and
@@ -51,6 +51,13 @@ Each row lists the item id, the display name, risk, default selection, handler, 
 | `browser-cache` | Browser Cache | safe | yes | browserCache | Chrome, Edge, Firefox caches for current user | Overlaps with `wininet-cache`; deduplicates counted bytes |
 | `font-cache` | Font Cache | caution | no | files | `%WINDIR%\ServiceProfiles\LocalService\AppData\Local\FontCache` | Rebuilt on reboot; admin; can affect fonts until rebuilt |
 | `office-wps-cache` | Office / WPS Cache | safe | yes | files | Office and WPS local caches, recent-file cache, temporary autosave leftovers | Never touches documents |
+| `gpu-shader-cache` | GPU Shader Caches | safe | yes | files | `%LOCALAPPDATA%\NVIDIA\DXCache`, `GLCache`; `%LOCALAPPDATA%\AMD\DxCache`, `GLCache`; `%LOCALAPPDATA%\Intel\ShaderCache` | Games and apps rebuild them on next launch |
+| `driver-installer-cache` | Driver Installer Cache | caution | no | files | `%PROGRAMDATA%\NVIDIA Corporation\Downloader`, `%PROGRAMDATA%\AMD`, `%SYSTEMDRIVE%\AMD`, `%SYSTEMDRIVE%\NVIDIA` | Download/extraction caches only; installed drivers never touched; admin |
+| `unimportant-system-log` | Unimportant System Log | caution | no | files | `%WINDIR%\Logs\CBS`, `%WINDIR%\Logs\DISM`, `%WINDIR%\Panther` | CBS/DISM/setup logs only; `exclusiveGroup: logs` with `windows-logs`; admin |
+| `windows-installer-patch-cache` | Windows Installer Patch Cache | caution | no | files | `%WINDIR%\Installer\$PatchCache$`, `%LOCALAPPDATA%\Downloaded Installations` | Cached patches and downloaded packages; installed apps never touched; admin |
+| `onedrive-sync-cache` | OneDrive Syncing Cache | caution | no | files | `%LOCALAPPDATA%\Microsoft\OneDrive\logs` | Sync engine logs only; `exclusiveGroup: onedrive` with `onedrive-cache`; never touches synced files or the sync database |
+| `phone-connect-cache` | Phone Connect Cache | safe | yes | files | `%LOCALAPPDATA%\Packages\Microsoft.YourPhone_8wekyb3d8bbwe\LocalCache`, `TempState` | Phone Link local cache and temp state |
+| `windows-subsystems-cache` | Windows Subsystems Cache | caution | no | files | `%LOCALAPPDATA%\Packages\MicrosoftCorporationII.WindowsSubsystemForLinux_8wekyb3d8bbwe\LocalCache`, `TempState` | WSL app cache/temp state; VHDX and installed distros never deleted |
 
 ## Suggested additions `[proposed]`
 

@@ -111,7 +111,7 @@ Each entry records a decision taken during the planning interview.
 - D-046: Signing uses the free SignPath Foundation programme (MIT license, no proprietary
   components, builds from GitHub Actions on GitHub-hosted runners). The certificate is
   issued to SignPath Foundation. The first public release is unsigned; the application is
-  filed after that release exists and signing starts with the following release.
+  filed now that the repository is public, and signing starts with the following release.
 - D-047: The signing team is the single maintainer `oscarhrt`, holding author, reviewer and
   approver roles; MFA is enabled on GitHub and SignPath. Every signing request is approved
   manually.
@@ -136,7 +136,7 @@ Each entry records a decision taken during the planning interview.
 
 - D-052: The cleanup item manifest is the single source of truth for the item catalog.
   `src/WinScrub.Core/Manifest/cleanup-items.json` is schema version 1, embedded in
-  WinScrub.Core as `WinScrub.Core.Manifest.cleanup-items.json`, and contains all 38 items
+  WinScrub.Core as `WinScrub.Core.Manifest.cleanup-items.json`, and contains all 45 items
   of `docs/cleanup-items.md`. Root shape: `{schemaVersion, items}`. Item fields: `id`
   (lower-kebab, unique), `titleKey`, `descriptionKey`, `risk`, `defaultSelected`,
   `requiresAdmin`, `handler`, optional `exclusiveGroup`, and `parameters`. The loader is
@@ -161,7 +161,7 @@ Each entry records a decision taken during the planning interview.
   action `turnOffHibernation` (`powercfg /hibernate off`). No arbitrary command strings in
   the manifest; the action also disables Fast Startup.
 - D-057: Item strings live in the neutral `src/WinScrub.Core/Resources/Strings.resx`
-  (keys `Item.<id>.Title` and `Item.<id>.Description`, English for all 38 items; other
+  (keys `Item.<id>.Title` and `Item.<id>.Description`, English for all 45 items; other
   languages later). `Strings.Get` reads them; generated designer properties are kept in
   sync by `tools/generate-item-resources.ps1` from `item-strings.csv`.
 - D-058: `requiresAdmin` is true for every item that touches a machine-wide location or a

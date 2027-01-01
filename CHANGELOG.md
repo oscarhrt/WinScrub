@@ -19,7 +19,7 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
   application draft `docs/signpath-application.md`.
 - Funding entries: GitHub Sponsors and Buy Me a Coffee links in `README.md`,
   `.github/FUNDING.yml`, and the setup checklist in `docs/funding.md`.
-- Cleanup item manifest: schema version 1 with all 38 items
+- Cleanup item manifest: schema version 1 with all 45 items
   (`src/WinScrub.Core/Manifest/cleanup-items.json`), strict loader and validation
   (`ManifestModel`, `ManifestLoader`, `PathTemplate`), English item resources
   (`Resources/Strings.resx` and `Strings.cs`), the resource generator script

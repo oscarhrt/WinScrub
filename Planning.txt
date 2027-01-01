@@ -34,3 +34,12 @@ WSL/Docker Cache
 Browser Cache
 Font Cache
 Office / WPS Cache
+GPU Shader Caches
+Driver installers cache
+Unimportant System Log
+Windows.old
+Windows installer patch cache
+Microsoft Store Cache
+One drive syncing cache
+Phone connect cache
+Windows subsystems cache

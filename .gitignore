@@ -40,5 +40,8 @@ staging/
 .smoke/
 tools/*.log
 tools/_b*.txt
+tools/b*.txt
+tools/shotbin/
+tools/app.asInvoker.manifest
 app.manifest.bak
 publish/

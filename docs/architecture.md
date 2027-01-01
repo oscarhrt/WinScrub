@@ -82,7 +82,7 @@ implemented once in Core.
 The manifest is validated at startup by `ManifestLoader` (schema version, unique ids, known
 handler kinds, known risk values, handler-specific parameter schemas) and throws
 `ManifestValidationException` with the full error list. A unit test guards the schema and
-translation completeness. The manifest embeds all 38 items of `docs/cleanup-items.md`.
+translation completeness. The manifest embeds all 45 items of `docs/cleanup-items.md`.
 
 ### 3.2 Scan
 
@@ -302,8 +302,8 @@ required, 4 user cancelled.
 - Code signing: SignPath Foundation free signing for open-source projects, via the SignPath
   GitHub Action. Signing is two-stage: the application binaries are signed first, the
   installer is compiled from the signed binaries and then signed. The repository is
-  private during development and becomes public at release; the first public release is
-  unsigned and the SignPath application is filed after it. See `docs/signing.md`.
+  already public (before the first release); the first public release is unsigned and the
+  SignPath application is filed now that the repository is public. See `docs/signing.md`.
 
 ## 8. Out of scope for v1
 
@@ -320,8 +320,8 @@ required, 4 user cancelled.
 2. Modern .NET target: resolved 2026-12-31 — .NET 10 (`net10.0-windows`), replacing
    .NET 8, which leaves support in November 2026.
 3. Win7/8 test coverage needs a VM matrix; not yet available.
-4. SignPath Foundation application (requires a public repository and an existing release)
-   is filed after the first release; the signing artifacts and workflow hooks are already
-   prepared in `docs/signing.md` and `.signpath/`.
+4. SignPath Foundation application (requires a public repository) is filed now that the
+   repository is public; the signing artifacts and workflow hooks are already prepared in
+   `docs/signing.md` and `.signpath/`.
 5. Placeholder translations need review by native speakers.
 6. Final icon artwork.

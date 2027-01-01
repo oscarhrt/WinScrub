@@ -20,11 +20,25 @@ portable packages.
 
 ## Progress
 
-- M0 complete: planning documents and the cleanup item list are settled.
-- M1 in progress: the cleanup item manifest schema v1 is implemented in WinScrub.Core
-  (all 38 items, strict loader and validation, English resources, unit tests, CI green).
-  Next: scanner and cleaner with path-safety checks, then handlers, settings, history,
-  logging and the restore point service.
+- M0 complete: planning documents and the cleanup item list are settled (45 items).
+- M1 complete: the cleanup engine is implemented in WinScrub.Core — manifest schema v1
+  (`cleanup-items.json` with all 45 items, strict loader and validation), the scanner
+  (`CleanupScanner`, `FileSystemScanner`, `BrowserCacheLocator`, `DismOutputParser`), the
+  cleaner (`CleanupCleaner`, `CleanDeletionEngine`, `PathGuard`, `PathSafety`, `Wildcard`),
+  handlers (files, browserCache, dism, appx, recycleBin, powercfg), settings, history,
+  logging, and the restore point service. Unit tests are green on net48 and net10.
+- M2 complete: the CLI front end is implemented (`scan`, `clean`, `list-items`, `history`,
+  `config`, `update`, `version`, `help`; JSON output; `--yes` requirement). End-to-end run
+  on a real machine is still pending the VM matrix below.
+- M3 complete: the WPF GUI front end is implemented (Cleaner, History, Settings, About
+  pages; Confirm/Summary/Telemetry dialogs; themes; view models; 11 languages). Manual
+  smoke test and screenshot review were done on Windows 10/11 (see `.smoke/`); the full
+  Windows 7/8/10/11 VM matrix is still pending below.
+- M4 in progress: the Inno Setup installer (`installer/WinScrub.iss`), portable packaging
+  (`tools/package.ps1`), and the CI/CodeQL/release workflows plus the SignPath action are
+  in place. Local staging has produced `WinScrub-0.1.0-x64-setup.exe` and portable payloads.
+  Remaining: install → clean → uninstall verification in VMs, SignPath signing dry run,
+  and the first tagged release.
 
 ## Definition of done for 1.0
 
@@ -35,8 +49,8 @@ portable packages.
 - Windows 7 SP1, 8.1, 10 and 11 verified in VMs for GUI and CLI (one architecture minimum,
   with x64 the primary target).
 - Installer and portable ZIP available for x64, x86, ARM64.
-- Code signing step wired and documented (SignPath application filed when the repository
-  goes public).
+- Code signing step wired and documented (SignPath application filed — the repository is
+  already public).
 - No telemetry unless the user opts in.
 
 ## Development order
@@ -50,16 +64,16 @@ portable packages.
 
 - SemVer. Tags `vX.Y.Z`; release notes list changes.
 - GitHub Releases host installers, portable ZIPs and the changelog.
-- Repository stays private during development and becomes public at release. The first
+- The repository is already public (before the first release). The first
   public release is unsigned; the SignPath Foundation code signing application is filed
-  after it and signing starts with the following release. Preparation (artifact
-  configurations, the signing composite action and `docs/signing.md`) is in the repository
-  from M0.
+  now that the repository is public, and signing starts with the following release.
+  Preparation (artifact configurations, the signing composite action and `docs/signing.md`)
+  is in the repository from M0.
 - Update check reads GitHub Releases at startup at most once per 24 hours, and on demand.
 
 ## Open items
 
-- Confirmed 2026-12-31: the cleanup item list in `cleanup-items.md` (all 38 items are in
+- Confirmed 2026-12-31: the cleanup item list in `cleanup-items.md` (all 45 items are in
   the manifest).
 - Confirmed 2026-12-31: the modern target moves from `net8.0-windows` to
   `net10.0-windows` (net8 LTS support ends November 2026).
