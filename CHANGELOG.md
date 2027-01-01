@@ -6,6 +6,14 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- Cleaner page: the selected total and Clean button no longer show a misleading `0 B`
+  before a scan; they show a "not scanned yet" placeholder until the current selection
+  has been scanned (#1).
+- Clean: pressing Clean before a scan now scans the current selection first so the
+  confirmation dialog shows the real reclaimable size instead of `0 B` (#1).
+
 ## [0.1.0] - 2027-01-01
 
 First public release, published unsigned (the SignPath Foundation code signing application
