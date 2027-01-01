@@ -1,7 +1,7 @@
 # WinScrub
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Status: pre-release](https://img.shields.io/badge/status-pre--release-lightgrey.svg)](#status)
+[![Release](https://img.shields.io/badge/release-v0.1.0-blue.svg)](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.0)
 [![Platform: Windows](https://img.shields.io/badge/platform-Windows%207%20%7C%208.1%20%7C%2010%20%7C%2011-blue.svg)](#platform-support)
 [![Sponsor](https://img.shields.io/badge/%E2%9D%A4-Sponsor-ff69b4.svg)](#support)
 
@@ -15,13 +15,15 @@ and a command-line tool.
 
 ## Status
 
-WinScrub is in early development. The design documents and the cleanup item manifest
-(`WinScrub.Core`) exist; there is no release yet. Development starts with the cleanup
-engine. See the [roadmap](docs/roadmap.md). Watch the repository or GitHub Releases for
-the first pre-release; safe cleanup items will ship as 0.x releases and the full feature
-set as 1.0.
+WinScrub [v0.1.0](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.0) was released on
+2027-01-01. See the [latest release](https://github.com/oscarhrt/WinScrub/releases/latest) for
+downloads and the [roadmap](docs/roadmap.md) for what comes next. Safe cleanup items ship as
+0.x releases and the full feature set as 1.0.
 
-## Features (planned)
+The v0.1.0 builds are unsigned; code signing through the SignPath Foundation application is
+pending.
+
+## Features
 
 - Broad coverage: temporary files, caches, logs, crash dumps, update leftovers, and more.
   See the [cleanup items draft](docs/cleanup-items.md).
@@ -59,16 +61,20 @@ self-contained.
 
 ## Installation
 
-No release is available yet. Planned distribution:
+Download the installer or portable ZIP for your architecture from the
+[latest release](https://github.com/oscarhrt/WinScrub/releases/latest):
 
-- Inno Setup installer per architecture.
-- Portable ZIP per architecture. Extract and run; settings and data stay beside the
-  executable.
+- Inno Setup installer per architecture (`WinScrub-<version>-<arch>-setup.exe`).
+- Portable ZIP per architecture (`WinScrub-<version>-<arch>-portable.zip`). Extract and run;
+  settings and data stay beside the executable.
 - Installed copies keep settings, history, and logs in `%APPDATA%\WinScrub\`.
+
+SHA256 checksums are published alongside each release in `SHA256SUMS-<arch>.txt`, and a
+CycloneDX SBOM is attached as `WinScrub-<version>-sbom.json`.
 
 ## Usage
 
-### GUI (planned)
+### GUI
 
 1. Start WinScrub. The GUI always runs elevated and shows a UAC prompt at startup.
 2. Choose the drives to scan. Disk capacity and free space are shown for the selection.
@@ -84,7 +90,7 @@ No release is available yet. Planned distribution:
 A one-click mode switch runs a scan of the safe items and cleans them after a single
 confirmation.
 
-### CLI (planned)
+### CLI
 
 ```text
 winscrub scan --drive C
@@ -115,7 +121,7 @@ exits. Every command supports `--help`. The command reference lives in
 - Only the drives the user selects are scanned and cleaned. User-profile items cover the
   current user only.
 
-## Repository layout (planned)
+## Repository layout
 
 ```text
 WinScrub.sln
@@ -130,8 +136,8 @@ assets/              application icon and branding
 docs/                design documents
 ```
 
-The skeleton (solution, projects, CI workflow) exists; the cleanup engine is implemented in
-milestone M1 (see the roadmap).
+The cleanup engine, CLI, WPF GUI, tests, installer script, and CI/release workflows are all
+in place; see the [roadmap](docs/roadmap.md) for status.
 
 ## Documentation
 
@@ -145,9 +151,8 @@ milestone M1 (see the roadmap).
 
 ## Building from source
 
-WinScrub is a skeleton at present: it builds and the test project runs, but no cleanup
-engine exists yet. Building needs a Windows machine with a .NET SDK (10 or later), the .NET
-Framework 4.8 Developer Pack, and, for the installer, Inno Setup 6. The commands are:
+Building needs a Windows machine with a .NET SDK (10 or later), the .NET Framework 4.8
+Developer Pack, and, for the installer, Inno Setup 6. The commands are:
 
 ```text
 dotnet build WinScrub.sln
@@ -179,7 +184,7 @@ data when you enable it and configure an endpoint. The full statement is in
 
 ## Contributing
 
-Contributions are welcome once the source tree exists. Please read
+Contributions are welcome. Please read
 [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and
 [SECURITY.md](SECURITY.md) first. Use the issue templates to report bugs or propose
 features.
