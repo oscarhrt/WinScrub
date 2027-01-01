@@ -12,100 +12,128 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock x:Name="PageTitleText" Grid.Row="0" Style="{DynamicResource PageTitle}" Margin="0,0,0,8"/>
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock x:Name="PageTitleText" Style="{DynamicResource PageTitle}"/>
+            <TextBlock x:Name="SubtitleText" Style="{DynamicResource SubtitleText}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+        </StackPanel>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel>
                 <!-- General -->
-                <TextBlock x:Name="GeneralHeader" Style="{DynamicResource SectionHeader}" Margin="0,0,0,6"/>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="220"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-                    <TextBlock x:Name="LanguageLabel" Grid.Row="0" VerticalAlignment="Center" Margin="0,0,12,8"/>
-                    <ComboBox x:Name="LanguageBox" Grid.Row="0" Grid.Column="1" Width="240" HorizontalAlignment="Left" Margin="0,0,0,8" SelectionChanged="OnSelectionChanged"/>
-                    <TextBlock x:Name="ThemeLabel" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,12,8"/>
-                    <ComboBox x:Name="ThemeBox" Grid.Row="1" Grid.Column="1" Width="240" HorizontalAlignment="Left" Margin="0,0,0,8" SelectionChanged="OnSelectionChanged"/>
-                    <TextBlock x:Name="ModeLabel" Grid.Row="2" VerticalAlignment="Center" Margin="0,0,12,8"/>
-                    <ComboBox x:Name="ModeBox" Grid.Row="2" Grid.Column="1" Width="240" HorizontalAlignment="Left" Margin="0,0,0,8" SelectionChanged="OnSelectionChanged"/>
-                </Grid>
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock x:Name="GeneralHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,10"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="LanguageLabel" Grid.Row="0" VerticalAlignment="Center" Margin="0,0,12,8"/>
+                            <ComboBox x:Name="LanguageBox" Grid.Row="0" Grid.Column="1" Width="240" HorizontalAlignment="Left" Margin="0,0,0,8" SelectionChanged="OnSelectionChanged"/>
+                            <TextBlock x:Name="ThemeLabel" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,12,8"/>
+                            <ComboBox x:Name="ThemeBox" Grid.Row="1" Grid.Column="1" Width="240" HorizontalAlignment="Left" Margin="0,0,0,8" SelectionChanged="OnSelectionChanged"/>
+                            <TextBlock x:Name="ModeLabel" Grid.Row="2" VerticalAlignment="Center" Margin="0,0,12,8"/>
+                            <ComboBox x:Name="ModeBox" Grid.Row="2" Grid.Column="1" Width="240" HorizontalAlignment="Left" Margin="0,0,0,8" SelectionChanged="OnSelectionChanged"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
 
                 <!-- Logging -->
-                <TextBlock x:Name="LoggingHeader" Style="{DynamicResource SectionHeader}" Margin="0,12,0,6"/>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="220"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-                    <TextBlock x:Name="LogLevelLabel" Grid.Row="0" VerticalAlignment="Center" Margin="0,0,12,8"/>
-                    <ComboBox x:Name="LogLevelBox" Grid.Row="0" Grid.Column="1" Width="240" HorizontalAlignment="Left" Margin="0,0,0,8" SelectionChanged="OnSelectionChanged"/>
-                    <TextBlock x:Name="LogDirectoryLabel" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,12,8"/>
-                    <DockPanel Grid.Row="1" Grid.Column="1" LastChildFill="True" Margin="0,0,0,8">
-                        <Button DockPanel.Dock="Right" x:Name="LogPickButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" Click="OnPickLogDirectory"/>
-                        <TextBox x:Name="LogDirectoryBox" Height="26" VerticalContentAlignment="Center"/>
-                    </DockPanel>
-                </Grid>
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock x:Name="LoggingHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,10"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="220"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock x:Name="LogLevelLabel" Grid.Row="0" VerticalAlignment="Center" Margin="0,0,12,8"/>
+                            <ComboBox x:Name="LogLevelBox" Grid.Row="0" Grid.Column="1" Width="240" HorizontalAlignment="Left" Margin="0,0,0,8" SelectionChanged="OnSelectionChanged"/>
+                            <TextBlock x:Name="LogDirectoryLabel" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,12,8"/>
+                            <DockPanel Grid.Row="1" Grid.Column="1" LastChildFill="True" Margin="0,0,0,8">
+                                <Button DockPanel.Dock="Right" x:Name="LogPickButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" Click="OnPickLogDirectory"/>
+                                <TextBox x:Name="LogDirectoryBox" Height="26" VerticalContentAlignment="Center"/>
+                            </DockPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
 
                 <!-- Log viewer -->
-                <TextBlock x:Name="LogsHeader" Style="{DynamicResource SectionHeader}" Margin="0,12,0,6"/>
-                <DockPanel LastChildFill="True" Margin="0,0,0,8">
-                    <Button DockPanel.Dock="Right" x:Name="LogRefreshButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" Click="OnRefreshLog"/>
-                    <Button DockPanel.Dock="Right" x:Name="LogOpenFolderButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" Click="OnOpenLogFolder"/>
-                    <ComboBox x:Name="LogLevelFilterBox" Width="160" HorizontalAlignment="Left"/>
-                    <TextBlock x:Name="LogFilePathText" VerticalAlignment="Center" Margin="12,0,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextMutedBrush}"/>
-                </DockPanel>
-                <TextBox x:Name="LogTextBox" IsReadOnly="True" Height="150" FontFamily="Consolas" FontSize="11"
-                         VerticalScrollBarVisibility="Auto" TextWrapping="NoWrap" Margin="0,0,0,8"/>
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock x:Name="LogsHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,10"/>
+                        <DockPanel LastChildFill="True" Margin="0,0,0,8">
+                            <Button DockPanel.Dock="Right" x:Name="LogRefreshButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" Click="OnRefreshLog"/>
+                            <Button DockPanel.Dock="Right" x:Name="LogOpenFolderButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" Click="OnOpenLogFolder"/>
+                            <ComboBox x:Name="LogLevelFilterBox" Width="160" HorizontalAlignment="Left"/>
+                            <TextBlock x:Name="LogFilePathText" VerticalAlignment="Center" Margin="12,0,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextMutedBrush}"/>
+                        </DockPanel>
+                        <TextBox x:Name="LogTextBox" IsReadOnly="True" Height="150" FontFamily="Consolas" FontSize="11"
+                                 VerticalScrollBarVisibility="Auto" TextWrapping="NoWrap"/>
+                    </StackPanel>
+                </Border>
 
                 <!-- Updates -->
-                <TextBlock x:Name="UpdatesHeader" Style="{DynamicResource SectionHeader}" Margin="0,12,0,6"/>
-                <StackPanel>
-                    <CheckBox x:Name="UpdateCheckBox" Margin="0,0,0,8"/>
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock x:Name="UpdateFrequencyLabel" VerticalAlignment="Center" Margin="0,0,12,8"/>
-                        <TextBox x:Name="UpdateFrequencyBox" Width="90" Height="26" VerticalContentAlignment="Center"/>
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock x:Name="UpdatesHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,10"/>
+                        <CheckBox x:Name="UpdateCheckBox" Margin="0,0,0,8"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="UpdateFrequencyLabel" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBox x:Name="UpdateFrequencyBox" Width="90" Height="26" VerticalContentAlignment="Center"/>
+                        </StackPanel>
                     </StackPanel>
-                </StackPanel>
+                </Border>
 
                 <!-- History -->
-                <TextBlock x:Name="HistoryHeader" Style="{DynamicResource SectionHeader}" Margin="0,12,0,6"/>
-                <StackPanel Orientation="Horizontal">
-                    <TextBlock x:Name="RetentionLabel" VerticalAlignment="Center" Margin="0,0,12,8"/>
-                    <TextBox x:Name="RetentionBox" Width="90" Height="26" VerticalContentAlignment="Center"/>
-                </StackPanel>
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock x:Name="HistoryHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,10"/>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="RetentionLabel" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <TextBox x:Name="RetentionBox" Width="90" Height="26" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
 
                 <!-- Custom folders -->
-                <TextBlock x:Name="FoldersHeader" Style="{DynamicResource SectionHeader}" Margin="0,12,0,6"/>
-                <TextBlock x:Name="FoldersDescription" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,6"/>
-                <ItemsControl x:Name="FoldersList" Margin="0,0,0,8">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <DockPanel Margin="0,2">
-                                <Button DockPanel.Dock="Right" Style="{DynamicResource DangerButton}" MinWidth="70" Margin="8,0,0,0" Click="OnRemoveFolder" Tag="{Binding}"/>
-                                <TextBlock Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                            </DockPanel>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-                <DockPanel LastChildFill="True" Margin="0,0,0,8">
-                    <Button DockPanel.Dock="Right" x:Name="FolderPickButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" Click="OnPickFolder"/>
-                    <TextBox x:Name="NewFolderBox" Height="26" VerticalContentAlignment="Center"/>
-                </DockPanel>
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock x:Name="FoldersHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="FoldersDescription" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
+                        <ItemsControl x:Name="FoldersList" Margin="0,0,0,8">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,2">
+                                        <Button DockPanel.Dock="Right" Style="{DynamicResource DangerButton}" MinWidth="70" Margin="8,0,0,0" Click="OnRemoveFolder" Tag="{Binding}"/>
+                                        <TextBlock Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <DockPanel LastChildFill="True">
+                            <Button DockPanel.Dock="Right" x:Name="FolderPickButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" Click="OnPickFolder"/>
+                            <TextBox x:Name="NewFolderBox" Height="26" VerticalContentAlignment="Center"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
 
                 <!-- Telemetry -->
-                <TextBlock x:Name="TelemetryHeader" Style="{DynamicResource SectionHeader}" Margin="0,12,0,6"/>
-                <CheckBox x:Name="TelemetryCheckBox" Margin="0,0,0,8"/>
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock x:Name="TelemetryHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,10"/>
+                        <CheckBox x:Name="TelemetryCheckBox"/>
+                    </StackPanel>
+                </Border>
 
                 <TextBlock x:Name="WarningsText" TextWrapping="Wrap" Foreground="{DynamicResource WarningBrush}"/>
                 <TextBlock x:Name="RestartText" TextWrapping="Wrap" Foreground="{DynamicResource WarningBrush}" Visibility="Collapsed"/>

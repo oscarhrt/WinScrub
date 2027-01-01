@@ -10,21 +10,47 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <StackPanel Grid.Row="0" MaxWidth="640" HorizontalAlignment="Left">
-            <TextBlock x:Name="PageTitleText" Style="{DynamicResource PageTitle}" Margin="0,0,0,4"/>
-            <TextBlock x:Name="VersionText" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,12"/>
-            <TextBlock x:Name="CopyrightText" TextWrapping="Wrap" Margin="0,0,0,12"/>
-            <TextBlock x:Name="LicenseHeader" Style="{DynamicResource SectionHeader}" Margin="0,0,0,4"/>
-            <TextBlock x:Name="LicenseText" TextWrapping="Wrap" Margin="0,0,0,12"/>
-            <TextBlock x:Name="LinksHeader" Style="{DynamicResource SectionHeader}" Margin="0,0,0,4"/>
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
-                <Button x:Name="RepoButton" Style="{DynamicResource SecondaryButton}" MinWidth="160" Margin="0,0,8,0" Click="OnOpenRepo"/>
-                <Button x:Name="PrivacyButton" Style="{DynamicResource SecondaryButton}" MinWidth="160" Click="OnOpenPrivacy"/>
-            </StackPanel>
-            <StackPanel Orientation="Horizontal">
-                <Button x:Name="CheckUpdatesButton" Style="{DynamicResource PrimaryButton}" MinWidth="160" Margin="0,0,12,0" Click="OnCheckUpdates"/>
-                <TextBlock x:Name="UpdateStatusText" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}"/>
-            </StackPanel>
+        <StackPanel Grid.Row="0">
+            <TextBlock x:Name="PageTitleText" Style="{DynamicResource PageTitle}"/>
+            <TextBlock x:Name="SubtitleText" Style="{DynamicResource SubtitleText}" TextWrapping="Wrap" Margin="0,2,0,0"/>
         </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
+            <StackPanel MaxWidth="640" HorizontalAlignment="Left">
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Border Width="44" Height="44" CornerRadius="10" Background="{DynamicResource AccentBrush}">
+                                <TextBlock Text="W" Foreground="White" FontSize="24" FontWeight="Bold"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="WinScrub" FontSize="18" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="VersionText" Foreground="{DynamicResource TextMutedBrush}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock x:Name="CopyrightText" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock x:Name="LicenseHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,6"/>
+                        <TextBlock x:Name="LicenseText" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{DynamicResource Card}">
+                    <StackPanel>
+                        <TextBlock x:Name="LinksHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,8"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <Button x:Name="RepoButton" Style="{DynamicResource SecondaryButton}" MinWidth="160" Margin="0,0,8,0" Click="OnOpenRepo"/>
+                            <Button x:Name="PrivacyButton" Style="{DynamicResource SecondaryButton}" MinWidth="160" Click="OnOpenPrivacy"/>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="CheckUpdatesButton" Style="{DynamicResource PrimaryButton}" MinWidth="160" Margin="0,0,12,0" Click="OnCheckUpdates"/>
+                            <TextBlock x:Name="UpdateStatusText" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </UserControl>

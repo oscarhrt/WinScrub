@@ -31,6 +31,8 @@ public partial class CleanerPage : UserControl, ICleanerDialogs
         this.platformFactory = platformFactory;
         viewModel = new CleanerViewModel(services, platformFactory);
         viewModel.PageTitle = UiStringsBridge.Get("Nav.Cleaner");
+        viewModel.Subtitle = UiStringsBridge.Get("Cleaner.Subtitle");
+        viewModel.ItemsHeader = UiStringsBridge.Get("Cleaner.ItemsHeader");
         viewModel.DrivesHeader = UiStringsBridge.Get("Cleaner.DrivesHeader");
         viewModel.SelectSafeText = UiStringsBridge.Get("Cleaner.SelectSafeButton");
         viewModel.SelectAllText = UiStringsBridge.Get("Cleaner.SelectAllButton");
@@ -66,6 +68,8 @@ public partial class CleanerPage : UserControl, ICleanerDialogs
     public void RefreshTexts()
     {
         viewModel.PageTitle = UiStringsBridge.Get("Nav.Cleaner");
+        viewModel.Subtitle = UiStringsBridge.Get("Cleaner.Subtitle");
+        viewModel.ItemsHeader = UiStringsBridge.Get("Cleaner.ItemsHeader");
         viewModel.DrivesHeader = UiStringsBridge.Get("Cleaner.DrivesHeader");
         viewModel.SelectSafeText = UiStringsBridge.Get("Cleaner.SelectSafeButton");
         viewModel.SelectAllText = UiStringsBridge.Get("Cleaner.SelectAllButton");

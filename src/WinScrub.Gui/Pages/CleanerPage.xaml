@@ -6,84 +6,133 @@
              mc:Ignorable="d"
              d:DesignHeight="600" d:DesignWidth="900">
     <UserControl.Resources>
-        <Style x:Key="RiskBadge" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="11"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+        <Style x:Key="RiskBadge" TargetType="Border">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="7,1"/>
             <Setter Property="Margin" Value="8,0,0,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Background" Value="{DynamicResource BadgeBackBrush}"/>
+        </Style>
+        <Style x:Key="RiskBadgeText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding RiskKind}" Value="Safe">
+                    <Setter Property="Foreground" Value="{DynamicResource SafeBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding RiskKind}" Value="Caution">
+                    <Setter Property="Foreground" Value="{DynamicResource WarningBrush}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding RiskKind}" Value="Advanced">
+                    <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
     </UserControl.Resources>
     <Grid Margin="24,16,24,16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" Style="{DynamicResource PageTitle}" Text="{Binding PageTitle}"/>
+        <!-- Page header -->
+        <StackPanel Grid.Row="0">
+            <TextBlock Style="{DynamicResource PageTitle}" Text="{Binding PageTitle}"/>
+            <TextBlock Style="{DynamicResource SubtitleText}" Text="{Binding Subtitle}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+        </StackPanel>
 
         <!-- Drives -->
-        <GroupBox Grid.Row="1" Header="{Binding DrivesHeader}" Margin="0,8,0,8" Padding="8">
-            <ItemsControl ItemsSource="{Binding Drives}">
-                <ItemsControl.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <WrapPanel/>
-                    </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <CheckBox Content="{Binding CapacityText}" IsChecked="{Binding IsSelected, Mode=TwoWay}" Margin="0,0,16,4"/>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-        </GroupBox>
+        <Border Grid.Row="1" Style="{DynamicResource Card}" Padding="12,8,12,4" Margin="0,12,0,10">
+            <StackPanel>
+                <TextBlock Text="{Binding DrivesHeader}" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <ItemsControl ItemsSource="{Binding Drives}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox Content="{Binding CapacityText}" IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                      Margin="0,0,18,6"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+
+        <!-- Categories header -->
+        <DockPanel Grid.Row="2" Margin="0,0,0,6" LastChildFill="True">
+            <TextBlock DockPanel.Dock="Right" Text="{Binding ScanSummaryText}" Foreground="{DynamicResource TextMutedBrush}"
+                       VerticalAlignment="Center" Margin="12,0,0,0"/>
+            <TextBlock Text="{Binding ItemsHeader}" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </DockPanel>
 
         <!-- Items -->
-        <ListBox Grid.Row="2" ItemsSource="{Binding Items}" Margin="0,0,0,8"
-                 HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                 BorderBrush="{DynamicResource BorderBrush}">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <Grid Margin="4,6,4,6">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalAlignment="Center"
-                                  IsEnabled="{Binding CanSelect}"/>
-                        <StackPanel Grid.Column="1" Margin="8,0,8,0" VerticalAlignment="Center">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
-                                <TextBlock Text="{Binding RiskText}" Style="{StaticResource RiskBadge}"/>
+        <Border Grid.Row="3" Style="{DynamicResource Card}" Padding="4" Margin="0,0,0,8">
+            <ListBox ItemsSource="{Binding Items}"
+                     HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     Background="Transparent" BorderThickness="0">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="4,6,4,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <CheckBox Grid.Column="0" IsChecked="{Binding IsSelected, Mode=TwoWay}" VerticalAlignment="Center"
+                                      IsEnabled="{Binding CanSelect}"/>
+                            <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold"/>
+                                    <Border Style="{StaticResource RiskBadge}">
+                                        <TextBlock Text="{Binding RiskText}" Style="{StaticResource RiskBadgeText}"/>
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock Text="{Binding Description}" Foreground="{DynamicResource TextMutedBrush}"
+                                           TextWrapping="Wrap" FontSize="12" Margin="0,2,0,0"/>
                             </StackPanel>
-                            <TextBlock Text="{Binding Description}" Foreground="{DynamicResource TextMutedBrush}"
-                                       TextWrapping="Wrap" FontSize="12"/>
-                        </StackPanel>
-                        <TextBlock Grid.Column="2" Text="{Binding ScanStatusText}" VerticalAlignment="Center"
-                                   Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,12,0"/>
-                        <TextBlock Grid.Column="3" Text="{Binding CleanStatusText}" VerticalAlignment="Center"
-                                   Foreground="{DynamicResource TextMutedBrush}"/>
-                    </Grid>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+                            <TextBlock Grid.Column="2" Text="{Binding ScanStatusText}" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,12,0"/>
+                            <TextBlock Grid.Column="3" Text="{Binding CleanStatusText}" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextMutedBrush}"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Border>
+
+        <!-- Progress -->
+        <Border Grid.Row="4" Style="{DynamicResource Card}" Padding="12,10" Margin="0,0,0,8"
+                Visibility="{Binding IsProgressVisible, Converter={StaticResource BoolToVisibility}}">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,6" LastChildFill="True">
+                    <TextBlock DockPanel.Dock="Right" Text="{Binding ProgressPercentText}" FontWeight="SemiBold"
+                               Foreground="{DynamicResource AccentBrush}" Margin="12,0,0,0"/>
+                    <TextBlock Text="{Binding ProgressText}" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+                <ProgressBar Value="{Binding ProgressValue, Mode=OneWay}" IsIndeterminate="{Binding IsProgressIndeterminate, Mode=OneWay}"
+                             Height="8"/>
+            </StackPanel>
+        </Border>
 
         <!-- Status + actions -->
-        <Grid Grid.Row="3">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
-            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,4,0,4">
+        <StackPanel Grid.Row="5">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                 <Button Content="{Binding SelectSafeText}" Click="OnSelectSafe" Style="{DynamicResource SecondaryButton}" Margin="0,0,8,0" MinWidth="100"/>
                 <Button Content="{Binding SelectAllText}" Click="OnSelectAll" Style="{DynamicResource SecondaryButton}" Margin="0,0,8,0" MinWidth="100"/>
                 <Button Content="{Binding ClearText}" Click="OnClear" Style="{DynamicResource SecondaryButton}" Margin="0,0,16,0" MinWidth="100"/>
                 <TextBlock Text="{Binding SelectedTotalText}" VerticalAlignment="Center" FontWeight="SemiBold"/>
             </StackPanel>
-            <DockPanel Grid.Row="1" LastChildFill="False">
+            <DockPanel LastChildFill="False">
                 <TextBlock DockPanel.Dock="Left" Text="{Binding StatusText}" VerticalAlignment="Center"
                            TextTrimming="CharacterEllipsis" MaxWidth="420"/>
                 <Button DockPanel.Dock="Right" Content="{Binding ScanText}" Click="OnScan" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" MinWidth="110"
@@ -93,6 +142,6 @@
                 <Button DockPanel.Dock="Right" Content="{Binding OneClickText}" Click="OnOneClick" Style="{DynamicResource PrimaryButton}" Margin="8,0,0,0" MinWidth="130"
                         IsEnabled="{Binding CanStart}"/>
             </DockPanel>
-        </Grid>
+        </StackPanel>
     </Grid>
 </UserControl>

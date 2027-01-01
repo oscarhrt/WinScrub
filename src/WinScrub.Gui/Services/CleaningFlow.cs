@@ -157,24 +157,49 @@ public sealed class CleaningFlow
 
     private async void RunClean(IPlatform platform, PendingClean pending)
     {
-        var restorePoint = TryCreateRestorePoint();
-        if (restorePoint.Attempted && !restorePoint.Succeeded)
-        {
-            if (!dialogs.ConfirmContinueWithoutRestorePoint(restorePoint.Message))
-            {
-                viewModel.StatusText = UiStringsBridge.Get("Cleaner.Status.Cancelled");
-                return;
-            }
-        }
-
-        var cleaner = new CleanupCleaner(services.Manifest, platform);
-        var request = new CleanRequest(pending.Drives, pending.ItemIds, services.Settings.CustomCleanupFolders);
+        var generation = viewModel.BeginProgress(
+            UiStringsBridge.Get("Cleaner.Status.RestorePoint"), indeterminate: true);
+        viewModel.StatusText = UiStringsBridge.Get("Cleaner.Status.RestorePoint");
         try
         {
+            // Off the UI thread: the progress panel must stay responsive/animated while
+            // the restore point is being created.
+            var restorePoint = await Task.Run(() => TryCreateRestorePoint());
+            if (restorePoint.Attempted && !restorePoint.Succeeded)
+            {
+                if (!dialogs.ConfirmContinueWithoutRestorePoint(restorePoint.Message))
+                {
+                    viewModel.StatusText = UiStringsBridge.Get("Cleaner.Status.Cancelled");
+                    return;
+                }
+            }
+
+            var cleaner = new CleanupCleaner(services.Manifest, platform);
+            var request = new CleanRequest(pending.Drives, pending.ItemIds, services.Settings.CustomCleanupFolders);
+            var progress = new Progress<CleanProgress>(p =>
+            {
+                // CleanProgress.ItemIndex is 1-based.
+                var completed = p.Completed ? p.ItemIndex : p.ItemIndex - 1;
+                var percent = p.ItemCount > 0 ? completed * 100.0 / p.ItemCount : 0;
+                var text = UiStringsBridge.Format(
+                    "Cleaner.Status.Cleaning", p.ItemIndex, p.ItemCount, viewModel.TitleOf(p.ItemId));
+                viewModel.ReportProgress(generation, text, percent);
+                viewModel.StatusText = text;
+            });
+
+            var initialText = pending.ItemIds.Length > 0
+                ? UiStringsBridge.Format(
+                    "Cleaner.Status.Cleaning", 1, pending.ItemIds.Length, viewModel.TitleOf(pending.ItemIds[0]))
+                : UiStringsBridge.Get("Cleaner.Status.RestorePoint");
+            viewModel.ReportProgress(generation, initialText, 0, indeterminate: true);
+            viewModel.StatusText = initialText;
+
             // Do NOT use ConfigureAwait(false) here: the continuation appends to history
             // and opens the summary window, which must run on the WPF dispatcher thread.
             // CleanAsync already offloads the actual deletion work to a worker thread.
-            var result = await cleaner.CleanAsync(request, null, CancellationToken.None);
+            var result = await cleaner.CleanAsync(request, progress, CancellationToken.None);
+            viewModel.EndProgress(generation);
+            viewModel.ApplyClean(result);
             var runId = Guid.NewGuid().ToString("N");
             var record = BuildHistoryRecord(runId, pending.IsOneClick ? "oneClick" : "standard", platform.IsAdministrator, restorePoint, result);
             services.HistoryStore.Append(record);
@@ -188,6 +213,10 @@ public sealed class CleaningFlow
         catch (Exception ex)
         {
             viewModel.StatusText = UiStringsBridge.Format("Cleaner.Status.Failed", ex.Message);
+        }
+        finally
+        {
+            viewModel.EndProgress(generation);
         }
     }
 

@@ -46,6 +46,12 @@ public sealed class CleanItemRow : ObservableObject
         }
     }
 
+    /// <summary>
+    /// Machine-stable risk key (Safe/Caution/Advanced) used by XAML triggers to
+    /// colour the badge; unlike <see cref="RiskText"/> it is not localized.
+    /// </summary>
+    public string RiskKind => RiskKey(Item.Risk);
+
     public bool IsRisky => Item.Risk != CleanupRisk.Safe;
 
     public bool RequiresAdmin => Item.RequiresAdmin;

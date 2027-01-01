@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -28,6 +29,8 @@ public sealed class CleanerViewModel : ObservableObject
     private string scanSummaryText = "";
     private bool isOneClick;
     private string pageTitle = "";
+    private string subtitle = "";
+    private string itemsHeader = "";
     private string drivesHeader = "";
     private string selectSafeText = "";
     private string selectAllText = "";
@@ -37,6 +40,12 @@ public sealed class CleanerViewModel : ObservableObject
     private string oneClickText = "";
     private IReadOnlyList<DriveRow> drives;
     private IReadOnlyList<CleanItemRow> items;
+    private int progressGeneration;
+    private bool isProgressVisible;
+    private bool isProgressIndeterminate;
+    private double progressValue;
+    private string progressText = "";
+    private string progressPercentText = "";
 
     public CleanerViewModel(GuiAppServices services, Func<IPlatform> platformFactory)
     {
@@ -98,6 +107,8 @@ public sealed class CleanerViewModel : ObservableObject
     }
 
     public string PageTitle { get => pageTitle; set => SetProperty(ref pageTitle, value); }
+    public string Subtitle { get => subtitle; set => SetProperty(ref subtitle, value); }
+    public string ItemsHeader { get => itemsHeader; set => SetProperty(ref itemsHeader, value); }
     public string DrivesHeader { get => drivesHeader; set => SetProperty(ref drivesHeader, value); }
     public string SelectSafeText { get => selectSafeText; set => SetProperty(ref selectSafeText, value); }
     public string SelectAllText { get => selectAllText; set => SetProperty(ref selectAllText, value); }
@@ -105,6 +116,36 @@ public sealed class CleanerViewModel : ObservableObject
     public string ScanText { get => scanText; set => SetProperty(ref scanText, value); }
     public string CleanText { get => cleanText; set => SetProperty(ref cleanText, value); }
     public string OneClickText { get => oneClickText; set => SetProperty(ref oneClickText, value); }
+
+    public bool IsProgressVisible
+    {
+        get => isProgressVisible;
+        private set => SetProperty(ref isProgressVisible, value);
+    }
+
+    public bool IsProgressIndeterminate
+    {
+        get => isProgressIndeterminate;
+        private set => SetProperty(ref isProgressIndeterminate, value);
+    }
+
+    public double ProgressValue
+    {
+        get => progressValue;
+        private set => SetProperty(ref progressValue, value);
+    }
+
+    public string ProgressText
+    {
+        get => progressText;
+        private set => SetProperty(ref progressText, value);
+    }
+
+    public string ProgressPercentText
+    {
+        get => progressPercentText;
+        private set => SetProperty(ref progressPercentText, value);
+    }
 
     private static string UiStringsOf(string key)
     {
@@ -161,6 +202,7 @@ public sealed class CleanerViewModel : ObservableObject
             row.IsSelected = row.Item.DefaultSelected;
         }
 
+        HideProgress();
         StatusText = UiStringsOf("Cleaner.Status.Idle");
         ScanSummaryText = "";
         UpdateSelectedTotal();
@@ -239,18 +281,21 @@ public sealed class CleanerViewModel : ObservableObject
         CancelOperations();
         scanCts = new CancellationTokenSource();
         var token = scanCts.Token;
-        IsBusy = true;
-        StatusText = UiStringsOf("Cleaner.Status.Scanning");
+        var initialScanText = UiStringsBridge.Format("Cleaner.Status.Scanning", 1, itemIds.Length, TitleOf(itemIds[0]));
+        var generation = BeginProgress(initialScanText, indeterminate: true);
+        StatusText = initialScanText;
 
         var scanner = new CleanupScanner(services.Manifest, platform);
         var capturedDrives = drives;
         var capturedItems = itemIds;
         var progress = new Progress<ScanProgress>(p =>
         {
-            if (!p.Completed)
-            {
-                StatusText = UiStringsBridge.Format("Cleaner.Status.Scanning", p.ItemIndex + 1, p.ItemCount, TitleOf(p.ItemId));
-            }
+            // ScanProgress.ItemIndex is 1-based; completed items are already done, the
+            // one being scanned is still in progress.
+            var completed = p.Completed ? p.ItemIndex : p.ItemIndex - 1;
+            var percent = p.ItemCount > 0 ? completed * 100.0 / p.ItemCount : 0;
+            var text = UiStringsBridge.Format("Cleaner.Status.Scanning", p.ItemIndex, p.ItemCount, TitleOf(p.ItemId));
+            ReportProgress(generation, text, percent);
         });
 
         var request = new ScanRequest(capturedDrives, capturedItems, services.Settings.CustomCleanupFolders);
@@ -258,17 +303,17 @@ public sealed class CleanerViewModel : ObservableObject
         // ScanAsync/ CleanAsync already run their work on a thread-pool thread, so we
         // await them on the UI thread: the continuations must return to the dispatcher
         // to touch bound properties (a Task.Run here would resume on a pool thread).
-        _ = RunScanAsync(scanner, request, progress, token);
+        _ = RunScanAsync(scanner, request, progress, token, generation);
         return true;
     }
 
-    private async Task RunScanAsync(CleanupScanner scanner, ScanRequest request, IProgress<ScanProgress> progress, CancellationToken token)
+    private async Task RunScanAsync(CleanupScanner scanner, ScanRequest request, IProgress<ScanProgress> progress, CancellationToken token, int generation)
     {
+        ScanResult? result = null;
         try
         {
-            var result = await scanner.ScanAsync(request, progress, token);
+            result = await scanner.ScanAsync(request, progress, token);
             ApplyScan(result);
-            ScanCompleted?.Invoke(result);
         }
         catch (OperationCanceledException)
         {
@@ -280,7 +325,14 @@ public sealed class CleanerViewModel : ObservableObject
         }
         finally
         {
-            IsBusy = false;
+            EndProgress(generation);
+        }
+
+        // Raised after EndProgress so a one-click continuation starts its clean into a
+        // progress panel this scan is finished with.
+        if (result is not null)
+        {
+            ScanCompleted?.Invoke(result);
         }
     }
 
@@ -322,29 +374,31 @@ public sealed class CleanerViewModel : ObservableObject
         CancelOperations();
         cleanCts = new CancellationTokenSource();
         var token = cleanCts.Token;
-        IsBusy = true;
-        StatusText = UiStringsOf("Cleaner.Status.Cleaning");
+        var initialCleanText = UiStringsBridge.Format("Cleaner.Status.Cleaning", 1, itemIds.Length, TitleOf(itemIds[0]));
+        var generation = BeginProgress(initialCleanText, indeterminate: true);
+        StatusText = initialCleanText;
 
         var cleaner = new CleanupCleaner(services.Manifest, platform);
         var capturedDrives = drives;
         var capturedItems = itemIds;
         var progress = new Progress<CleanProgress>(p =>
         {
-            if (!p.Completed)
-            {
-                StatusText = UiStringsBridge.Format("Cleaner.Status.Cleaning", p.ItemIndex + 1, p.ItemCount, TitleOf(p.ItemId));
-            }
+            // CleanProgress.ItemIndex is 1-based.
+            var completed = p.Completed ? p.ItemIndex : p.ItemIndex - 1;
+            var percent = p.ItemCount > 0 ? completed * 100.0 / p.ItemCount : 0;
+            var text = UiStringsBridge.Format("Cleaner.Status.Cleaning", p.ItemIndex, p.ItemCount, TitleOf(p.ItemId));
+            ReportProgress(generation, text, percent);
         });
 
         var request = new CleanRequest(capturedDrives, capturedItems, services.Settings.CustomCleanupFolders);
 
         // Same UI-thread continuation rule as RunScanAsync: CleanAsync already offloads
         // the deletion work, so awaiting it directly keeps ApplyClean on the dispatcher.
-        _ = RunCleanAsync(cleaner, request, progress, token);
+        _ = RunCleanAsync(cleaner, request, progress, token, generation);
         return true;
     }
 
-    private async Task RunCleanAsync(CleanupCleaner cleaner, CleanRequest request, IProgress<CleanProgress> progress, CancellationToken token)
+    private async Task RunCleanAsync(CleanupCleaner cleaner, CleanRequest request, IProgress<CleanProgress> progress, CancellationToken token, int generation)
     {
         try
         {
@@ -361,13 +415,13 @@ public sealed class CleanerViewModel : ObservableObject
         }
         finally
         {
-            IsBusy = false;
+            EndProgress(generation);
         }
     }
 
     public event Action<CleanResult>? CleanCompleted;
 
-    private void ApplyClean(CleanResult result)
+    public void ApplyClean(CleanResult result)
     {
         foreach (var row in Items)
         {
@@ -383,6 +437,67 @@ public sealed class CleanerViewModel : ObservableObject
         StatusText = UiStringsBridge.Format("Cleaner.Status.CleanDone", UiStringsBridge.Bytes(result.TotalBytesCleaned), result.TotalFilesCleaned.ToString("N0"));
         UpdateSelectedTotal();
         CleanCompleted?.Invoke(result);
+    }
+
+    /// <summary>
+    /// Starts a progress session and returns its generation token. Reports from an
+    /// older generation are ignored, so a stale scan/clean callback can never overwrite
+    /// the progress of the operation that replaced it.
+    /// </summary>
+    public int BeginProgress(string text, bool indeterminate)
+    {
+        progressGeneration++;
+        IsBusy = true;
+        IsProgressIndeterminate = indeterminate;
+        ProgressValue = 0;
+        ProgressText = text;
+        ProgressPercentText = indeterminate ? "" : "0%";
+        IsProgressVisible = true;
+        return progressGeneration;
+    }
+
+    /// <summary>
+    /// Updates the progress session identified by <paramref name="generation"/>.
+    /// </summary>
+    public void ReportProgress(int generation, string text, double value, bool indeterminate = false)
+    {
+        if (generation != progressGeneration)
+        {
+            return;
+        }
+
+        var clamped = Math.Max(0, Math.Min(100, value));
+        IsProgressIndeterminate = indeterminate;
+        ProgressValue = clamped;
+        ProgressText = text;
+        ProgressPercentText = indeterminate
+            ? ""
+            : Math.Round(clamped).ToString(CultureInfo.InvariantCulture) + "%";
+    }
+
+    /// <summary>
+    /// Ends the progress session identified by <paramref name="generation"/>; a stale
+    /// session never hides the progress of a newer operation.
+    /// </summary>
+    public void EndProgress(int generation)
+    {
+        if (generation != progressGeneration)
+        {
+            return;
+        }
+
+        HideProgress();
+        IsBusy = false;
+    }
+
+    private void HideProgress()
+    {
+        progressGeneration++;
+        IsProgressVisible = false;
+        IsProgressIndeterminate = false;
+        ProgressValue = 0;
+        ProgressText = "";
+        ProgressPercentText = "";
     }
 
     public void CancelOperations()

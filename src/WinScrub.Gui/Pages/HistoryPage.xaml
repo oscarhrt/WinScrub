@@ -15,7 +15,10 @@
         <DockPanel Grid.Row="0" LastChildFill="True">
             <Button DockPanel.Dock="Right" x:Name="ExportJsonButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" MinWidth="110" Click="OnExportJson"/>
             <Button DockPanel.Dock="Right" x:Name="ExportCsvButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" MinWidth="110" Click="OnExportCsv"/>
-            <TextBlock x:Name="PageTitleText" Style="{DynamicResource PageTitle}"/>
+            <StackPanel>
+                <TextBlock x:Name="PageTitleText" Style="{DynamicResource PageTitle}"/>
+                <TextBlock x:Name="SubtitleText" Style="{DynamicResource SubtitleText}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+            </StackPanel>
         </DockPanel>
 
         <DockPanel Grid.Row="1" Margin="0,8,0,8" LastChildFill="True">
@@ -29,41 +32,45 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <ListBox x:Name="RunsList" Grid.Column="0" Margin="0,0,8,0"
-                     BorderBrush="{DynamicResource BorderBrush}"
-                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                     SelectionChanged="OnRunSelected">
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding RunLine}" TextWrapping="Wrap" Margin="2,4"/>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
+            <Border Grid.Column="0" Style="{DynamicResource Card}" Padding="4" Margin="0,0,12,0">
+                <ListBox x:Name="RunsList" Margin="0"
+                         Background="Transparent" BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         SelectionChanged="OnRunSelected">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding RunLine}" TextWrapping="Wrap" Margin="2,4"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
 
-            <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
-                <StackPanel Margin="8,0,0,0">
-                    <TextBlock x:Name="DetailHeadingText" Style="{DynamicResource SubtitleText}" TextWrapping="Wrap"/>
-                    <TextBlock x:Name="DetailTotalsText" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,8"/>
-                    <TextBlock x:Name="ItemsHeader" Style="{DynamicResource SectionHeader}" Margin="0,0,0,4"/>
-                    <ItemsControl x:Name="ItemsList" FontSize="12">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Line}" TextWrapping="Wrap" Margin="0,2"/>
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
-                    <TextBlock x:Name="FilesHeader" Style="{DynamicResource SectionHeader}" Margin="0,12,0,4"/>
-                    <DataGrid x:Name="FilesGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
-                              HeadersVisibility="Column" FontSize="12" MaxHeight="240">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn x:Name="PathColumn" Header="Path" Binding="{Binding Path}" Width="*" MinWidth="150"/>
-                            <DataGridTextColumn x:Name="SizeColumn" Header="Size" Binding="{Binding BytesText}" Width="70"/>
-                            <DataGridTextColumn x:Name="StatusColumn" Header="Status" Binding="{Binding StatusText}" Width="78"/>
-                            <DataGridTextColumn x:Name="ReasonColumn" Header="Reason" Binding="{Binding Reason}" Width="110"/>
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </StackPanel>
-            </ScrollViewer>
+            <Border Grid.Column="1" Style="{DynamicResource Card}" Padding="14,10">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock x:Name="DetailHeadingText" Style="{DynamicResource SubtitleText}" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="DetailTotalsText" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,8"/>
+                        <TextBlock x:Name="ItemsHeader" Style="{DynamicResource SectionHeader}" Margin="0,0,0,4"/>
+                        <ItemsControl x:Name="ItemsList" FontSize="12">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Line}" TextWrapping="Wrap" Margin="0,2"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock x:Name="FilesHeader" Style="{DynamicResource SectionHeader}" Margin="0,12,0,4"/>
+                        <DataGrid x:Name="FilesGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                                  HeadersVisibility="Column" FontSize="12" MaxHeight="240">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn x:Name="PathColumn" Header="Path" Binding="{Binding Path}" Width="*" MinWidth="150"/>
+                                <DataGridTextColumn x:Name="SizeColumn" Header="Size" Binding="{Binding BytesText}" Width="70"/>
+                                <DataGridTextColumn x:Name="StatusColumn" Header="Status" Binding="{Binding StatusText}" Width="78"/>
+                                <DataGridTextColumn x:Name="ReasonColumn" Header="Reason" Binding="{Binding Reason}" Width="110"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
         </Grid>
     </Grid>
 </UserControl>

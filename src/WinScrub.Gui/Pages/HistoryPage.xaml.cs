@@ -52,6 +52,7 @@ public partial class HistoryPage : UserControl
     private void ApplyTexts()
     {
         PageTitleText.Text = UiStringsBridge.Get("Nav.History");
+        SubtitleText.Text = UiStringsBridge.Get("History.Subtitle");
         SearchLabel.Text = UiStringsBridge.Get("History.SearchLabel");
         SearchBox.Tag = UiStringsBridge.Get("History.SearchPlaceholder");
         ItemsHeader.Text = UiStringsBridge.Get("History.Detail.ItemsHeader");
