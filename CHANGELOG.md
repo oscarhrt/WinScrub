@@ -6,24 +6,32 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.1.0] - 2027-01-01
+
+First public release, published unsigned (the SignPath Foundation code signing application
+is pending).
+
 ### Added
 
-- Solution skeleton: `WinScrub.sln` with WinScrub.Core (netstandard2.0), WinScrub.Cli
-  (net48; net10.0), WinScrub.Gui (WPF, net48; net10.0-windows), and WinScrub.Tests
-  (MSTest, net48; net10.0), plus a GitHub Actions CI workflow.
-- Planning documents: architecture, decisions, roadmap, and the cleanup item draft.
-- Repository documentation: README, contributing guide, security policy, code of conduct,
-  and MIT license.
-- Code signing preparation: SignPath Foundation policy and privacy policy, artifact
-  configurations, the signing composite action, `docs/signing.md`, and the SignPath
-  application draft `docs/signpath-application.md`.
-- Funding entries: GitHub Sponsors and Buy Me a Coffee links in `README.md`,
-  `.github/FUNDING.yml`, and the setup checklist in `docs/funding.md`.
-- Cleanup item manifest: schema version 1 with all 45 items
+- Cleanup engine (`WinScrub.Core`): schema version 1 manifest with all 45 cleanup items
   (`src/WinScrub.Core/Manifest/cleanup-items.json`), strict loader and validation
-  (`ManifestModel`, `ManifestLoader`, `PathTemplate`), English item resources
-  (`Resources/Strings.resx` and `Strings.cs`), the resource generator script
-  `tools/generate-item-resources.ps1`, and manifest schema/validation unit tests.
-
-Nothing has been released yet. The first 0.x release will cover the safe cleanup items;
-1.0 completes the full feature set described in the roadmap.
+  (`ManifestModel`, `ManifestLoader`, `PathTemplate`), scanner (`CleanupScanner`,
+  `FileSystemScanner`, `BrowserCacheLocator`, `DismOutputParser`), cleaner
+  (`CleanupCleaner`, `CleanDeletionEngine`, `PathGuard`, `PathSafety`, `Wildcard`),
+  handlers (files, browserCache, dism, appx, recycleBin, powercfg), settings, history,
+  logging, and the restore point service. Unit tests run on net48 and net10.
+- CLI front end: `scan`, `clean`, `list-items`, `history`, `config`, `update`, `version`,
+  and `help`; JSON output; `--yes` confirmation requirement.
+- WPF GUI: Cleaner, History, Settings and About pages; Confirm/Summary/Telemetry dialogs;
+  one-click mode; themes; 11 UI languages.
+- Packaging: Inno Setup installer and portable ZIP for x64, x86 and ARM64; `.NET
+  Framework 4.8` offline bootstrapper for Windows 7 SP1 / 8.1; self-contained `.NET 10`
+  builds for Windows 10/11; `SHA256SUMS-<arch>.txt`; CycloneDX SBOM.
+- GitHub Actions CI, CodeQL, and release workflows.
+- Code signing preparation: SignPath Foundation code signing policy and privacy policy,
+  artifact configurations for binaries and installer, the signing composite action,
+  `docs/signing.md`, and the SignPath application draft `docs/signpath-application.md`.
+- Documentation: README, architecture, decisions, roadmap, cleanup item list, VM test
+  matrix runbook, contributing guide, security policy, and code of conduct.
+- Funding entries and setup notes in `docs/funding.md`.
+- Windows 7 SP1, 8.1, 10 and 11 (x64) verified in VMs with install → clean → uninstall.

@@ -2,9 +2,10 @@
 
 WinScrub releases are signed through the free code signing programme of the
 [SignPath Foundation](https://signpath.org/terms.html). The certificate is issued to
-SignPath Foundation, so Windows shows SignPath Foundation as the publisher. Nothing has been
-released or signed yet: the first public release is published unsigned, and the SignPath
-Foundation application is filed once that release exists.
+SignPath Foundation, so Windows shows SignPath Foundation as the publisher. The first public
+release (v0.1.0, 2027-01-01) is published unsigned, and the SignPath Foundation application
+was submitted on 2027-01-01. Signing starts with a release after the application is
+accepted.
 
 The project home page section required by the Foundation is in the
 [README](../README.md#code-signing-policy); the privacy policy is
@@ -131,19 +132,22 @@ on a GitHub-hosted runner, then calls the composite action twice:
 
 The `verify-patterns` globs are checked relative to `output-directory` after the action
 downloads the signed artifact. Checksums (`SHA256SUMS`), the portable ZIP and the release
-assets are produced only from verified signed bytes. The release workflow itself is part of
-M4 and is not committed yet.
+assets are produced only from verified signed bytes. The workflow is
+[.github/workflows/release.yml](../.github/workflows/release.yml); it also copies
+`cli.winscrub.dll` with the other binaries and verifies it after signing.
 
 ## First release and application
 
-1. Finish M1-M3, create the public repository and publish the first unsigned release.
-2. Apply at <https://signpath.org/apply> with the repository URL, license (MIT), the
-   release and workflow links, the roles and the privacy policy. The form asks the
+1. Done: the public repository exists and the first unsigned release, v0.1.0, was published
+   on 2027-01-01.
+2. Done 2027-01-01: the signpath.org/apply form was submitted with the repository URL,
+   license (MIT), release and workflow links, roles and privacy policy. The form asks the
    maintainer for name, email and the consent fields; only the maintainer can complete it.
-   The answers to prepare are collected in
+   The answers are collected in
    [signpath-application.md](signpath-application.md); the name and email are entered on
    the form and are not stored in the public repository.
-3. Complete the SignPath portal setup above, then add `SIGNPATH_*` settings to GitHub.
+3. After approval: complete the SignPath portal setup above, then add `SIGNPATH_*`
+   settings to GitHub.
 4. From the next release on, the release workflow signs the binaries and installer.
 
 Until the application is approved, release notes must say the builds are unsigned.

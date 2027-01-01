@@ -20,7 +20,7 @@ on the form.
 | Wikipedia URL | (blank) |
 | Tagline | A Windows disk cleanup utility for reclaiming space from caches, temporary files, logs, and other obsolete data. |
 | Description | WinScrub is a local Windows disk cleanup utility with a WPF GUI and a CLI. It scans caches, temporary files, logs and other obsolete data, shows what can be freed, and lets you choose exactly what to remove. It supports Windows 7/8.1/10/11 in 11 languages and keeps settings, history and logs on your computer. |
-| Reputation | No public releases yet at the time of writing. Update with the release, download and star counts on the day the form is submitted. |
+| Reputation | Public repository with one release at the time of submission: WinScrub v0.1.0 (published 2027-01-01, unsigned) — https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.0. |
 | Category | System Utilities |
 | Maintainer type | Individual maintainer(s) |
 | Build system | GitHub Actions |
@@ -32,6 +32,12 @@ on the form.
 | Consent: Code of Conduct | accepted (signpath.org/terms) |
 | Consent: data storage | accepted |
 | Marketing consent | not given |
+
+## Submission status
+
+Submitted 2027-01-01 through the form at <https://signpath.org/apply>. The form confirmed:
+"Form submitted — Thank you, we'll be in touch soon." Awaiting the SignPath Foundation
+review; no portal action is possible until the application is accepted.
 
 ## Before submitting
 

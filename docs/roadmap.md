@@ -34,12 +34,14 @@ portable packages.
   pages; Confirm/Summary/Telemetry dialogs; themes; view models; 11 languages). Manual
   smoke test and screenshot review were done on Windows 10/11 (see `.smoke/`); the
   Windows 7/8/10/11 VM matrix passed on 2027-01-01.
-- M4 in progress: the Inno Setup installer (`installer/WinScrub.iss`), portable packaging
-  (`tools/package.ps1`), and the CI/CodeQL/release workflows plus the SignPath action are
-  in place. Local staging has produced `WinScrub-0.1.0-x64-setup.exe` and portable payloads.
-  Install → clean → uninstall verification in VMs (Win7 SP1, Win8.1, Win10, Win11 x64)
-  passed on 2027-01-01. Remaining: SignPath signing dry run and the first tagged release.
-  The VM matrix runbook is `docs/vm-test-matrix.md`.
+- M4 release pipeline complete: the Inno Setup installer (`installer/WinScrub.iss`), portable
+  packaging (`tools/package.ps1`), and the CI/CodeQL/release workflows plus the SignPath
+  action are in place. Local staging produced `WinScrub-0.1.0-x64-setup.exe` and portable
+  payloads. Install → clean → uninstall verification in VMs (Win7 SP1, Win8.1, Win10,
+  Win11 x64) passed on 2027-01-01 (runbook: `docs/vm-test-matrix.md`). The first tagged
+  release, v0.1.0 (unsigned), was published on 2027-01-01 by the release workflow. The
+  SignPath Foundation application was submitted the same day; the SignPath portal setup
+  and the signing dry run wait for approval, and signing starts with the next release.
 
 ## Definition of done for 1.0
 
@@ -65,11 +67,10 @@ portable packages.
 
 - SemVer. Tags `vX.Y.Z`; release notes list changes.
 - GitHub Releases host installers, portable ZIPs and the changelog.
-- The repository is already public (before the first release). The first
-  public release is unsigned; the SignPath Foundation code signing application is filed
-  now that the repository is public, and signing starts with the following release.
-  Preparation (artifact configurations, the signing composite action and `docs/signing.md`)
-  is in the repository from M0.
+- The repository is public. The first public release, v0.1.0 (2027-01-01), is unsigned;
+  the SignPath Foundation code signing application was submitted on 2027-01-01 and signing
+  starts with a release after acceptance. Preparation (artifact configurations, the
+  signing composite action and `docs/signing.md`) has been in the repository from M0.
 - Update check reads GitHub Releases at startup at most once per 24 hours, and on demand.
 
 ## Open items
@@ -80,5 +81,10 @@ portable packages.
   `net10.0-windows` (net8 LTS support ends November 2026).
 - Done 2027-01-01: the VM test matrix in `docs/vm-test-matrix.md` was executed on x64 —
   Windows 7 SP1, 8.1, 10 and 11 all passed install → clean → uninstall.
+- Done 2027-01-01: v0.1.0 published unsigned (installers and portable ZIPs for x64, x86 and
+  ARM64; SHA256SUMS; SBOM).
+- Submitted 2027-01-01: SignPath Foundation application; awaiting review. After approval:
+  SignPath portal project/policy/artifact configurations, GitHub variables and
+  `SIGNPATH_API_TOKEN` secret, then a signed release.
 - Review placeholder translations with native speakers.
 - Replace the placeholder icon when final artwork is supplied.
