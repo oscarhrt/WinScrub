@@ -29,16 +29,17 @@ portable packages.
   logging, and the restore point service. Unit tests are green on net48 and net10.
 - M2 complete: the CLI front end is implemented (`scan`, `clean`, `list-items`, `history`,
   `config`, `update`, `version`, `help`; JSON output; `--yes` requirement). End-to-end run
-  on a real machine is still pending the VM matrix below.
+  in the VM matrix passed (Windows 7 SP1, 8.1, 10, 11 x64).
 - M3 complete: the WPF GUI front end is implemented (Cleaner, History, Settings, About
   pages; Confirm/Summary/Telemetry dialogs; themes; view models; 11 languages). Manual
-  smoke test and screenshot review were done on Windows 10/11 (see `.smoke/`); the full
-  Windows 7/8/10/11 VM matrix is still pending below.
+  smoke test and screenshot review were done on Windows 10/11 (see `.smoke/`); the
+  Windows 7/8/10/11 VM matrix passed on 2027-01-01.
 - M4 in progress: the Inno Setup installer (`installer/WinScrub.iss`), portable packaging
   (`tools/package.ps1`), and the CI/CodeQL/release workflows plus the SignPath action are
   in place. Local staging has produced `WinScrub-0.1.0-x64-setup.exe` and portable payloads.
-  Remaining: install → clean → uninstall verification in VMs, SignPath signing dry run,
-  and the first tagged release.
+  Install → clean → uninstall verification in VMs (Win7 SP1, Win8.1, Win10, Win11 x64)
+  passed on 2027-01-01. Remaining: SignPath signing dry run and the first tagged release.
+  The VM matrix runbook is `docs/vm-test-matrix.md`.
 
 ## Definition of done for 1.0
 
@@ -77,6 +78,7 @@ portable packages.
   the manifest).
 - Confirmed 2026-12-31: the modern target moves from `net8.0-windows` to
   `net10.0-windows` (net8 LTS support ends November 2026).
-- Plan the Windows 7/8 VM test matrix.
+- Done 2027-01-01: the VM test matrix in `docs/vm-test-matrix.md` was executed on x64 —
+  Windows 7 SP1, 8.1, 10 and 11 all passed install → clean → uninstall.
 - Review placeholder translations with native speakers.
 - Replace the placeholder icon when final artwork is supplied.

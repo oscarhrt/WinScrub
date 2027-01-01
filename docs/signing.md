@@ -14,7 +14,7 @@ The project home page section required by the Foundation is in the
 
 | Artifact | Signing request | Configuration |
 | --- | --- | --- |
-| `WinScrub.exe`, `cli.winscrub.exe`, `WinScrub*.dll` | first, as one ZIP named `binaries-unsigned` | [binaries.xml](../.signpath/artifact-configurations/binaries.xml) (`binaries`) |
+| `WinScrub.exe`, `cli.winscrub.exe`, `WinScrub.dll`, `WinScrub.Core.dll`, `cli.winscrub.dll` | first, as one ZIP named `binaries-unsigned` | [binaries.xml](../.signpath/artifact-configurations/binaries.xml) (`binaries`) |
 | `WinScrub-<version>-<arch>-setup.exe` | second, after the installer is built from the signed binaries | [installer.xml](../.signpath/artifact-configurations/installer.xml) (`installer`) |
 
 Signing is two-stage because the installer embeds the application files. Inno Setup is
@@ -29,6 +29,11 @@ The configurations enforce the PE metadata the project files must set:
 
 - Product name `WinScrub`, company name `OscarHRT`, and the release version for product and
   file version (the workflow passes `version` without the leading `v`).
+- `original-filename`: the .NET apphost executables report the managed assembly name as
+  their `OriginalFilename` (`WinScrub.exe` → `WinScrub.dll`, `cli.winscrub.exe` →
+  `cli.winscrub.dll`), so `binaries.xml` overrides those two per file and leaves
+  `${file.name}` on the DLLs, where the value matches the file name. `WinScrub*.dll` does
+  not match `cli.winscrub.dll`, so that assembly is listed explicitly.
 - Inno Setup pads the installer's `ProductName` and `CompanyName` fields to 60 characters
   with spaces, so `installer.xml` spells those padded values out. The version field is
   padded to 50 characters and is not constrained by a parameter; instead the workflow

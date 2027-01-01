@@ -43,10 +43,12 @@ set as 1.0.
 
 | Windows version | GUI | CLI |
 | --- | --- | --- |
-| Windows 7 SP1 | Planned | Planned |
-| Windows 8.1 | Planned | Planned |
-| Windows 10 | Planned | Planned |
-| Windows 11 | Planned | Planned |
+| Windows 7 SP1 | Supported | Supported |
+| Windows 8.1 | Supported | Supported |
+| Windows 10 | Supported | Supported |
+| Windows 11 | Supported | Supported |
+
+All four rows were verified in VMs (x64) with install → clean → uninstall.
 
 Architectures: x64, x86, and ARM64.
 
