@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- TODO review: placeholder machine translations -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Item.terminal-server-cache.Title" xml:space="preserve">
+    <value>Terminal Server-Clientcache</value>
+  </data>
+  <data name="Item.terminal-server-cache.Description" xml:space="preserve">
+    <value>Zwischengespeicherte Bitmaps aus Remotedesktop-Sitzungen des aktuellen Benutzers. Der Cache wird bei der nächsten Verbindung neu aufgebaut.</value>
+  </data>
+  <data name="Item.windows-update-cache.Title" xml:space="preserve">
+    <value>Windows Update-Cache</value>
+  </data>
+  <data name="Item.windows-update-cache.Description" xml:space="preserve">
+    <value>Heruntergeladene Windows Update-Dateien. Der Ordner wird nicht geleert, solange Windows Update ihn verwendet; gesperrte Dateien werden übersprungen.</value>
+  </data>
+  <data name="Item.wininet-cache.Title" xml:space="preserve">
+    <value>Webcache (Internet-Cache)</value>
+  </data>
+  <data name="Item.wininet-cache.Description" xml:space="preserve">
+    <value>Temporäre Internetdateien des aktuellen Windows-Benutzers. Websites laden sie beim nächsten Besuch erneut.</value>
+  </data>
+  <data name="Item.cookies.Title" xml:space="preserve">
+    <value>Cookies</value>
+  </data>
+  <data name="Item.cookies.Description" xml:space="preserve">
+    <value>Cookies von Websites in Internet Explorer, Chrome, Edge und Firefox. Beim Bereinigen der Cookies werden Sie von Websites abgemeldet.</value>
+  </data>
+  <data name="Item.thumbnail-cache.Title" xml:space="preserve">
+    <value>Miniaturansichtscache</value>
+  </data>
+  <data name="Item.thumbnail-cache.Description" xml:space="preserve">
+    <value>Vorschaubild-Cachedateien des Explorers (thumbcache_*.db) für den aktuellen Benutzer. Miniaturansichten werden bei Bedarf neu erstellt.</value>
+  </data>
+  <data name="Item.d3d-shader-cache.Title" xml:space="preserve">
+    <value>D3D-Shader-Cache</value>
+  </data>
+  <data name="Item.d3d-shader-cache.Description" xml:space="preserve">
+    <value>Direct3D-Shader-Cache für den aktuellen Benutzer. Spiele und Anwendungen bauen ihn beim nächsten Start neu auf.</value>
+  </data>
+  <data name="Item.dotnet-assembly-cache.Title" xml:space="preserve">
+    <value>.NET-Assemblycache</value>
+  </data>
+  <data name="Item.dotnet-assembly-cache.Description" xml:space="preserve">
+    <value>Temporäre ASP.NET-Assemblydateien für den aktuellen Benutzer. Kompilierte Anwendungen werden automatisch neu erzeugt.</value>
+  </data>
+  <data name="Item.delivery-optimization-cache.Title" xml:space="preserve">
+    <value>Übermittlungsoptimierungs-Cache</value>
+  </data>
+  <data name="Item.delivery-optimization-cache.Description" xml:space="preserve">
+    <value>Cache der Übermittlungsoptimierung für Windows Update. Erfordert Administratorrechte.</value>
+  </data>
+  <data name="Item.winsxs-outdated.Title" xml:space="preserve">
+    <value>Veraltete WinSxS-Dateien</value>
+  </data>
+  <data name="Item.winsxs-outdated.Description" xml:space="preserve">
+    <value>Veraltete Komponentenversionen im Windows-Komponentenspeicher, bereinigt mit DISM StartComponentCleanup. Dies kann mehrere Minuten dauern.</value>
+  </data>
+  <data name="Item.invalid-appx-packages.Title" xml:space="preserve">
+    <value>Ungültige App-Pakete</value>
+  </data>
+  <data name="Item.invalid-appx-packages.Description" xml:space="preserve">
+    <value>AppX-Pakete, die auf diesem System nicht mehr registriert sind. Registrierte und funktionierende Pakete werden nie angefasst.</value>
+  </data>
+  <data name="Item.windows-logs.Title" xml:space="preserve">
+    <value>Windows-Protokolle</value>
+  </data>
+  <data name="Item.windows-logs.Description" xml:space="preserve">
+    <value>Windows-Protokolldateien und Ereignisprotokolle. Beim Leeren wird Ereignisverlauf entfernt, den Administratoren noch benötigen könnten.</value>
+  </data>
+  <data name="Item.windows-error-reports.Title" xml:space="preserve">
+    <value>Windows-Fehlerberichte</value>
+  </data>
+  <data name="Item.windows-error-reports.Description" xml:space="preserve">
+    <value>Wartende und archivierte Dateien der Windows-Fehlerberichterstattung für das System und den aktuellen Benutzer.</value>
+  </data>
+  <data name="Item.diagnostic-data.Title" xml:space="preserve">
+    <value>Diagnosedaten</value>
+  </data>
+  <data name="Item.diagnostic-data.Description" xml:space="preserve">
+    <value>Von Windows gesammelte Diagnose- und Feedbackdaten. Die Bereinigung betrifft die Windows-Diagnoseberichte.</value>
+  </data>
+  <data name="Item.crash-dumps.Title" xml:space="preserve">
+    <value>Absturzdumpdateien (.dmp)</value>
+  </data>
+  <data name="Item.crash-dumps.Description" xml:space="preserve">
+    <value>Absturzdumpdateien des aktuellen Benutzers sowie System-Minidumps. Sie helfen bei der Diagnose von Abstürzen.</value>
+  </data>
+  <data name="Item.windows-defender-scan.Title" xml:space="preserve">
+    <value>Windows Defender-Scan</value>
+  </data>
+  <data name="Item.windows-defender-scan.Description" xml:space="preserve">
+    <value>Scan-Cache von Windows Defender und zurückgebliebene Definitionsdateien. Aktive Definitionen werden nie angefasst.</value>
+  </data>
+  <data name="Item.winsxs-temp.Title" xml:space="preserve">
+    <value>Temporäre WinSxS-Dateien</value>
+  </data>
+  <data name="Item.winsxs-temp.Description" xml:space="preserve">
+    <value>Temporäre Dateien im Windows-Komponentenspeicher. Erfordert Administratorrechte.</value>
+  </data>
+  <data name="Item.windows-temp.Title" xml:space="preserve">
+    <value>System-Temporärdateien</value>
+  </data>
+  <data name="Item.windows-temp.Description" xml:space="preserve">
+    <value>Dateien im temporären Windows-Ordner. Verwendete Dateien werden übersprungen.</value>
+  </data>
+  <data name="Item.system-dump.Title" xml:space="preserve">
+    <value>Systemdumpdateien</value>
+  </data>
+  <data name="Item.system-dump.Description" xml:space="preserve">
+    <value>Der Systemspeicherabzug und Kernel-Minidumps. Sie können groß sein und dienen der Diagnose von Systemabstürzen.</value>
+  </data>
+  <data name="Item.recycle-bin.Title" xml:space="preserve">
+    <value>Papierkorb</value>
+  </data>
+  <data name="Item.recycle-bin.Description" xml:space="preserve">
+    <value>Leert den Papierkorb auf den ausgewählten Laufwerken. Aus dem Papierkorb gelöschte Dateien sind endgültig weg.</value>
+  </data>
+  <data name="Item.all-temp.Title" xml:space="preserve">
+    <value>Alle temporären Dateien</value>
+  </data>
+  <data name="Item.all-temp.Description" xml:space="preserve">
+    <value>Temporäre Dateien des aktuellen Benutzers sowie die temporären Systemordner. Überschneidende Dateien werden nur einmal gezählt und gelöscht.</value>
+  </data>
+  <data name="Item.prefetch.Title" xml:space="preserve">
+    <value>Prefetch-Dateien</value>
+  </data>
+  <data name="Item.prefetch.Description" xml:space="preserve">
+    <value>Windows-Prefetch-Dateien. Windows baut sie neu auf, was den ersten Start von Anwendungen verlangsamen kann.</value>
+  </data>
+  <data name="Item.nuget-cache.Title" xml:space="preserve">
+    <value>NuGet-Cache</value>
+  </data>
+  <data name="Item.nuget-cache.Description" xml:space="preserve">
+    <value>HTTP- und Plug-In-Caches von NuGet für den aktuellen Benutzer. Pakete werden bei Bedarf erneut heruntergeladen.</value>
+  </data>
+  <data name="Item.maven-gradle-cache.Title" xml:space="preserve">
+    <value>Maven- / Gradle-Cache</value>
+  </data>
+  <data name="Item.maven-gradle-cache.Description" xml:space="preserve">
+    <value>Heruntergeladene Maven-Artefakte und Gradle-Caches des aktuellen Benutzers. Builds laden sie erneut herunter.</value>
+  </data>
+  <data name="Item.ts-lint-prettier-cache.Title" xml:space="preserve">
+    <value>TypeScript- / ESLint- / Prettier-Cache</value>
+  </data>
+  <data name="Item.ts-lint-prettier-cache.Description" xml:space="preserve">
+    <value>Zwischengespeicherte npm-Pakete, die TypeScript, ESLint und Prettier über npx verwenden. Projektdateien werden nie angefasst.</value>
+  </data>
+  <data name="Item.steam-cache.Title" xml:space="preserve">
+    <value>Steam-Cache</value>
+  </data>
+  <data name="Item.steam-cache.Description" xml:space="preserve">
+    <value>Webcache, Shader-Cache und Download-Cache von Steam. Die Steam-Bibliothek wird über einen Registrierungsschlüssel ermittelt; heruntergeladene Spiele sind nicht betroffen.</value>
+  </data>
+  <data name="Item.directx-shader-cache.Title" xml:space="preserve">
+    <value>DirectX-Shader-Cache</value>
+  </data>
+  <data name="Item.directx-shader-cache.Description" xml:space="preserve">
+    <value>DirectX-Shader-Cache für den aktuellen Benutzer. Programme bauen ihn bei Bedarf neu auf.</value>
+  </data>
+  <data name="Item.onedrive-cache.Title" xml:space="preserve">
+    <value>OneDrive-Cache</value>
+  </data>
+  <data name="Item.onedrive-cache.Description" xml:space="preserve">
+    <value>OneDrive-Setup- und Protokolldateien des aktuellen Benutzers. Synchronisierte Dateien und die Synchronisierungsdatenbank werden nie angefasst.</value>
+  </data>
+  <data name="Item.app-installer-cache.Title" xml:space="preserve">
+    <value>App Installer- / MSIX-Cache</value>
+  </data>
+  <data name="Item.app-installer-cache.Description" xml:space="preserve">
+    <value>Lokaler Cache und temporärer Zustand von App Installer für den aktuellen Benutzer.</value>
+  </data>
+  <data name="Item.sandbox-hyperv-cache.Title" xml:space="preserve">
+    <value>Windows Sandbox- / Hyper-V-Cache</value>
+  </data>
+  <data name="Item.sandbox-hyperv-cache.Description" xml:space="preserve">
+    <value>Cache und temporärer Zustand von Windows Sandbox. Überprüfen Sie vor dem Bereinigen, dass keine virtuelle Maschine läuft.</value>
+  </data>
+  <data name="Item.wsl-docker-cache.Title" xml:space="preserve">
+    <value>WSL- / Docker-Cache</value>
+  </data>
+  <data name="Item.wsl-docker-cache.Description" xml:space="preserve">
+    <value>Docker-Protokolldateien des aktuellen Benutzers. Virtuelle Datenträger (VHDX) und Volumes werden nie gelöscht.</value>
+  </data>
+  <data name="Item.browser-cache.Title" xml:space="preserve">
+    <value>Browser-Cache</value>
+  </data>
+  <data name="Item.browser-cache.Description" xml:space="preserve">
+    <value>Cacheverzeichnisse von Chrome, Edge und Firefox für den aktuellen Benutzer. Websites laden ihre Dateien erneut herunter.</value>
+  </data>
+  <data name="Item.font-cache.Title" xml:space="preserve">
+    <value>Schriftartcache</value>
+  </data>
+  <data name="Item.font-cache.Description" xml:space="preserve">
+    <value>Windows-Schriftartcache. Windows baut ihn neu auf; bis dahin können Schriftarten kurzzeitig anders aussehen.</value>
+  </data>
+  <data name="Item.office-wps-cache.Title" xml:space="preserve">
+    <value>Office- / WPS-Cache</value>
+  </data>
+  <data name="Item.office-wps-cache.Description" xml:space="preserve">
+    <value>Lokale Caches, Einträge zuletzt verwendeter Dateien und temporäre Autospeicherdateien von Microsoft Office und WPS Office. Dokumente werden nie angefasst.</value>
+  </data>
+  <data name="Item.pip-cache.Title" xml:space="preserve">
+    <value>pip-Cache</value>
+  </data>
+  <data name="Item.pip-cache.Description" xml:space="preserve">
+    <value>Der Download-Cache von pip im Benutzerprofil. Pakete werden bei Bedarf erneut heruntergeladen.</value>
+  </data>
+  <data name="Item.npm-yarn-pnpm-cache.Title" xml:space="preserve">
+    <value>npm- / Yarn- / pnpm-Cache</value>
+  </data>
+  <data name="Item.npm-yarn-pnpm-cache.Description" xml:space="preserve">
+    <value>Paketspeicher von npm, Yarn und pnpm im Benutzerprofil. Die node_modules-Ordner von Projekten werden nie angefasst.</value>
+  </data>
+  <data name="Item.windows-old.Title" xml:space="preserve">
+    <value>Vorherige Windows-Installation</value>
+  </data>
+  <data name="Item.windows-old.Description" xml:space="preserve">
+    <value>Der Ordner Windows.old einer vorherigen Windows-Installation. Wird er entfernt, kann das System nicht mehr zurückgesetzt werden.</value>
+  </data>
+  <data name="Item.hibernation-file.Title" xml:space="preserve">
+    <value>Ruhezustandsdatei</value>
+  </data>
+  <data name="Item.hibernation-file.Description" xml:space="preserve">
+    <value>Schaltet den Ruhezustand mit powercfg aus, wodurch hiberfil.sys gelöscht und auch der Schnellstart deaktiviert wird.</value>
+  </data>
+  <data name="Item.windows-store-cache.Title" xml:space="preserve">
+    <value>Microsoft Store-Cache</value>
+  </data>
+  <data name="Item.windows-store-cache.Description" xml:space="preserve">
+    <value>Lokaler Cache und temporärer Zustand der Microsoft Store-App für den aktuellen Benutzer.</value>
+  </data>
+</root>

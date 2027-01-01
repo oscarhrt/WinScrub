@@ -1,0 +1,655 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- TODO review: placeholder machine translations -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App.Title" xml:space="preserve">
+    <value>WinScrub</value>
+  </data>
+  <data name="App.FatalTitle" xml:space="preserve">
+    <value>WinScrub</value>
+  </data>
+  <data name="App.ManifestError" xml:space="preserve">
+    <value>クリーンアップ マニフェストを読み込めませんでした: {0}</value>
+  </data>
+  <data name="Nav.Cleaner" xml:space="preserve">
+    <value>クリーンアップ(_C)</value>
+  </data>
+  <data name="Nav.History" xml:space="preserve">
+    <value>履歴(_H)</value>
+  </data>
+  <data name="Nav.Settings" xml:space="preserve">
+    <value>設定(_S)</value>
+  </data>
+  <data name="Nav.About" xml:space="preserve">
+    <value>バージョン情報(_A)</value>
+  </data>
+  <data name="Common.OK" xml:space="preserve">
+    <value>OK(_O)</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>閉じる(_C)</value>
+  </data>
+  <data name="Common.Continue" xml:space="preserve">
+    <value>続行(_C)</value>
+  </data>
+  <data name="Common.Yes" xml:space="preserve">
+    <value>はい</value>
+  </data>
+  <data name="Common.No" xml:space="preserve">
+    <value>いいえ</value>
+  </data>
+  <data name="Common.RestorePoint" xml:space="preserve">
+    <value>復元ポイント: {0}</value>
+  </data>
+  <data name="Common.RestorePoint.Created" xml:space="preserve">
+    <value>作成済み</value>
+  </data>
+  <data name="Common.RestorePoint.Failed" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="Common.RestorePoint.NotAttempted" xml:space="preserve">
+    <value>未実行</value>
+  </data>
+  <data name="Common.Mode.Standard" xml:space="preserve">
+    <value>標準モード</value>
+  </data>
+  <data name="Common.Mode.OneClick" xml:space="preserve">
+    <value>ワンクリック モード</value>
+  </data>
+  <data name="Common.Column.Path" xml:space="preserve">
+    <value>パス</value>
+  </data>
+  <data name="Common.Column.Size" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="Common.Column.Status" xml:space="preserve">
+    <value>状態</value>
+  </data>
+  <data name="Common.Column.Reason" xml:space="preserve">
+    <value>理由</value>
+  </data>
+  <data name="Common.UnexpectedError" xml:space="preserve">
+    <value>予期しないエラーが発生しました: {0}</value>
+  </data>
+  <data name="Unit.Bytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="Unit.KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="Unit.MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="Unit.GB" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="Unit.TB" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="Unit.PB" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="Risk.Safe" xml:space="preserve">
+    <value>安全</value>
+  </data>
+  <data name="Risk.Caution" xml:space="preserve">
+    <value>注意</value>
+  </data>
+  <data name="Risk.Advanced" xml:space="preserve">
+    <value>詳細</value>
+  </data>
+  <data name="Status.Skipped" xml:space="preserve">
+    <value>スキップ済み</value>
+  </data>
+  <data name="Status.Failed" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="Status.Completed" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Cleaner.Title" xml:space="preserve">
+    <value>クリーンアップ</value>
+  </data>
+  <data name="Cleaner.Subtitle" xml:space="preserve">
+    <value>選択したドライブをスキャンし、カテゴリを確認してから、選択した項目だけをクリーンアップします。</value>
+  </data>
+  <data name="Cleaner.DrivesHeader" xml:space="preserve">
+    <value>ドライブ</value>
+  </data>
+  <data name="Cleaner.NoDrives" xml:space="preserve">
+    <value>固定ドライブが見つかりません。</value>
+  </data>
+  <data name="Drive.Capacity" xml:space="preserve">
+    <value>合計 {0}、空き {1}</value>
+  </data>
+  <data name="Cleaner.ItemsHeader" xml:space="preserve">
+    <value>クリーンアップ カテゴリ</value>
+  </data>
+  <data name="Cleaner.ScanButton" xml:space="preserve">
+    <value>スキャン(_S)</value>
+  </data>
+  <data name="Cleaner.CancelButton" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Cleaner.SelectSafeButton" xml:space="preserve">
+    <value>安全な項目を選択(_S)</value>
+  </data>
+  <data name="Cleaner.SelectAllButton" xml:space="preserve">
+    <value>すべて選択(_A)</value>
+  </data>
+  <data name="Cleaner.ClearSelectionButton" xml:space="preserve">
+    <value>選択をクリア(_C)</value>
+  </data>
+  <data name="Cleaner.CleanButton" xml:space="preserve">
+    <value>クリーンアップ(_C) ({0})</value>
+  </data>
+  <data name="Cleaner.OneClickLabel" xml:space="preserve">
+    <value>ワンクリック モード(_N)</value>
+  </data>
+  <data name="Cleaner.OneClickHint" xml:space="preserve">
+    <value>ワンクリック モードは安全なカテゴリとカスタム フォルダーをスキャンし、1 回確認するとすぐにクリーンアップを開始します。</value>
+  </data>
+  <data name="Cleaner.SelectedTotal" xml:space="preserve">
+    <value>選択中: {0}</value>
+  </data>
+  <data name="Cleaner.ScanSummary" xml:space="preserve">
+    <value>解放可能: {0}、{1} 個のファイル</value>
+  </data>
+  <data name="Cleaner.Status.Idle" xml:space="preserve">
+    <value>準備完了。</value>
+  </data>
+  <data name="Cleaner.Status.Scanning" xml:space="preserve">
+    <value>{0}/{1} をスキャン中: {2}</value>
+  </data>
+  <data name="Cleaner.Status.Cleaning" xml:space="preserve">
+    <value>{0}/{1} をクリーンアップ中: {2}</value>
+  </data>
+  <data name="Cleaner.Status.ScanDone" xml:space="preserve">
+    <value>スキャン完了: {0} 解放可能、{1} 個のファイル。</value>
+  </data>
+  <data name="Cleaner.Status.CleanDone" xml:space="preserve">
+    <value>クリーンアップ完了: {0} 解放、{1} 個のファイル。</value>
+  </data>
+  <data name="Cleaner.Status.Cancelled" xml:space="preserve">
+    <value>キャンセルされました。</value>
+  </data>
+  <data name="Cleaner.Status.CleanCancelled" xml:space="preserve">
+    <value>クリーンアップがキャンセルされました。</value>
+  </data>
+  <data name="Cleaner.Status.Failed" xml:space="preserve">
+    <value>失敗: {0}</value>
+  </data>
+  <data name="Cleaner.Status.NoDrives" xml:space="preserve">
+    <value>ドライブを 1 つ以上選択してください。</value>
+  </data>
+  <data name="Cleaner.Status.NoItems" xml:space="preserve">
+    <value>クリーンアップ カテゴリを 1 つ以上選択してください。</value>
+  </data>
+  <data name="Cleaner.Status.RestorePoint" xml:space="preserve">
+    <value>システムの復元ポイントを作成しています...</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmTitle" xml:space="preserve">
+    <value>クリーンアップの確認</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmHeading" xml:space="preserve">
+    <value>{1} 上の {0} 個のカテゴリをクリーンアップしますか？</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmBody" xml:space="preserve">
+    <value>WinScrub は選択したファイルを完全に削除します。削除は元に戻せず、隔離フォルダーもありません。
+
+カテゴリ: {0}
+ドライブ: {1}
+推定サイズ: {2}</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmButton" xml:space="preserve">
+    <value>クリーンアップ(_C)</value>
+  </data>
+  <data name="Cleaner.Clean.RiskTitle" xml:space="preserve">
+    <value>高リスクのカテゴリ</value>
+  </data>
+  <data name="Cleaner.Clean.RiskHeading" xml:space="preserve">
+    <value>高リスクのカテゴリを確認してください</value>
+  </data>
+  <data name="Cleaner.Clean.RiskBody" xml:space="preserve">
+    <value>選択したカテゴリには高リスクの項目が含まれています。続行する前に説明をお読みください:
+
+{0}</value>
+  </data>
+  <data name="Cleaner.Clean.RiskLine" xml:space="preserve">
+    <value>- {0} [{1}]
+  {2}</value>
+  </data>
+  <data name="Cleaner.Clean.ContinueButton" xml:space="preserve">
+    <value>続行(_C)</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedTitle" xml:space="preserve">
+    <value>復元ポイントの作成に失敗</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedHeading" xml:space="preserve">
+    <value>復元ポイントを作成できませんでした</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedBody" xml:space="preserve">
+    <value>WinScrub はシステムの復元ポイントを作成できませんでした:
+
+{0}
+
+復元ポイントなしでクリーンアップを続行しますか？</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedButton" xml:space="preserve">
+    <value>復元ポイントなしで続行(_C)</value>
+  </data>
+  <data name="Cleaner.CustomFolders.Title" xml:space="preserve">
+    <value>カスタム フォルダー</value>
+  </data>
+  <data name="Cleaner.CustomFolders.Description" xml:space="preserve">
+    <value>設定で追加したフォルダーです。独立した安全なカテゴリとしてスキャンおよびクリーンアップされます。</value>
+  </data>
+  <data name="Summary.Title" xml:space="preserve">
+    <value>クリーンアップの概要</value>
+  </data>
+  <data name="Summary.Heading" xml:space="preserve">
+    <value>クリーンアップが完了しました</value>
+  </data>
+  <data name="Summary.Totals" xml:space="preserve">
+    <value>{0} を解放、{1} 個のファイル。
+スキップ: {2}   失敗: {3}</value>
+  </data>
+  <data name="Summary.ItemsHeader" xml:space="preserve">
+    <value>カテゴリ</value>
+  </data>
+  <data name="Summary.ItemLine" xml:space="preserve">
+    <value>{0}: {1} 解放、{2} クリーンアップ、{3} スキップ、{4} 失敗</value>
+  </data>
+  <data name="Summary.NotesHeader" xml:space="preserve">
+    <value>メモ</value>
+  </data>
+  <data name="Summary.DetailsHeader" xml:space="preserve">
+    <value>スキップおよび失敗したファイル</value>
+  </data>
+  <data name="Summary.NoProblems" xml:space="preserve">
+    <value>スキップまたは失敗したファイルはありません。</value>
+  </data>
+  <data name="Summary.Close" xml:space="preserve">
+    <value>閉じる(_C)</value>
+  </data>
+  <data name="Update.Title" xml:space="preserve">
+    <value>更新が利用可能です</value>
+  </data>
+  <data name="Update.Heading" xml:space="preserve">
+    <value>WinScrub の新しいバージョンが利用可能です</value>
+  </data>
+  <data name="Update.Body" xml:space="preserve">
+    <value>バージョン {0} が利用可能です。現在使用中のバージョンは {1} です。
+
+リリース ページを開いてダウンロードしますか？</value>
+  </data>
+  <data name="Update.OpenButton" xml:space="preserve">
+    <value>リリース ページを開く(_O)</value>
+  </data>
+  <data name="Update.UpToDateTitle" xml:space="preserve">
+    <value>WinScrub は最新です</value>
+  </data>
+  <data name="Update.UpToDateBody" xml:space="preserve">
+    <value>最新バージョン（{0}）を使用しています。</value>
+  </data>
+  <data name="History.Title" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="History.Subtitle" xml:space="preserve">
+    <value>すべてのクリーンアップ実行がここに記録され、処理された各ファイルの完全なパスも含まれます。</value>
+  </data>
+  <data name="History.Empty" xml:space="preserve">
+    <value>履歴はまだありません。</value>
+  </data>
+  <data name="History.SearchLabel" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="History.SearchPlaceholder" xml:space="preserve">
+    <value>パス、カテゴリ、理由で絞り込む</value>
+  </data>
+  <data name="History.ExportJson" xml:space="preserve">
+    <value>JSON をエクスポート(_E)</value>
+  </data>
+  <data name="History.ExportCsv" xml:space="preserve">
+    <value>CSV をエクスポート(_C)</value>
+  </data>
+  <data name="History.DetailHeader" xml:space="preserve">
+    <value>実行の詳細</value>
+  </data>
+  <data name="History.NoSelection" xml:space="preserve">
+    <value>実行を選択して詳細を表示します。</value>
+  </data>
+  <data name="History.RunLine" xml:space="preserve">
+    <value>{0} - {1} - {2} - {3} 個のファイル</value>
+  </data>
+  <data name="History.Detail.Heading" xml:space="preserve">
+    <value>実行日時: {0}</value>
+  </data>
+  <data name="History.Detail.Mode" xml:space="preserve">
+    <value>モード: {0}</value>
+  </data>
+  <data name="History.Detail.Totals" xml:space="preserve">
+    <value>解放: {0}、{1} 個のファイル。
+成功: {2}   スキップ: {3}   失敗: {4}</value>
+  </data>
+  <data name="History.Detail.ItemsHeader" xml:space="preserve">
+    <value>カテゴリ</value>
+  </data>
+  <data name="History.Detail.FilesHeader" xml:space="preserve">
+    <value>ファイル</value>
+  </data>
+  <data name="History.Detail.NoFiles" xml:space="preserve">
+    <value>この実行にはファイルの記録がありません。</value>
+  </data>
+  <data name="History.Detail.NoItems" xml:space="preserve">
+    <value>この実行にはカテゴリの記録がありません。</value>
+  </data>
+  <data name="History.ItemLine" xml:space="preserve">
+    <value>{0}: {1} 解放、{2} クリーンアップ、{3} スキップ、{4} 失敗</value>
+  </data>
+  <data name="History.Status.Deleted" xml:space="preserve">
+    <value>削除済み</value>
+  </data>
+  <data name="History.Status.Skipped" xml:space="preserve">
+    <value>スキップ済み</value>
+  </data>
+  <data name="History.Status.Failed" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="History.ExportJsonTitle" xml:space="preserve">
+    <value>実行を JSON としてエクスポート</value>
+  </data>
+  <data name="History.ExportCsvTitle" xml:space="preserve">
+    <value>実行を CSV としてエクスポート</value>
+  </data>
+  <data name="History.ExportFilterJson" xml:space="preserve">
+    <value>JSON ファイル (*.json)|*.json</value>
+  </data>
+  <data name="History.ExportFilterCsv" xml:space="preserve">
+    <value>CSV ファイル (*.csv)|*.csv</value>
+  </data>
+  <data name="History.Exported" xml:space="preserve">
+    <value>{0} にエクスポートしました。</value>
+  </data>
+  <data name="History.ExportFailed" xml:space="preserve">
+    <value>エクスポートに失敗しました: {0}</value>
+  </data>
+  <data name="Settings.Title" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Settings.Subtitle" xml:space="preserve">
+    <value>変更は保存を押したときに反映されます。</value>
+  </data>
+  <data name="Settings.Section.General" xml:space="preserve">
+    <value>全般</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>表示言語</value>
+  </data>
+  <data name="Settings.Language.System" xml:space="preserve">
+    <value>システムに従う</value>
+  </data>
+  <data name="Settings.Language.en-US" xml:space="preserve">
+    <value>英語</value>
+  </data>
+  <data name="Settings.Language.zh-CN" xml:space="preserve">
+    <value>中国語（簡体字）</value>
+  </data>
+  <data name="Settings.Language.zh-TW" xml:space="preserve">
+    <value>中国語（繁体字）</value>
+  </data>
+  <data name="Settings.Language.ja" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+  <data name="Settings.Language.ko" xml:space="preserve">
+    <value>韓国語</value>
+  </data>
+  <data name="Settings.Language.de" xml:space="preserve">
+    <value>ドイツ語</value>
+  </data>
+  <data name="Settings.Language.fr" xml:space="preserve">
+    <value>フランス語</value>
+  </data>
+  <data name="Settings.Language.es" xml:space="preserve">
+    <value>スペイン語</value>
+  </data>
+  <data name="Settings.Language.ru" xml:space="preserve">
+    <value>ロシア語</value>
+  </data>
+  <data name="Settings.Language.it" xml:space="preserve">
+    <value>イタリア語</value>
+  </data>
+  <data name="Settings.Language.pt-BR" xml:space="preserve">
+    <value>ポルトガル語（ブラジル）</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="Settings.Theme.System" xml:space="preserve">
+    <value>システムに従う</value>
+  </data>
+  <data name="Settings.Theme.Light" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="Settings.Theme.Dark" xml:space="preserve">
+    <value>ダーク</value>
+  </data>
+  <data name="Settings.DefaultMode" xml:space="preserve">
+    <value>既定のクリーンアップ モード</value>
+  </data>
+  <data name="Settings.Mode.Standard" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="Settings.Mode.OneClick" xml:space="preserve">
+    <value>ワンクリック</value>
+  </data>
+  <data name="Settings.Section.Logging" xml:space="preserve">
+    <value>ログ</value>
+  </data>
+  <data name="Settings.LogLevel" xml:space="preserve">
+    <value>ログ レベル</value>
+  </data>
+  <data name="Settings.LogLevel.Error" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <data name="Settings.LogLevel.Warning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="Settings.LogLevel.Info" xml:space="preserve">
+    <value>情報</value>
+  </data>
+  <data name="Settings.LogLevel.Debug" xml:space="preserve">
+    <value>デバッグ</value>
+  </data>
+  <data name="Settings.LogDirectory" xml:space="preserve">
+    <value>ログ フォルダー</value>
+  </data>
+  <data name="Settings.Browse" xml:space="preserve">
+    <value>参照(_B)...</value>
+  </data>
+  <data name="Settings.Section.Updates" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Settings.UpdateCheckEnabled" xml:space="preserve">
+    <value>更新を自動的に確認する</value>
+  </data>
+  <data name="Settings.UpdateCheckFrequency" xml:space="preserve">
+    <value>確認間隔（時間）</value>
+  </data>
+  <data name="Settings.Section.Folders" xml:space="preserve">
+    <value>カスタム クリーンアップ フォルダー</value>
+  </data>
+  <data name="Settings.CustomFoldersHint" xml:space="preserve">
+    <value>ここに追加したフォルダーは、独立した安全なカテゴリとしてスキャンおよびクリーンアップされます。</value>
+  </data>
+  <data name="Settings.AddFolder" xml:space="preserve">
+    <value>フォルダーを追加(_A)...</value>
+  </data>
+  <data name="Settings.RemoveFolder" xml:space="preserve">
+    <value>削除(_R)</value>
+  </data>
+  <data name="Settings.FolderPickerTitle" xml:space="preserve">
+    <value>フォルダーを選択</value>
+  </data>
+  <data name="Settings.Section.History" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="Settings.HistoryRetention" xml:space="preserve">
+    <value>履歴の保持日数（0 はすべて保持）</value>
+  </data>
+  <data name="Settings.Section.Telemetry" xml:space="preserve">
+    <value>テレメトリ</value>
+  </data>
+  <data name="Settings.TelemetryEnabled" xml:space="preserve">
+    <value>匿名の使用回数を送信する</value>
+  </data>
+  <data name="Settings.TelemetryEndpoint" xml:space="preserve">
+    <value>テレメトリ エンドポイント（空欄にすると送信を無効にします）</value>
+  </data>
+  <data name="Settings.TelemetryHint" xml:space="preserve">
+    <value>項目 ID、モード、表示言語、アプリ バージョンのみを計測します。パス、ユーザー名、マシン識別子は送信しません。</value>
+  </data>
+  <data name="Settings.Save" xml:space="preserve">
+    <value>保存(_S)</value>
+  </data>
+  <data name="Settings.Reset" xml:space="preserve">
+    <value>既定値にリセット(_R)</value>
+  </data>
+  <data name="Settings.ResetConfirmTitle" xml:space="preserve">
+    <value>設定のリセット</value>
+  </data>
+  <data name="Settings.ResetConfirmHeading" xml:space="preserve">
+    <value>すべての設定を既定値にリセットしますか？</value>
+  </data>
+  <data name="Settings.ResetConfirmBody" xml:space="preserve">
+    <value>カスタム フォルダーやテレメトリの選択を含むすべての設定が既定値に戻ります。</value>
+  </data>
+  <data name="Settings.ResetButton" xml:space="preserve">
+    <value>リセット(_R)</value>
+  </data>
+  <data name="Settings.Saved" xml:space="preserve">
+    <value>設定を保存しました。</value>
+  </data>
+  <data name="Settings.SaveFailed" xml:space="preserve">
+    <value>設定を保存できませんでした: {0}</value>
+  </data>
+  <data name="Settings.InvalidUpdateFrequency" xml:space="preserve">
+    <value>更新の確認間隔は 1 時間以上にしてください。</value>
+  </data>
+  <data name="Settings.InvalidRetention" xml:space="preserve">
+    <value>履歴の保持日数は 0 または正の整数にしてください。</value>
+  </data>
+  <data name="Settings.InvalidNumber" xml:space="preserve">
+    <value>確認間隔と保持日数の欄には整数を入力してください。</value>
+  </data>
+  <data name="Settings.RestartNeeded" xml:space="preserve">
+    <value>表示言語は WinScrub を再起動すると変更されます。</value>
+  </data>
+  <data name="Settings.WarningsHeader" xml:space="preserve">
+    <value>設定ファイルで見つかった問題</value>
+  </data>
+  <data name="Settings.Section.Logs" xml:space="preserve">
+    <value>ログ ビューアー</value>
+  </data>
+  <data name="Settings.LogViewer.File" xml:space="preserve">
+    <value>ログ ファイル: {0}</value>
+  </data>
+  <data name="Settings.LogViewer.NoLog" xml:space="preserve">
+    <value>ログ ファイルはまだ書き込まれていません。</value>
+  </data>
+  <data name="Settings.LogViewer.Level" xml:space="preserve">
+    <value>レベル</value>
+  </data>
+  <data name="Settings.LogViewer.LevelAll" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="Settings.LogViewer.Refresh" xml:space="preserve">
+    <value>更新(_R)</value>
+  </data>
+  <data name="Settings.LogViewer.OpenFolder" xml:space="preserve">
+    <value>ログ フォルダーを開く(_F)</value>
+  </data>
+  <data name="Settings.LogViewer.OpenFailed" xml:space="preserve">
+    <value>ログ フォルダーを開けませんでした: {0}</value>
+  </data>
+  <data name="About.Title" xml:space="preserve">
+    <value>WinScrub について</value>
+  </data>
+  <data name="About.Subtitle" xml:space="preserve">
+    <value>キャッシュ、一時ファイル、ログ、ダンプ ファイルをクリーンアップする Windows ディスク クリーンアップ ユーティリティです。</value>
+  </data>
+  <data name="About.Version" xml:space="preserve">
+    <value>バージョン {0}</value>
+  </data>
+  <data name="About.Copyright" xml:space="preserve">
+    <value>著作権 (c) 2026 OscarHRT</value>
+  </data>
+  <data name="About.LicenseHeader" xml:space="preserve">
+    <value>ライセンス</value>
+  </data>
+  <data name="About.LicenseText" xml:space="preserve">
+    <value>WinScrub は MIT ライセンスで公開されたフリー ソフトウェアです。ライセンスの全文はリポジトリ内の LICENSE ファイルにあります。</value>
+  </data>
+  <data name="About.LinksHeader" xml:space="preserve">
+    <value>リンク</value>
+  </data>
+  <data name="About.Repository" xml:space="preserve">
+    <value>GitHub リポジトリ</value>
+  </data>
+  <data name="About.Privacy" xml:space="preserve">
+    <value>プライバシー ポリシー</value>
+  </data>
+  <data name="About.CheckUpdates" xml:space="preserve">
+    <value>更新を確認(_C)</value>
+  </data>
+  <data name="About.Checking" xml:space="preserve">
+    <value>更新を確認しています...</value>
+  </data>
+  <data name="About.UpToDate" xml:space="preserve">
+    <value>最新バージョン（{0}）を使用しています。</value>
+  </data>
+  <data name="About.UpdateCheckDisabled" xml:space="preserve">
+    <value>更新の確認は設定で無効になっています。</value>
+  </data>
+  <data name="About.CheckFailed" xml:space="preserve">
+    <value>更新の確認に失敗しました: {0}</value>
+  </data>
+  <data name="About.LatestVersion" xml:space="preserve">
+    <value>最新バージョン: {0} - リリース ページを開いてダウンロードしてください。</value>
+  </data>
+  <data name="About.OpenRelease" xml:space="preserve">
+    <value>リリース ページを開く</value>
+  </data>
+  <data name="TelemetryPrompt.Title" xml:space="preserve">
+    <value>WinScrub の改善にご協力ください</value>
+  </data>
+  <data name="TelemetryPrompt.Heading" xml:space="preserve">
+    <value>匿名の使用回数を共有しますか？</value>
+  </data>
+  <data name="TelemetryPrompt.Body" xml:space="preserve">
+    <value>WinScrub は、どのクリーンアップ カテゴリをスキャンまたはクリーンアップしたか、モード、表示言語、アプリ バージョンの匿名の回数を送信できます。パス、ユーザー名、マシン識別子は含まれません。この選択肢は後で設定から変更できます。</value>
+  </data>
+  <data name="TelemetryPrompt.Checkbox" xml:space="preserve">
+    <value>匿名の使用回数を送信する</value>
+  </data>
+  <data name="TelemetryPrompt.Enable" xml:space="preserve">
+    <value>有効にする(_E)</value>
+  </data>
+  <data name="TelemetryPrompt.NoThanks" xml:space="preserve">
+    <value>結構です(_N)</value>
+  </data>
+</root>

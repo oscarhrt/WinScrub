@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- TODO review: placeholder machine translations -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Item.terminal-server-cache.Title" xml:space="preserve">
+    <value>終端機伺服器用戶端快取</value>
+  </data>
+  <data name="Item.terminal-server-cache.Description" xml:space="preserve">
+    <value>目前使用者遠端桌面工作階段所快取的點陣圖。下次連線時會重新建立快取。</value>
+  </data>
+  <data name="Item.windows-update-cache.Title" xml:space="preserve">
+    <value>Windows Update 快取</value>
+  </data>
+  <data name="Item.windows-update-cache.Description" xml:space="preserve">
+    <value>已下載的 Windows Update 檔案。Windows Update 正在使用此資料夾時不會清空；鎖定的檔案會被略過。</value>
+  </data>
+  <data name="Item.wininet-cache.Title" xml:space="preserve">
+    <value>網頁快取（Internet 快取）</value>
+  </data>
+  <data name="Item.wininet-cache.Description" xml:space="preserve">
+    <value>目前 Windows 使用者快取的 Internet 暫存檔案。網站會在下次造訪時重新載入這些檔案。</value>
+  </data>
+  <data name="Item.cookies.Title" xml:space="preserve">
+    <value>Cookie</value>
+  </data>
+  <data name="Item.cookies.Description" xml:space="preserve">
+    <value>網站儲存在 Internet Explorer、Chrome、Edge 與 Firefox 中的 Cookie。清除 Cookie 後，您會從網站登出。</value>
+  </data>
+  <data name="Item.thumbnail-cache.Title" xml:space="preserve">
+    <value>縮圖快取</value>
+  </data>
+  <data name="Item.thumbnail-cache.Description" xml:space="preserve">
+    <value>目前使用者的檔案總管縮圖快取檔案（thumbcache_*.db）。縮圖會視需要重新產成。</value>
+  </data>
+  <data name="Item.d3d-shader-cache.Title" xml:space="preserve">
+    <value>D3D 著色器快取</value>
+  </data>
+  <data name="Item.d3d-shader-cache.Description" xml:space="preserve">
+    <value>目前使用者的 Direct3D 著色器快取。遊戲與應用程式會在下次啟動時重新建立。</value>
+  </data>
+  <data name="Item.dotnet-assembly-cache.Title" xml:space="preserve">
+    <value>.NET 組件快取</value>
+  </data>
+  <data name="Item.dotnet-assembly-cache.Description" xml:space="preserve">
+    <value>目前使用者的暫存 ASP.NET 組件檔案。編譯的應用程式會自動重新產生。</value>
+  </data>
+  <data name="Item.delivery-optimization-cache.Title" xml:space="preserve">
+    <value>傳遞最佳化快取</value>
+  </data>
+  <data name="Item.delivery-optimization-cache.Description" xml:space="preserve">
+    <value>Windows Update 傳遞最佳化快取。需要系統管理員權限。</value>
+  </data>
+  <data name="Item.winsxs-outdated.Title" xml:space="preserve">
+    <value>過時的 WinSxS 檔案</value>
+  </data>
+  <data name="Item.winsxs-outdated.Description" xml:space="preserve">
+    <value>Windows 元件存放區中過時的元件版本，使用 DISM StartComponentCleanup 清理。這可能需要幾分鐘。</value>
+  </data>
+  <data name="Item.invalid-appx-packages.Title" xml:space="preserve">
+    <value>無效的應用程式套件</value>
+  </data>
+  <data name="Item.invalid-appx-packages.Description" xml:space="preserve">
+    <value>此系統上已不再登錄的 AppX 套件。已登錄且正常運作的套件絕不會被更動。</value>
+  </data>
+  <data name="Item.windows-logs.Title" xml:space="preserve">
+    <value>Windows 記錄</value>
+  </data>
+  <data name="Item.windows-logs.Description" xml:space="preserve">
+    <value>Windows 記錄檔與事件記錄。清除它們會移除系統管理員可能需要的事件歷程記錄。</value>
+  </data>
+  <data name="Item.windows-error-reports.Title" xml:space="preserve">
+    <value>Windows 錯誤報告</value>
+  </data>
+  <data name="Item.windows-error-reports.Description" xml:space="preserve">
+    <value>系統與目前使用者佇列中及封存的 Windows 錯誤報告檔案。</value>
+  </data>
+  <data name="Item.diagnostic-data.Title" xml:space="preserve">
+    <value>診斷資料</value>
+  </data>
+  <data name="Item.diagnostic-data.Description" xml:space="preserve">
+    <value>Windows 收集的診斷與意見反應資料。清理它會影響 Windows 診斷報告。</value>
+  </data>
+  <data name="Item.crash-dumps.Title" xml:space="preserve">
+    <value>當機傾印檔案（.dmp）</value>
+  </data>
+  <data name="Item.crash-dumps.Description" xml:space="preserve">
+    <value>目前使用者的當機傾印檔案與系統小型傾印。診斷當機時這些檔案很有用。</value>
+  </data>
+  <data name="Item.windows-defender-scan.Title" xml:space="preserve">
+    <value>Windows Defender 掃描</value>
+  </data>
+  <data name="Item.windows-defender-scan.Description" xml:space="preserve">
+    <value>Windows Defender 掃描快取與殘留的定義檔案。使用中的定義絕不會被更動。</value>
+  </data>
+  <data name="Item.winsxs-temp.Title" xml:space="preserve">
+    <value>WinSxS 暫存檔</value>
+  </data>
+  <data name="Item.winsxs-temp.Description" xml:space="preserve">
+    <value>Windows 元件存放區中的暫存檔。需要系統管理員權限。</value>
+  </data>
+  <data name="Item.windows-temp.Title" xml:space="preserve">
+    <value>系統暫存檔</value>
+  </data>
+  <data name="Item.windows-temp.Description" xml:space="preserve">
+    <value>Windows 暫存資料夾中的檔案。正在使用的檔案會被略過。</value>
+  </data>
+  <data name="Item.system-dump.Title" xml:space="preserve">
+    <value>系統傾印檔案</value>
+  </data>
+  <data name="Item.system-dump.Description" xml:space="preserve">
+    <value>系統記憶體傾印與核心小型傾印。它們可能很大，用於診斷系統當機。</value>
+  </data>
+  <data name="Item.recycle-bin.Title" xml:space="preserve">
+    <value>資源回收筒</value>
+  </data>
+  <data name="Item.recycle-bin.Description" xml:space="preserve">
+    <value>清空所選磁碟機上的資源回收筒。從資源回收筒刪除的檔案會永久消失。</value>
+  </data>
+  <data name="Item.all-temp.Title" xml:space="preserve">
+    <value>所有暫存檔</value>
+  </data>
+  <data name="Item.all-temp.Description" xml:space="preserve">
+    <value>目前使用者的暫存檔加上系統暫存資料夾。重疊的檔案只會計算與刪除一次。</value>
+  </data>
+  <data name="Item.prefetch.Title" xml:space="preserve">
+    <value>預先擷取檔案</value>
+  </data>
+  <data name="Item.prefetch.Description" xml:space="preserve">
+    <value>Windows 預先擷取檔案。Windows 會重新建立它們，這可能會讓應用程式首次啟動變慢。</value>
+  </data>
+  <data name="Item.nuget-cache.Title" xml:space="preserve">
+    <value>NuGet 快取</value>
+  </data>
+  <data name="Item.nuget-cache.Description" xml:space="preserve">
+    <value>目前使用者的 NuGet HTTP 與外掛程式快取。套件會在需要時重新下載。</value>
+  </data>
+  <data name="Item.maven-gradle-cache.Title" xml:space="preserve">
+    <value>Maven / Gradle 快取</value>
+  </data>
+  <data name="Item.maven-gradle-cache.Description" xml:space="preserve">
+    <value>目前使用者已下載的 Maven 成品與 Gradle 快取。建置時會重新下載。</value>
+  </data>
+  <data name="Item.ts-lint-prettier-cache.Title" xml:space="preserve">
+    <value>TypeScript / ESLint / Prettier 快取</value>
+  </data>
+  <data name="Item.ts-lint-prettier-cache.Description" xml:space="preserve">
+    <value>透過 npx 使用的 TypeScript、ESLint 與 Prettier 的 npm 快取套件。專案檔案絕不會被更動。</value>
+  </data>
+  <data name="Item.steam-cache.Title" xml:space="preserve">
+    <value>Steam 快取</value>
+  </data>
+  <data name="Item.steam-cache.Description" xml:space="preserve">
+    <value>Steam 網頁快取、著色器快取與下載快取。會透過登錄表查尋找 Steam 媒體庫；已下載的遊戲不受影響。</value>
+  </data>
+  <data name="Item.directx-shader-cache.Title" xml:space="preserve">
+    <value>DirectX 著色器快取</value>
+  </data>
+  <data name="Item.directx-shader-cache.Description" xml:space="preserve">
+    <value>目前使用者的 DirectX 著色器快取。程式會在需要時重新建立。</value>
+  </data>
+  <data name="Item.onedrive-cache.Title" xml:space="preserve">
+    <value>OneDrive 快取</value>
+  </data>
+  <data name="Item.onedrive-cache.Description" xml:space="preserve">
+    <value>目前使用者的 OneDrive 安裝記錄與記錄檔。同步的檔案與同步資料庫絕不會被更動。</value>
+  </data>
+  <data name="Item.app-installer-cache.Title" xml:space="preserve">
+    <value>應用程式安裝程式 / MSIX 快取</value>
+  </data>
+  <data name="Item.app-installer-cache.Description" xml:space="preserve">
+    <value>目前使用者的應用程式安裝程式本機快取與暫存狀態。</value>
+  </data>
+  <data name="Item.sandbox-hyperv-cache.Title" xml:space="preserve">
+    <value>Windows 沙箱 / Hyper-V 快取</value>
+  </data>
+  <data name="Item.sandbox-hyperv-cache.Description" xml:space="preserve">
+    <value>Windows 沙箱的快取與暫存狀態。清理前請確認沒有虛擬機器正在執行。</value>
+  </data>
+  <data name="Item.wsl-docker-cache.Title" xml:space="preserve">
+    <value>WSL / Docker 快取</value>
+  </data>
+  <data name="Item.wsl-docker-cache.Description" xml:space="preserve">
+    <value>目前使用者的 Docker 記錄檔。虛擬磁碟（VHDX）與磁碟區絕不會被刪除。</value>
+  </data>
+  <data name="Item.browser-cache.Title" xml:space="preserve">
+    <value>瀏覽器快取</value>
+  </data>
+  <data name="Item.browser-cache.Description" xml:space="preserve">
+    <value>目前使用者的 Chrome、Edge 與 Firefox 快取目錄。網站會重新下載其檔案。</value>
+  </data>
+  <data name="Item.font-cache.Title" xml:space="preserve">
+    <value>字型快取</value>
+  </data>
+  <data name="Item.font-cache.Description" xml:space="preserve">
+    <value>Windows 字型快取。Windows 會重新建立它，重建完成前字型可能暫時看起來不同。</value>
+  </data>
+  <data name="Item.office-wps-cache.Title" xml:space="preserve">
+    <value>Office / WPS 快取</value>
+  </data>
+  <data name="Item.office-wps-cache.Description" xml:space="preserve">
+    <value>Microsoft Office 與 WPS Office 的本機快取、最近使用的檔案項目與暫存自動儲存檔案。文件絕不會被更動。</value>
+  </data>
+  <data name="Item.pip-cache.Title" xml:space="preserve">
+    <value>pip 快取</value>
+  </data>
+  <data name="Item.pip-cache.Description" xml:space="preserve">
+    <value>使用者設定檔中的 pip 下載快取。套件會在需要時重新下載。</value>
+  </data>
+  <data name="Item.npm-yarn-pnpm-cache.Title" xml:space="preserve">
+    <value>npm / Yarn / pnpm 快取</value>
+  </data>
+  <data name="Item.npm-yarn-pnpm-cache.Description" xml:space="preserve">
+    <value>使用者設定檔中的 npm、Yarn 與 pnpm 套件存放區。專案的 node_modules 資料夾絕不會被更動。</value>
+  </data>
+  <data name="Item.windows-old.Title" xml:space="preserve">
+    <value>舊版 Windows 安裝</value>
+  </data>
+  <data name="Item.windows-old.Description" xml:space="preserve">
+    <value>舊版 Windows 安裝留下的 Windows.old 資料夾。移除後，系統將無法再回復。</value>
+  </data>
+  <data name="Item.hibernation-file.Title" xml:space="preserve">
+    <value>休眠檔案</value>
+  </data>
+  <data name="Item.hibernation-file.Description" xml:space="preserve">
+    <value>使用 powercfg 關閉休眠，這會刪除 hiberfil.sys 並同時停用快速啟動。</value>
+  </data>
+  <data name="Item.windows-store-cache.Title" xml:space="preserve">
+    <value>Microsoft Store 快取</value>
+  </data>
+  <data name="Item.windows-store-cache.Description" xml:space="preserve">
+    <value>目前使用者的 Microsoft Store 應用程式本機快取與暫存狀態。</value>
+  </data>
+</root>

@@ -1,0 +1,293 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 0.1.0)'
+        required: true
+        type: string
+      tag:
+        description: 'Git tag to create (e.g. v0.1.0)'
+        required: true
+        type: string
+      prerelease:
+        description: 'Mark as pre-release'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  DOTNET_VERSION: '10.0.x'
+  SIGNPATH_ORG_ID: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+  SIGNPATH_PROJECT: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+  SIGNPATH_POLICY: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+
+jobs:
+  build-and-sign:
+    name: Build, sign, and package (${{ matrix.arch }})
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, x86, arm64]
+    outputs:
+      installer: ${{ steps.installer.outputs.path }}
+      portable: ${{ steps.portable.outputs.path }}
+      sha256sums: ${{ steps.sha256sums.outputs.path }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore
+        run: dotnet restore WinScrub.sln
+
+      - name: Build
+        run: dotnet build WinScrub.sln --no-restore -c Release
+
+      - name: Test
+        run: dotnet test WinScrub.sln --no-build -c Release --logger "console;verbosity=normal"
+
+      - name: Package staging layout
+        id: package
+        shell: pwsh
+        run: |
+          .\tools\package.ps1 -Architecture ${{ matrix.arch }} -Version ${{ github.event.inputs.version }} -Configuration Release
+
+      - name: Create portable ZIP
+        id: portable
+        shell: pwsh
+        run: |
+          $ver = '${{ github.event.inputs.version }}'
+          $arch = '${{ matrix.arch }}'
+          $src = "staging/portable"
+          $dest = "staging/WinScrub-$ver-$arch-portable.zip"
+          if (Test-Path $dest) { Remove-Item $dest -Force }
+          Compress-Archive -Path "$src\*" -DestinationPath $dest -CompressionLevel Optimal
+          Write-Host "path=$dest" >> $env:GITHUB_OUTPUT
+          Write-Host "Created $dest"
+
+      - name: Arrange unsigned binaries for signing
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force staging/binaries | Out-Null
+          Copy-Item staging/portable/WinScrub.exe, staging/portable/cli.winscrub.exe, staging/portable/WinScrub*.dll staging/binaries/
+
+      - name: Sign binaries with SignPath
+        id: sign-binaries
+        if: env.SIGNPATH_ORG_ID != ''
+        uses: ./.github/actions/signpath-sign
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ env.SIGNPATH_ORG_ID }}
+          project-slug: ${{ env.SIGNPATH_PROJECT }}
+          signing-policy-slug: ${{ env.SIGNPATH_POLICY }}
+          artifact-configuration-slug: binaries
+          version: ${{ github.event.inputs.version }}
+          artifact-name: binaries-${{ matrix.arch }}
+          artifact-path: staging/binaries
+          output-directory: staging/binaries-signed
+          verify-patterns: |
+            WinScrub.exe
+            cli.winscrub.exe
+            WinScrub*.dll
+          wait-timeout-seconds: 3600
+
+      - name: Use signed binaries for installer
+        if: env.SIGNPATH_ORG_ID != ''
+        shell: pwsh
+        run: |
+          # Replace portable payload with signed binaries for installer build
+          Remove-Item staging/portable/WinScrub.exe, staging/portable/cli.winscrub.exe, staging/portable/WinScrub*.dll -Force -ErrorAction SilentlyContinue
+          Copy-Item staging/binaries-signed/* staging/portable/ -Force
+
+      - name: Download .NET Framework 4.8 offline installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $url = 'https://go.microsoft.com/fwlink/?linkid=2088631'
+          $out = 'staging/dotnetfx/NDP48-x86-x64-AllOS-ENU.exe'
+          if (-not (Test-Path $out)) {
+            Write-Host "Downloading .NET Framework 4.8 offline installer..."
+            Invoke-WebRequest -Uri $url -OutFile $out -UseBasicParsing
+          }
+
+      - name: Compile Inno Setup installer
+        id: compile-installer
+        shell: pwsh
+        run: |
+          $ver = '${{ github.event.inputs.version }}'
+          $arch = '${{ matrix.arch }}'
+          $issc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $issc)) { $issc = 'C:\Program Files\Inno Setup 6\ISCC.exe' }
+          if (-not (Test-Path $issc)) { throw "ISCC.exe not found" }
+          & $issc "installer/WinScrub.iss" "/DArch=$arch" "/DAppVersion=$ver" "/Ostaging/installer"
+          $exe = "staging/installer/WinScrub-$ver-$arch-setup.exe"
+          if (-not (Test-Path $exe)) { throw "Installer not found at $exe" }
+          Write-Host "path=$exe" >> $env:GITHUB_OUTPUT
+          Write-Host "Installer created: $exe"
+
+      - name: Verify installer version
+        shell: pwsh
+        run: |
+          $exe = '${{ steps.compile-installer.outputs.path }}'
+          $ver = '${{ github.event.inputs.version }}'
+          $sig = Get-AuthenticodeSignature -LiteralPath $exe
+          $vi = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe)
+          $pv = $vi.ProductVersion.Trim()
+          Write-Host "Installer ProductVersion: $pv"
+          if ($pv -ne $ver) { throw "ProductVersion mismatch: expected $ver, got $pv" }
+
+      - name: Sign installer with SignPath
+        id: sign-installer
+        if: env.SIGNPATH_ORG_ID != ''
+        uses: ./.github/actions/signpath-sign
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ env.SIGNPATH_ORG_ID }}
+          project-slug: ${{ env.SIGNPATH_PROJECT }}
+          signing-policy-slug: ${{ env.SIGNPATH_POLICY }}
+          artifact-configuration-slug: installer
+          version: ${{ github.event.inputs.version }}
+          artifact-name: installer-${{ matrix.arch }}
+          artifact-path: staging/installer
+          output-directory: staging/installer-signed
+          verify-patterns: |
+            WinScrub-*-setup.exe
+          wait-timeout-seconds: 3600
+
+      - name: Copy signed installer to staging
+        if: env.SIGNPATH_ORG_ID != ''
+        shell: pwsh
+        run: |
+          $ver = '${{ github.event.inputs.version }}'
+          $arch = '${{ matrix.arch }}'
+          $signed = "staging/installer-signed/WinScrub-$ver-$arch-setup.exe"
+          $final = "staging/WinScrub-$ver-$arch-setup.exe"
+          if (Test-Path $signed) {
+            Copy-Item $signed $final -Force
+            Write-Host "Signed installer copied to $final"
+          } else {
+            Write-Warning "Signed installer not found at $signed, using unsigned"
+            Copy-Item "staging/installer/WinScrub-$ver-$arch-setup.exe" $final -Force
+          }
+
+      - name: Finalize installer path
+        id: installer
+        if: env.SIGNPATH_ORG_ID == ''
+        shell: pwsh
+        run: |
+          $ver = '${{ github.event.inputs.version }}'
+          $arch = '${{ matrix.arch }}'
+          $final = "staging/WinScrub-$ver-$arch-setup.exe"
+          Copy-Item "staging/installer/WinScrub-$ver-$arch-setup.exe" $final -Force
+          Write-Host "path=$final" >> $env:GITHUB_OUTPUT
+
+      - name: Generate SHA256SUMS for release assets
+        id: sha256sums
+        shell: pwsh
+        run: |
+          $ver = '${{ github.event.inputs.version }}'
+          $arch = '${{ matrix.arch }}'
+          $sums = @()
+          $files = @(
+            "staging/WinScrub-$ver-$arch-setup.exe",
+            "staging/WinScrub-$ver-$arch-portable.zip"
+          )
+          foreach ($f in $files) {
+            if (Test-Path $f) {
+              $hash = (Get-FileHash -Path $f -Algorithm SHA256).Hash.ToLower()
+              $name = Split-Path $f -Leaf
+              $sums += "$hash  $name"
+            }
+          }
+          $sumsPath = "staging/SHA256SUMS-$arch.txt"
+          $sums -join "`n" | Set-Content -Encoding UTF8 $sumsPath
+          Write-Host "path=$sumsPath" >> $env:GITHUB_OUTPUT
+          Write-Host "SHA256SUMS for $arch:"
+          $sums | ForEach-Object { Write-Host "  $_" }
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.arch }}
+          path: |
+            staging/WinScrub-${{ github.event.inputs.version }}-${{ matrix.arch }}-setup.exe
+            staging/WinScrub-${{ github.event.inputs.version }}-${{ matrix.arch }}-portable.zip
+            staging/SHA256SUMS-${{ matrix.arch }}.txt
+          retention-days: 30
+
+  create-release:
+    name: Create GitHub Release
+    needs: build-and-sign
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: write
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: ./artifacts
+          pattern: release-*
+          merge-multiple: true
+
+      - name: Create tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -a "${{ github.event.inputs.tag }}" -m "Release ${{ github.event.inputs.version }}"
+          git push origin "${{ github.event.inputs.tag }}"
+
+      - name: Create release
+        id: create_release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag }}
+          name: WinScrub ${{ github.event.inputs.version }}
+          draft: false
+          prerelease: ${{ github.event.inputs.prerelease }}
+          files: |
+            ./artifacts/WinScrub-*-setup.exe
+            ./artifacts/WinScrub-*-portable.zip
+            ./artifacts/SHA256SUMS-*.txt
+          body: |
+            ## WinScrub ${{ github.event.inputs.version }}
+
+            ### Installation
+
+            **Installer (per architecture):**
+            - `WinScrub-${{ github.event.inputs.version }}-x64-setup.exe` — Windows x64 (installs .NET 10 self-contained on Windows 10/11, .NET Framework 4.8 on Windows 7/8.1)
+            - `WinScrub-${{ github.event.inputs.version }}-x86-setup.exe` — Windows x86
+            - `WinScrub-${{ github.event.inputs.version }}-arm64-setup.exe` — Windows ARM64
+
+            **Portable ZIP (per architecture):**
+            - `WinScrub-${{ github.event.inputs.version }}-x64-portable.zip`
+            - `WinScrub-${{ github.event.inputs.version }}-x86-portable.zip`
+            - `WinScrub-${{ github.event.inputs.version }}-arm64-portable.zip`
+
+            Extract and run; settings and data stay beside the executable.
+
+            ### Verification
+
+            SHA256 checksums are provided in `SHA256SUMS-*.txt` files.
+
+            ### Changes
+
+            See [CHANGELOG.md](CHANGELOG.md) for details.
+
+            ---
+            *WinScrub is free software under the MIT License.*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

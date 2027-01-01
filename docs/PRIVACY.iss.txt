@@ -1,0 +1,29 @@
+WinScrub Privacy Policy
+
+WinScrub is a local Windows disk cleanup utility. It does not require an account
+and does not sell or share your data.
+
+DATA STORED ON YOUR COMPUTER
+WinScrub stores settings (WinScrub.config.json), cleanup history (JSONL with
+full file paths), and diagnostic logs locally. Installed copies use
+%APPDATA%\WinScrub\; portable copies use the executable folder. None of this
+data leaves your computer unless you explicitly enable telemetry.
+
+UPDATE CHECK
+WinScrub checks GitHub Releases (oscarhrt/WinScrub) at startup (max once per
+24 hours) and on demand. No personal data is sent. You can disable this in
+settings.
+
+OPTIONAL TELEMETRY
+Telemetry is OFF by default. If you enable it and configure an endpoint, only
+anonymous feature counts are sent (item IDs scanned/cleaned, mode, version,
+UI language). No file paths, usernames, or machine IDs. You can disable it
+anytime in settings.
+
+YOUR CHOICES
+- Disable update check in settings
+- Keep telemetry off (default)
+- Delete %APPDATA%\WinScrub\ or portable data files to remove all local data
+- Uninstall WinScrub from Windows to remove installed files
+
+Full policy: https://github.com/oscarhrt/WinScrub/blob/main/docs/PRIVACY.md

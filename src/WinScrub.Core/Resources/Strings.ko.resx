@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- TODO review: placeholder machine translations -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Item.terminal-server-cache.Title" xml:space="preserve">
+    <value>터미널 서버 클라이언트 캐시</value>
+  </data>
+  <data name="Item.terminal-server-cache.Description" xml:space="preserve">
+    <value>현재 사용자의 원격 데스크톱 세션에서 캐시된 비트맵입니다. 다음에 연결할 때 캐시가 다시 만들어집니다.</value>
+  </data>
+  <data name="Item.windows-update-cache.Title" xml:space="preserve">
+    <value>Windows 업데이트 캐시</value>
+  </data>
+  <data name="Item.windows-update-cache.Description" xml:space="preserve">
+    <value>다운로드한 Windows 업데이트 파일입니다. Windows 업데이트가 폴더를 사용 중이면 비워지지 않으며 잠긴 파일은 건너뜁니다.</value>
+  </data>
+  <data name="Item.wininet-cache.Title" xml:space="preserve">
+    <value>웹 캐시(인터넷 캐시)</value>
+  </data>
+  <data name="Item.wininet-cache.Description" xml:space="preserve">
+    <value>현재 Windows 사용자의 임시 인터넷 파일 캐시입니다. 웹 사이트가 다음 방문 시 다시 불러옵니다.</value>
+  </data>
+  <data name="Item.cookies.Title" xml:space="preserve">
+    <value>쿠키</value>
+  </data>
+  <data name="Item.cookies.Description" xml:space="preserve">
+    <value>Internet Explorer, Chrome, Edge, Firefox에 저장된 웹 사이트 쿠키입니다. 쿠키를 정리하면 웹 사이트에서 로그아웃됩니다.</value>
+  </data>
+  <data name="Item.thumbnail-cache.Title" xml:space="preserve">
+    <value>미리 보기 캐시</value>
+  </data>
+  <data name="Item.thumbnail-cache.Description" xml:space="preserve">
+    <value>현재 사용자의 파일 탐색기 미리 보기 캐시 파일(thumbcache_*.db)입니다. 미리 보기는 필요할 때 다시 생성됩니다.</value>
+  </data>
+  <data name="Item.d3d-shader-cache.Title" xml:space="preserve">
+    <value>D3D 셰이더 캐시</value>
+  </data>
+  <data name="Item.d3d-shader-cache.Description" xml:space="preserve">
+    <value>현재 사용자의 Direct3D 셰이더 캐시입니다. 게임과 앱이 다음에 시작할 때 다시 만듭니다.</value>
+  </data>
+  <data name="Item.dotnet-assembly-cache.Title" xml:space="preserve">
+    <value>.NET 어셈블리 캐시</value>
+  </data>
+  <data name="Item.dotnet-assembly-cache.Description" xml:space="preserve">
+    <value>현재 사용자의 임시 ASP.NET 어셈블리 파일입니다. 컴파일된 응용 프로그램은 자동으로 다시 생성됩니다.</value>
+  </data>
+  <data name="Item.delivery-optimization-cache.Title" xml:space="preserve">
+    <value>배달 최적화 캐시</value>
+  </data>
+  <data name="Item.delivery-optimization-cache.Description" xml:space="preserve">
+    <value>Windows 업데이트 배달 최적화 캐시입니다. 관리자 권한이 필요합니다.</value>
+  </data>
+  <data name="Item.winsxs-outdated.Title" xml:space="preserve">
+    <value>오래된 WinSxS 파일</value>
+  </data>
+  <data name="Item.winsxs-outdated.Description" xml:space="preserve">
+    <value>Windows 구성 요소 저장소의 오래된 구성 요소 버전이며 DISM StartComponentCleanup으로 정리합니다. 몇 분 정도 걸릴 수 있습니다.</value>
+  </data>
+  <data name="Item.invalid-appx-packages.Title" xml:space="preserve">
+    <value>잘못된 앱 패키지</value>
+  </data>
+  <data name="Item.invalid-appx-packages.Description" xml:space="preserve">
+    <value>이 시스템에서 더 이상 등록되지 않은 AppX 패키지입니다. 등록되어 정상 작동하는 패키지는 절대 건드리지 않습니다.</value>
+  </data>
+  <data name="Item.windows-logs.Title" xml:space="preserve">
+    <value>Windows 로그</value>
+  </data>
+  <data name="Item.windows-logs.Description" xml:space="preserve">
+    <value>Windows 로그 파일과 이벤트 로그입니다. 지우면 관리자에게 필요할 수 있는 이벤트 기록이 제거됩니다.</value>
+  </data>
+  <data name="Item.windows-error-reports.Title" xml:space="preserve">
+    <value>Windows 오류 보고</value>
+  </data>
+  <data name="Item.windows-error-reports.Description" xml:space="preserve">
+    <value>시스템과 현재 사용자의 대기 중이거나 보관된 Windows 오류 보고 파일입니다.</value>
+  </data>
+  <data name="Item.diagnostic-data.Title" xml:space="preserve">
+    <value>진단 데이터</value>
+  </data>
+  <data name="Item.diagnostic-data.Description" xml:space="preserve">
+    <value>Windows가 수집하는 진단 및 피드백 데이터입니다. 정리하면 Windows 진단 보고서에 영향을 줍니다.</value>
+  </data>
+  <data name="Item.crash-dumps.Title" xml:space="preserve">
+    <value>크래시 덤프 파일(.dmp)</value>
+  </data>
+  <data name="Item.crash-dumps.Description" xml:space="preserve">
+    <value>현재 사용자의 크래시 덤프 파일과 시스템 미니 덤프입니다. 크래시를 진단할 때 유용합니다.</value>
+  </data>
+  <data name="Item.windows-defender-scan.Title" xml:space="preserve">
+    <value>Windows Defender 검사</value>
+  </data>
+  <data name="Item.windows-defender-scan.Description" xml:space="preserve">
+    <value>Windows Defender 검사 캐시와 남은 정의 파일입니다. 활성 정의는 절대 건드리지 않습니다.</value>
+  </data>
+  <data name="Item.winsxs-temp.Title" xml:space="preserve">
+    <value>WinSxS 임시 파일</value>
+  </data>
+  <data name="Item.winsxs-temp.Description" xml:space="preserve">
+    <value>Windows 구성 요소 저장소의 임시 파일입니다. 관리자 권한이 필요합니다.</value>
+  </data>
+  <data name="Item.windows-temp.Title" xml:space="preserve">
+    <value>시스템 임시 파일</value>
+  </data>
+  <data name="Item.windows-temp.Description" xml:space="preserve">
+    <value>Windows 임시 폴더의 파일입니다. 사용 중인 파일은 건너뜁니다.</value>
+  </data>
+  <data name="Item.system-dump.Title" xml:space="preserve">
+    <value>시스템 덤프 파일</value>
+  </data>
+  <data name="Item.system-dump.Description" xml:space="preserve">
+    <value>시스템 메모리 덤프와 커널 미니 덤프입니다. 크기가 클 수 있으며 시스템 크래시 진단에 사용됩니다.</value>
+  </data>
+  <data name="Item.recycle-bin.Title" xml:space="preserve">
+    <value>휴지통</value>
+  </data>
+  <data name="Item.recycle-bin.Description" xml:space="preserve">
+    <value>선택한 드라이브의 휴지통을 비웁니다. 휴지통에서 삭제된 파일은 영구적으로 사라집니다.</value>
+  </data>
+  <data name="Item.all-temp.Title" xml:space="preserve">
+    <value>모든 임시 파일</value>
+  </data>
+  <data name="Item.all-temp.Description" xml:space="preserve">
+    <value>현재 사용자의 임시 파일과 시스템 임시 폴더입니다. 겹치는 파일은 한 번만 계산되고 삭제됩니다.</value>
+  </data>
+  <data name="Item.prefetch.Title" xml:space="preserve">
+    <value>프리페치 파일</value>
+  </data>
+  <data name="Item.prefetch.Description" xml:space="preserve">
+    <value>Windows 프리페치 파일입니다. Windows가 다시 만들며, 응용 프로그램을 처음 시작할 때 느려질 수 있습니다.</value>
+  </data>
+  <data name="Item.nuget-cache.Title" xml:space="preserve">
+    <value>NuGet 캐시</value>
+  </data>
+  <data name="Item.nuget-cache.Description" xml:space="preserve">
+    <value>현재 사용자의 NuGet HTTP 및 플러그 인 캐시입니다. 패키지는 필요할 때 다시 다운로드됩니다.</value>
+  </data>
+  <data name="Item.maven-gradle-cache.Title" xml:space="preserve">
+    <value>Maven / Gradle 캐시</value>
+  </data>
+  <data name="Item.maven-gradle-cache.Description" xml:space="preserve">
+    <value>현재 사용자가 다운로드한 Maven 아티팩트와 Gradle 캐시입니다. 빌드할 때 다시 다운로드됩니다.</value>
+  </data>
+  <data name="Item.ts-lint-prettier-cache.Title" xml:space="preserve">
+    <value>TypeScript / ESLint / Prettier 캐시</value>
+  </data>
+  <data name="Item.ts-lint-prettier-cache.Description" xml:space="preserve">
+    <value>TypeScript, ESLint, Prettier가 npx를 통해 사용하는 npm 패키지 캐시입니다. 프로젝트 파일은 절대 건드리지 않습니다.</value>
+  </data>
+  <data name="Item.steam-cache.Title" xml:space="preserve">
+    <value>Steam 캐시</value>
+  </data>
+  <data name="Item.steam-cache.Description" xml:space="preserve">
+    <value>Steam 웹 캐시, 셰이더 캐시, 다운로드 캐시입니다. 레지스트리 조회로 Steam 라이브러리를 찾으며 다운로드한 게임은 영향을 받지 않습니다.</value>
+  </data>
+  <data name="Item.directx-shader-cache.Title" xml:space="preserve">
+    <value>DirectX 셰이더 캐시</value>
+  </data>
+  <data name="Item.directx-shader-cache.Description" xml:space="preserve">
+    <value>현재 사용자의 DirectX 셰이더 캐시입니다. 프로그램이 필요할 때 다시 만듭니다.</value>
+  </data>
+  <data name="Item.onedrive-cache.Title" xml:space="preserve">
+    <value>OneDrive 캐시</value>
+  </data>
+  <data name="Item.onedrive-cache.Description" xml:space="preserve">
+    <value>현재 사용자의 OneDrive 설치 로그와 로그 파일입니다. 동기화된 파일과 동기화 데이터베이스는 절대 건드리지 않습니다.</value>
+  </data>
+  <data name="Item.app-installer-cache.Title" xml:space="preserve">
+    <value>앱 설치 관리자 / MSIX 캐시</value>
+  </data>
+  <data name="Item.app-installer-cache.Description" xml:space="preserve">
+    <value>현재 사용자의 앱 설치 관리자 로컬 캐시와 임시 상태입니다.</value>
+  </data>
+  <data name="Item.sandbox-hyperv-cache.Title" xml:space="preserve">
+    <value>Windows 샌드박스 / Hyper-V 캐시</value>
+  </data>
+  <data name="Item.sandbox-hyperv-cache.Description" xml:space="preserve">
+    <value>Windows 샌드박스의 캐시와 임시 상태입니다. 정리하기 전에 실행 중인 가상 컴퓨터가 없는지 확인하세요.</value>
+  </data>
+  <data name="Item.wsl-docker-cache.Title" xml:space="preserve">
+    <value>WSL / Docker 캐시</value>
+  </data>
+  <data name="Item.wsl-docker-cache.Description" xml:space="preserve">
+    <value>현재 사용자의 Docker 로그 파일입니다. 가상 디스크(VHDX)와 볼륨은 절대 삭제되지 않습니다.</value>
+  </data>
+  <data name="Item.browser-cache.Title" xml:space="preserve">
+    <value>브라우저 캐시</value>
+  </data>
+  <data name="Item.browser-cache.Description" xml:space="preserve">
+    <value>현재 사용자의 Chrome, Edge, Firefox 캐시 디렉터리입니다. 웹 사이트가 파일을 다시 다운로드합니다.</value>
+  </data>
+  <data name="Item.font-cache.Title" xml:space="preserve">
+    <value>글꼴 캐시</value>
+  </data>
+  <data name="Item.font-cache.Description" xml:space="preserve">
+    <value>Windows 글꼴 캐시입니다. Windows가 다시 만들며, 다시 만들어지기 전까지 글꼴이 잠시 달라 보일 수 있습니다.</value>
+  </data>
+  <data name="Item.office-wps-cache.Title" xml:space="preserve">
+    <value>Office / WPS 캐시</value>
+  </data>
+  <data name="Item.office-wps-cache.Description" xml:space="preserve">
+    <value>Microsoft Office와 WPS Office의 로컬 캐시, 최근 파일 항목, 임시 자동 저장 파일입니다. 문서는 절대 건드리지 않습니다.</value>
+  </data>
+  <data name="Item.pip-cache.Title" xml:space="preserve">
+    <value>pip 캐시</value>
+  </data>
+  <data name="Item.pip-cache.Description" xml:space="preserve">
+    <value>사용자 프로필의 pip 다운로드 캐시입니다. 패키지는 필요할 때 다시 다운로드됩니다.</value>
+  </data>
+  <data name="Item.npm-yarn-pnpm-cache.Title" xml:space="preserve">
+    <value>npm / Yarn / pnpm 캐시</value>
+  </data>
+  <data name="Item.npm-yarn-pnpm-cache.Description" xml:space="preserve">
+    <value>사용자 프로필의 npm, Yarn, pnpm 패키지 저장소입니다. 프로젝트의 node_modules 폴더는 절대 건드리지 않습니다.</value>
+  </data>
+  <data name="Item.windows-old.Title" xml:space="preserve">
+    <value>이전 Windows 설치</value>
+  </data>
+  <data name="Item.windows-old.Description" xml:space="preserve">
+    <value>이전 Windows 설치의 Windows.old 폴더입니다. 제거하면 시스템을 더 이상 롤백할 수 없습니다.</value>
+  </data>
+  <data name="Item.hibernation-file.Title" xml:space="preserve">
+    <value>최대 절전 파일</value>
+  </data>
+  <data name="Item.hibernation-file.Description" xml:space="preserve">
+    <value>powercfg로 최대 절전 모드를 끕니다. hiberfil.sys가 삭제되고 빠른 시작도 사용할 수 없게 됩니다.</value>
+  </data>
+  <data name="Item.windows-store-cache.Title" xml:space="preserve">
+    <value>Microsoft Store 캐시</value>
+  </data>
+  <data name="Item.windows-store-cache.Description" xml:space="preserve">
+    <value>현재 사용자의 Microsoft Store 앱 로컬 캐시와 임시 상태입니다.</value>
+  </data>
+</root>

@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- TODO review: placeholder machine translations -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Item.terminal-server-cache.Title" xml:space="preserve">
+    <value>Кэш клиента терминального сервера</value>
+  </data>
+  <data name="Item.terminal-server-cache.Description" xml:space="preserve">
+    <value>Кэшированные растровые изображения сеансов удалённого рабочего стола текущего пользователя. Кэш будет создан заново при следующем подключении.</value>
+  </data>
+  <data name="Item.windows-update-cache.Title" xml:space="preserve">
+    <value>Кэш Windows Update</value>
+  </data>
+  <data name="Item.windows-update-cache.Description" xml:space="preserve">
+    <value>Загруженные файлы Windows Update. Папка не очищается, пока её использует Windows Update; заблокированные файлы пропускаются.</value>
+  </data>
+  <data name="Item.wininet-cache.Title" xml:space="preserve">
+    <value>Веб-кэш (кэш Интернета)</value>
+  </data>
+  <data name="Item.wininet-cache.Description" xml:space="preserve">
+    <value>Временные файлы Интернета, кэшированные для текущего пользователя Windows. Веб-сайты загрузят их снова при следующем посещении.</value>
+  </data>
+  <data name="Item.cookies.Title" xml:space="preserve">
+    <value>Файлы cookie</value>
+  </data>
+  <data name="Item.cookies.Description" xml:space="preserve">
+    <value>Файлы cookie, сохранённые веб-сайтами в Internet Explorer, Chrome, Edge и Firefox. При очистке cookie вы выходите из учётных записей на веб-сайтах.</value>
+  </data>
+  <data name="Item.thumbnail-cache.Title" xml:space="preserve">
+    <value>Кэш эскизов</value>
+  </data>
+  <data name="Item.thumbnail-cache.Description" xml:space="preserve">
+    <value>Файлы кэша эскизов Проводника (thumbcache_*.db) для текущего пользователя. Эскизы создаются заново при необходимости.</value>
+  </data>
+  <data name="Item.d3d-shader-cache.Title" xml:space="preserve">
+    <value>Кэш шейдеров D3D</value>
+  </data>
+  <data name="Item.d3d-shader-cache.Description" xml:space="preserve">
+    <value>Кэш шейдеров Direct3D для текущего пользователя. Игры и приложения создают его заново при следующем запуске.</value>
+  </data>
+  <data name="Item.dotnet-assembly-cache.Title" xml:space="preserve">
+    <value>Кэш сборок .NET</value>
+  </data>
+  <data name="Item.dotnet-assembly-cache.Description" xml:space="preserve">
+    <value>Временные файлы сборок ASP.NET для текущего пользователя. Скомпилированные приложения создаются заново автоматически.</value>
+  </data>
+  <data name="Item.delivery-optimization-cache.Title" xml:space="preserve">
+    <value>Кэш оптимизации доставки</value>
+  </data>
+  <data name="Item.delivery-optimization-cache.Description" xml:space="preserve">
+    <value>Кэш оптимизации доставки Windows Update. Требуются права администратора.</value>
+  </data>
+  <data name="Item.winsxs-outdated.Title" xml:space="preserve">
+    <value>Устаревшие файлы WinSxS</value>
+  </data>
+  <data name="Item.winsxs-outdated.Description" xml:space="preserve">
+    <value>Устаревшие версии компонентов в хранилище компонентов Windows, очищаются с помощью DISM StartComponentCleanup. Это может занять несколько минут.</value>
+  </data>
+  <data name="Item.invalid-appx-packages.Title" xml:space="preserve">
+    <value>Недопустимые пакеты приложений</value>
+  </data>
+  <data name="Item.invalid-appx-packages.Description" xml:space="preserve">
+    <value>Пакеты AppX, которые больше не зарегистрированы в этой системе. Зарегистрированные и работающие пакеты никогда не изменяются.</value>
+  </data>
+  <data name="Item.windows-logs.Title" xml:space="preserve">
+    <value>Журналы Windows</value>
+  </data>
+  <data name="Item.windows-logs.Description" xml:space="preserve">
+    <value>Файлы журналов Windows и журналы событий. Их очистка удаляет историю событий, которая может понадобиться администраторам.</value>
+  </data>
+  <data name="Item.windows-error-reports.Title" xml:space="preserve">
+    <value>Отчёты об ошибках Windows</value>
+  </data>
+  <data name="Item.windows-error-reports.Description" xml:space="preserve">
+    <value>Поставленные в очередь и архивные файлы отчётов об ошибках Windows для системы и текущего пользователя.</value>
+  </data>
+  <data name="Item.diagnostic-data.Title" xml:space="preserve">
+    <value>Диагностические данные</value>
+  </data>
+  <data name="Item.diagnostic-data.Description" xml:space="preserve">
+    <value>Диагностические данные и отзывы, собираемые Windows. Их очистка влияет на диагностические отчёты Windows.</value>
+  </data>
+  <data name="Item.crash-dumps.Title" xml:space="preserve">
+    <value>Файлы дампа сбоев (.dmp)</value>
+  </data>
+  <data name="Item.crash-dumps.Description" xml:space="preserve">
+    <value>Файлы дампа сбоев текущего пользователя и системные мини-дампы. Они полезны при диагностике сбоя.</value>
+  </data>
+  <data name="Item.windows-defender-scan.Title" xml:space="preserve">
+    <value>Проверка Windows Defender</value>
+  </data>
+  <data name="Item.windows-defender-scan.Description" xml:space="preserve">
+    <value>Кэш проверок Windows Defender и оставшиеся файлы определений. Активные определения никогда не изменяются.</value>
+  </data>
+  <data name="Item.winsxs-temp.Title" xml:space="preserve">
+    <value>Временные файлы WinSxS</value>
+  </data>
+  <data name="Item.winsxs-temp.Description" xml:space="preserve">
+    <value>Временные файлы в хранилище компонентов Windows. Требуются права администратора.</value>
+  </data>
+  <data name="Item.windows-temp.Title" xml:space="preserve">
+    <value>Системные временные файлы</value>
+  </data>
+  <data name="Item.windows-temp.Description" xml:space="preserve">
+    <value>Файлы в папке временных файлов Windows. Используемые файлы пропускаются.</value>
+  </data>
+  <data name="Item.system-dump.Title" xml:space="preserve">
+    <value>Файлы системного дампа</value>
+  </data>
+  <data name="Item.system-dump.Description" xml:space="preserve">
+    <value>Системный дамп памяти и мини-дампы ядра. Они могут быть большими и используются для диагностики системных сбоев.</value>
+  </data>
+  <data name="Item.recycle-bin.Title" xml:space="preserve">
+    <value>Корзина</value>
+  </data>
+  <data name="Item.recycle-bin.Description" xml:space="preserve">
+    <value>Очищает Корзину на выбранных дисках. Удалённые из Корзины файлы исчезают безвозвратно.</value>
+  </data>
+  <data name="Item.all-temp.Title" xml:space="preserve">
+    <value>Все временные файлы</value>
+  </data>
+  <data name="Item.all-temp.Description" xml:space="preserve">
+    <value>Временные файлы текущего пользователя и системные временные папки. Совпадающие файлы учитываются и удаляются только один раз.</value>
+  </data>
+  <data name="Item.prefetch.Title" xml:space="preserve">
+    <value>Файлы Prefetch</value>
+  </data>
+  <data name="Item.prefetch.Description" xml:space="preserve">
+    <value>Файлы Prefetch Windows. Windows создаёт их заново, из-за чего первые запуски приложений могут быть медленнее.</value>
+  </data>
+  <data name="Item.nuget-cache.Title" xml:space="preserve">
+    <value>Кэш NuGet</value>
+  </data>
+  <data name="Item.nuget-cache.Description" xml:space="preserve">
+    <value>HTTP-кэш и кэш подключаемых модулей NuGet для текущего пользователя. Пакеты загружаются заново при необходимости.</value>
+  </data>
+  <data name="Item.maven-gradle-cache.Title" xml:space="preserve">
+    <value>Кэш Maven / Gradle</value>
+  </data>
+  <data name="Item.maven-gradle-cache.Description" xml:space="preserve">
+    <value>Загруженные артефакты Maven и кэш Gradle текущего пользователя. При сборке они загружаются заново.</value>
+  </data>
+  <data name="Item.ts-lint-prettier-cache.Title" xml:space="preserve">
+    <value>Кэш TypeScript / ESLint / Prettier</value>
+  </data>
+  <data name="Item.ts-lint-prettier-cache.Description" xml:space="preserve">
+    <value>Кэшированные пакеты npm, которые используют TypeScript, ESLint и Prettier через npx. Файлы проектов никогда не изменяются.</value>
+  </data>
+  <data name="Item.steam-cache.Title" xml:space="preserve">
+    <value>Кэш Steam</value>
+  </data>
+  <data name="Item.steam-cache.Description" xml:space="preserve">
+    <value>Веб-кэш, кэш шейдеров и кэш загрузок Steam. Библиотека Steam определяется через реестр; загруженные игры не затрагиваются.</value>
+  </data>
+  <data name="Item.directx-shader-cache.Title" xml:space="preserve">
+    <value>Кэш шейдеров DirectX</value>
+  </data>
+  <data name="Item.directx-shader-cache.Description" xml:space="preserve">
+    <value>Кэш шейдеров DirectX для текущего пользователя. Программы создают его заново при необходимости.</value>
+  </data>
+  <data name="Item.onedrive-cache.Title" xml:space="preserve">
+    <value>Кэш OneDrive</value>
+  </data>
+  <data name="Item.onedrive-cache.Description" xml:space="preserve">
+    <value>Журналы установки и файлы журналов OneDrive для текущего пользователя. Синхронизированные файлы и база данных синхронизации никогда не изменяются.</value>
+  </data>
+  <data name="Item.app-installer-cache.Title" xml:space="preserve">
+    <value>Кэш установщика приложений / MSIX</value>
+  </data>
+  <data name="Item.app-installer-cache.Description" xml:space="preserve">
+    <value>Локальный кэш и временное состояние установщика приложений для текущего пользователя.</value>
+  </data>
+  <data name="Item.sandbox-hyperv-cache.Title" xml:space="preserve">
+    <value>Кэш Windows Sandbox / Hyper-V</value>
+  </data>
+  <data name="Item.sandbox-hyperv-cache.Description" xml:space="preserve">
+    <value>Кэш и временное состояние Windows Sandbox. Перед очисткой убедитесь, что не запущена ни одна виртуальная машина.</value>
+  </data>
+  <data name="Item.wsl-docker-cache.Title" xml:space="preserve">
+    <value>Кэш WSL / Docker</value>
+  </data>
+  <data name="Item.wsl-docker-cache.Description" xml:space="preserve">
+    <value>Файлы журналов Docker для текущего пользователя. Виртуальные диски (VHDX) и тома никогда не удаляются.</value>
+  </data>
+  <data name="Item.browser-cache.Title" xml:space="preserve">
+    <value>Кэш браузеров</value>
+  </data>
+  <data name="Item.browser-cache.Description" xml:space="preserve">
+    <value>Каталоги кэша Chrome, Edge и Firefox для текущего пользователя. Веб-сайты загружают свои файлы заново.</value>
+  </data>
+  <data name="Item.font-cache.Title" xml:space="preserve">
+    <value>Кэш шрифтов</value>
+  </data>
+  <data name="Item.font-cache.Description" xml:space="preserve">
+    <value>Кэш шрифтов Windows. Windows создаёт его заново, поэтому до пересоздания шрифты могут выглядеть немного иначе.</value>
+  </data>
+  <data name="Item.office-wps-cache.Title" xml:space="preserve">
+    <value>Кэш Office / WPS</value>
+  </data>
+  <data name="Item.office-wps-cache.Description" xml:space="preserve">
+    <value>Локальные кэши, записи о недавних файлах и временные файлы автосохранения Microsoft Office и WPS Office. Документы никогда не изменяются.</value>
+  </data>
+  <data name="Item.pip-cache.Title" xml:space="preserve">
+    <value>Кэш pip</value>
+  </data>
+  <data name="Item.pip-cache.Description" xml:space="preserve">
+    <value>Кэш загрузок pip в профиле пользователя. Пакеты загружаются заново при необходимости.</value>
+  </data>
+  <data name="Item.npm-yarn-pnpm-cache.Title" xml:space="preserve">
+    <value>Кэш npm / Yarn / pnpm</value>
+  </data>
+  <data name="Item.npm-yarn-pnpm-cache.Description" xml:space="preserve">
+    <value>Хранилища пакетов npm, Yarn и pnpm в профиле пользователя. Папки node_modules проектов никогда не изменяются.</value>
+  </data>
+  <data name="Item.windows-old.Title" xml:space="preserve">
+    <value>Предыдущая установка Windows</value>
+  </data>
+  <data name="Item.windows-old.Description" xml:space="preserve">
+    <value>Папка Windows.old от предыдущей установки Windows. После её удаления откатить систему уже не получится.</value>
+  </data>
+  <data name="Item.hibernation-file.Title" xml:space="preserve">
+    <value>Файл гибернации</value>
+  </data>
+  <data name="Item.hibernation-file.Description" xml:space="preserve">
+    <value>Отключает гибернацию с помощью powercfg, что удаляет hiberfil.sys и также отключает быстрый запуск.</value>
+  </data>
+  <data name="Item.windows-store-cache.Title" xml:space="preserve">
+    <value>Кэш Microsoft Store</value>
+  </data>
+  <data name="Item.windows-store-cache.Description" xml:space="preserve">
+    <value>Локальный кэш и временное состояние приложения Microsoft Store для текущего пользователя.</value>
+  </data>
+</root>

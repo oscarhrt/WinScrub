@@ -34,3 +34,10 @@ logs/
 Thumbs.db
 Desktop.ini
 $RECYCLE.BIN/
+
+# Packaging output and local verification artifacts
+staging/
+.smoke/
+tools/*.log
+app.manifest.bak
+publish/

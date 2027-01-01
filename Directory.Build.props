@@ -4,6 +4,15 @@
     <!-- Build all projects deterministically regardless of the host's UI language. -->
     <NeutralLanguage>en-US</NeutralLanguage>
     <Deterministic>true</Deterministic>
+
+    <!-- Product metadata for Authenticode signing (must match .signpath/artifact-configurations/*.xml) -->
+    <Product>WinScrub</Product>
+    <Company>OscarHRT</Company>
+    <Copyright>Copyright © 2026 OscarHRT</Copyright>
+    <Version>0.1.0</Version>
+    <FileVersion>0.1.0</FileVersion>
+    <!-- InformationalVersion without source-revision suffix for SignPath verification -->
+    <InformationalVersion>0.1.0</InformationalVersion>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(TargetFramework)' == 'net48'">

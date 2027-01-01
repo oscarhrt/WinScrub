@@ -1,0 +1,655 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- TODO review: placeholder machine translations -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App.Title" xml:space="preserve">
+    <value>WinScrub</value>
+  </data>
+  <data name="App.FatalTitle" xml:space="preserve">
+    <value>WinScrub</value>
+  </data>
+  <data name="App.ManifestError" xml:space="preserve">
+    <value>无法加载清理清单：{0}</value>
+  </data>
+  <data name="Nav.Cleaner" xml:space="preserve">
+    <value>清理(_C)</value>
+  </data>
+  <data name="Nav.History" xml:space="preserve">
+    <value>历史记录(_H)</value>
+  </data>
+  <data name="Nav.Settings" xml:space="preserve">
+    <value>设置(_S)</value>
+  </data>
+  <data name="Nav.About" xml:space="preserve">
+    <value>关于(_A)</value>
+  </data>
+  <data name="Common.OK" xml:space="preserve">
+    <value>确定(_O)</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>关闭(_C)</value>
+  </data>
+  <data name="Common.Continue" xml:space="preserve">
+    <value>继续(_C)</value>
+  </data>
+  <data name="Common.Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="Common.No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="Common.RestorePoint" xml:space="preserve">
+    <value>还原点：{0}</value>
+  </data>
+  <data name="Common.RestorePoint.Created" xml:space="preserve">
+    <value>已创建</value>
+  </data>
+  <data name="Common.RestorePoint.Failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Common.RestorePoint.NotAttempted" xml:space="preserve">
+    <value>未尝试</value>
+  </data>
+  <data name="Common.Mode.Standard" xml:space="preserve">
+    <value>标准模式</value>
+  </data>
+  <data name="Common.Mode.OneClick" xml:space="preserve">
+    <value>一键模式</value>
+  </data>
+  <data name="Common.Column.Path" xml:space="preserve">
+    <value>路径</value>
+  </data>
+  <data name="Common.Column.Size" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="Common.Column.Status" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="Common.Column.Reason" xml:space="preserve">
+    <value>原因</value>
+  </data>
+  <data name="Common.UnexpectedError" xml:space="preserve">
+    <value>发生意外错误：{0}</value>
+  </data>
+  <data name="Unit.Bytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="Unit.KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="Unit.MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="Unit.GB" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="Unit.TB" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="Unit.PB" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="Risk.Safe" xml:space="preserve">
+    <value>安全</value>
+  </data>
+  <data name="Risk.Caution" xml:space="preserve">
+    <value>谨慎</value>
+  </data>
+  <data name="Risk.Advanced" xml:space="preserve">
+    <value>高级</value>
+  </data>
+  <data name="Status.Skipped" xml:space="preserve">
+    <value>已跳过</value>
+  </data>
+  <data name="Status.Failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="Status.Completed" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="Cleaner.Title" xml:space="preserve">
+    <value>清理</value>
+  </data>
+  <data name="Cleaner.Subtitle" xml:space="preserve">
+    <value>扫描所选的驱动器，查看各类别，然后仅清理您勾选的内容。</value>
+  </data>
+  <data name="Cleaner.DrivesHeader" xml:space="preserve">
+    <value>驱动器</value>
+  </data>
+  <data name="Cleaner.NoDrives" xml:space="preserve">
+    <value>未找到固定驱动器。</value>
+  </data>
+  <data name="Drive.Capacity" xml:space="preserve">
+    <value>共 {0}，可用 {1}</value>
+  </data>
+  <data name="Cleaner.ItemsHeader" xml:space="preserve">
+    <value>清理类别</value>
+  </data>
+  <data name="Cleaner.ScanButton" xml:space="preserve">
+    <value>扫描(_S)</value>
+  </data>
+  <data name="Cleaner.CancelButton" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Cleaner.SelectSafeButton" xml:space="preserve">
+    <value>选择安全项(_S)</value>
+  </data>
+  <data name="Cleaner.SelectAllButton" xml:space="preserve">
+    <value>全选(_A)</value>
+  </data>
+  <data name="Cleaner.ClearSelectionButton" xml:space="preserve">
+    <value>清除选择(_C)</value>
+  </data>
+  <data name="Cleaner.CleanButton" xml:space="preserve">
+    <value>清理(_C) ({0})</value>
+  </data>
+  <data name="Cleaner.OneClickLabel" xml:space="preserve">
+    <value>一键模式(_N)</value>
+  </data>
+  <data name="Cleaner.OneClickHint" xml:space="preserve">
+    <value>一键模式会扫描安全类别和自定义文件夹，确认一次后即开始清理。</value>
+  </data>
+  <data name="Cleaner.SelectedTotal" xml:space="preserve">
+    <value>已选择：{0}</value>
+  </data>
+  <data name="Cleaner.ScanSummary" xml:space="preserve">
+    <value>可释放：{0}，共 {1} 个文件</value>
+  </data>
+  <data name="Cleaner.Status.Idle" xml:space="preserve">
+    <value>就绪。</value>
+  </data>
+  <data name="Cleaner.Status.Scanning" xml:space="preserve">
+    <value>正在扫描第 {0}/{1} 项：{2}</value>
+  </data>
+  <data name="Cleaner.Status.Cleaning" xml:space="preserve">
+    <value>正在清理第 {0}/{1} 项：{2}</value>
+  </data>
+  <data name="Cleaner.Status.ScanDone" xml:space="preserve">
+    <value>扫描完成：可释放 {0}，共 {1} 个文件。</value>
+  </data>
+  <data name="Cleaner.Status.CleanDone" xml:space="preserve">
+    <value>清理完成：已释放 {0}，共 {1} 个文件。</value>
+  </data>
+  <data name="Cleaner.Status.Cancelled" xml:space="preserve">
+    <value>已取消。</value>
+  </data>
+  <data name="Cleaner.Status.CleanCancelled" xml:space="preserve">
+    <value>清理已取消。</value>
+  </data>
+  <data name="Cleaner.Status.Failed" xml:space="preserve">
+    <value>失败：{0}</value>
+  </data>
+  <data name="Cleaner.Status.NoDrives" xml:space="preserve">
+    <value>请至少选择一个驱动器。</value>
+  </data>
+  <data name="Cleaner.Status.NoItems" xml:space="preserve">
+    <value>请至少选择一个清理类别。</value>
+  </data>
+  <data name="Cleaner.Status.RestorePoint" xml:space="preserve">
+    <value>正在创建系统还原点...</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmTitle" xml:space="preserve">
+    <value>确认清理</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmHeading" xml:space="preserve">
+    <value>要在 {1} 上清理 {0} 个类别吗？</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmBody" xml:space="preserve">
+    <value>WinScrub 将永久删除所选文件。删除后无法撤销，也没有隔离文件夹。
+
+类别：{0}
+驱动器：{1}
+估计大小：{2}</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmButton" xml:space="preserve">
+    <value>清理(_C)</value>
+  </data>
+  <data name="Cleaner.Clean.RiskTitle" xml:space="preserve">
+    <value>高风险类别</value>
+  </data>
+  <data name="Cleaner.Clean.RiskHeading" xml:space="preserve">
+    <value>请查看高风险类别</value>
+  </data>
+  <data name="Cleaner.Clean.RiskBody" xml:space="preserve">
+    <value>所选类别中包含高风险项目。继续之前请阅读其说明：
+
+{0}</value>
+  </data>
+  <data name="Cleaner.Clean.RiskLine" xml:space="preserve">
+    <value>- {0} [{1}]
+  {2}</value>
+  </data>
+  <data name="Cleaner.Clean.ContinueButton" xml:space="preserve">
+    <value>继续(_C)</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedTitle" xml:space="preserve">
+    <value>还原点创建失败</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedHeading" xml:space="preserve">
+    <value>无法创建还原点</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedBody" xml:space="preserve">
+    <value>WinScrub 无法创建系统还原点：
+
+{0}
+
+要在没有还原点的情况下继续清理吗？</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedButton" xml:space="preserve">
+    <value>在没有还原点的情况下继续(_C)</value>
+  </data>
+  <data name="Cleaner.CustomFolders.Title" xml:space="preserve">
+    <value>自定义文件夹</value>
+  </data>
+  <data name="Cleaner.CustomFolders.Description" xml:space="preserve">
+    <value>您在设置中添加的文件夹。它们会作为一个独立的安全类别被扫描和清理。</value>
+  </data>
+  <data name="Summary.Title" xml:space="preserve">
+    <value>清理摘要</value>
+  </data>
+  <data name="Summary.Heading" xml:space="preserve">
+    <value>清理完成</value>
+  </data>
+  <data name="Summary.Totals" xml:space="preserve">
+    <value>已释放 {0}，共 {1} 个文件。
+已跳过：{2}   失败：{3}</value>
+  </data>
+  <data name="Summary.ItemsHeader" xml:space="preserve">
+    <value>类别</value>
+  </data>
+  <data name="Summary.ItemLine" xml:space="preserve">
+    <value>{0}：已释放 {1}，已清理 {2}，已跳过 {3}，失败 {4}</value>
+  </data>
+  <data name="Summary.NotesHeader" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="Summary.DetailsHeader" xml:space="preserve">
+    <value>已跳过和失败的文件</value>
+  </data>
+  <data name="Summary.NoProblems" xml:space="preserve">
+    <value>没有文件被跳过或失败。</value>
+  </data>
+  <data name="Summary.Close" xml:space="preserve">
+    <value>关闭(_C)</value>
+  </data>
+  <data name="Update.Title" xml:space="preserve">
+    <value>有可用的更新</value>
+  </data>
+  <data name="Update.Heading" xml:space="preserve">
+    <value>WinScrub 有新版本可用</value>
+  </data>
+  <data name="Update.Body" xml:space="preserve">
+    <value>版本 {0} 已发布。您正在使用版本 {1}。
+
+要打开发布页面进行下载吗？</value>
+  </data>
+  <data name="Update.OpenButton" xml:space="preserve">
+    <value>打开发布页面(_O)</value>
+  </data>
+  <data name="Update.UpToDateTitle" xml:space="preserve">
+    <value>WinScrub 已是最新版本</value>
+  </data>
+  <data name="Update.UpToDateBody" xml:space="preserve">
+    <value>您正在使用最新版本（{0}）。</value>
+  </data>
+  <data name="History.Title" xml:space="preserve">
+    <value>历史记录</value>
+  </data>
+  <data name="History.Subtitle" xml:space="preserve">
+    <value>每次清理运行都会记录在此，包括所处理每个文件的完整路径。</value>
+  </data>
+  <data name="History.Empty" xml:space="preserve">
+    <value>尚无历史记录。</value>
+  </data>
+  <data name="History.SearchLabel" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="History.SearchPlaceholder" xml:space="preserve">
+    <value>按路径、类别或原因筛选</value>
+  </data>
+  <data name="History.ExportJson" xml:space="preserve">
+    <value>导出 JSON(_E)</value>
+  </data>
+  <data name="History.ExportCsv" xml:space="preserve">
+    <value>导出 CSV(_C)</value>
+  </data>
+  <data name="History.DetailHeader" xml:space="preserve">
+    <value>运行详情</value>
+  </data>
+  <data name="History.NoSelection" xml:space="preserve">
+    <value>选择一次运行以查看其详情。</value>
+  </data>
+  <data name="History.RunLine" xml:space="preserve">
+    <value>{0} - {1} - {2} - {3} 个文件</value>
+  </data>
+  <data name="History.Detail.Heading" xml:space="preserve">
+    <value>运行时间：{0}</value>
+  </data>
+  <data name="History.Detail.Mode" xml:space="preserve">
+    <value>模式：{0}</value>
+  </data>
+  <data name="History.Detail.Totals" xml:space="preserve">
+    <value>已释放：{0}，共 {1} 个文件。
+成功：{2}   已跳过：{3}   失败：{4}</value>
+  </data>
+  <data name="History.Detail.ItemsHeader" xml:space="preserve">
+    <value>类别</value>
+  </data>
+  <data name="History.Detail.FilesHeader" xml:space="preserve">
+    <value>文件</value>
+  </data>
+  <data name="History.Detail.NoFiles" xml:space="preserve">
+    <value>此次运行没有文件记录。</value>
+  </data>
+  <data name="History.Detail.NoItems" xml:space="preserve">
+    <value>此次运行没有类别记录。</value>
+  </data>
+  <data name="History.ItemLine" xml:space="preserve">
+    <value>{0}：已释放 {1}，已清理 {2}，已跳过 {3}，失败 {4}</value>
+  </data>
+  <data name="History.Status.Deleted" xml:space="preserve">
+    <value>已删除</value>
+  </data>
+  <data name="History.Status.Skipped" xml:space="preserve">
+    <value>已跳过</value>
+  </data>
+  <data name="History.Status.Failed" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="History.ExportJsonTitle" xml:space="preserve">
+    <value>将运行记录导出为 JSON</value>
+  </data>
+  <data name="History.ExportCsvTitle" xml:space="preserve">
+    <value>将运行记录导出为 CSV</value>
+  </data>
+  <data name="History.ExportFilterJson" xml:space="preserve">
+    <value>JSON 文件 (*.json)|*.json</value>
+  </data>
+  <data name="History.ExportFilterCsv" xml:space="preserve">
+    <value>CSV 文件 (*.csv)|*.csv</value>
+  </data>
+  <data name="History.Exported" xml:space="preserve">
+    <value>已导出到 {0}。</value>
+  </data>
+  <data name="History.ExportFailed" xml:space="preserve">
+    <value>导出失败：{0}</value>
+  </data>
+  <data name="Settings.Title" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Settings.Subtitle" xml:space="preserve">
+    <value>更改在您按下保存后生效。</value>
+  </data>
+  <data name="Settings.Section.General" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>界面语言</value>
+  </data>
+  <data name="Settings.Language.System" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="Settings.Language.en-US" xml:space="preserve">
+    <value>英语</value>
+  </data>
+  <data name="Settings.Language.zh-CN" xml:space="preserve">
+    <value>中文（简体）</value>
+  </data>
+  <data name="Settings.Language.zh-TW" xml:space="preserve">
+    <value>中文（繁体）</value>
+  </data>
+  <data name="Settings.Language.ja" xml:space="preserve">
+    <value>日语</value>
+  </data>
+  <data name="Settings.Language.ko" xml:space="preserve">
+    <value>韩语</value>
+  </data>
+  <data name="Settings.Language.de" xml:space="preserve">
+    <value>德语</value>
+  </data>
+  <data name="Settings.Language.fr" xml:space="preserve">
+    <value>法语</value>
+  </data>
+  <data name="Settings.Language.es" xml:space="preserve">
+    <value>西班牙语</value>
+  </data>
+  <data name="Settings.Language.ru" xml:space="preserve">
+    <value>俄语</value>
+  </data>
+  <data name="Settings.Language.it" xml:space="preserve">
+    <value>意大利语</value>
+  </data>
+  <data name="Settings.Language.pt-BR" xml:space="preserve">
+    <value>葡萄牙语（巴西）</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="Settings.Theme.System" xml:space="preserve">
+    <value>跟随系统</value>
+  </data>
+  <data name="Settings.Theme.Light" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="Settings.Theme.Dark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="Settings.DefaultMode" xml:space="preserve">
+    <value>默认清理模式</value>
+  </data>
+  <data name="Settings.Mode.Standard" xml:space="preserve">
+    <value>标准</value>
+  </data>
+  <data name="Settings.Mode.OneClick" xml:space="preserve">
+    <value>一键</value>
+  </data>
+  <data name="Settings.Section.Logging" xml:space="preserve">
+    <value>日志</value>
+  </data>
+  <data name="Settings.LogLevel" xml:space="preserve">
+    <value>日志级别</value>
+  </data>
+  <data name="Settings.LogLevel.Error" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="Settings.LogLevel.Warning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="Settings.LogLevel.Info" xml:space="preserve">
+    <value>信息</value>
+  </data>
+  <data name="Settings.LogLevel.Debug" xml:space="preserve">
+    <value>调试</value>
+  </data>
+  <data name="Settings.LogDirectory" xml:space="preserve">
+    <value>日志目录</value>
+  </data>
+  <data name="Settings.Browse" xml:space="preserve">
+    <value>浏览(_B)...</value>
+  </data>
+  <data name="Settings.Section.Updates" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Settings.UpdateCheckEnabled" xml:space="preserve">
+    <value>自动检查更新</value>
+  </data>
+  <data name="Settings.UpdateCheckFrequency" xml:space="preserve">
+    <value>检查间隔（小时）</value>
+  </data>
+  <data name="Settings.Section.Folders" xml:space="preserve">
+    <value>自定义清理文件夹</value>
+  </data>
+  <data name="Settings.CustomFoldersHint" xml:space="preserve">
+    <value>在此添加的文件夹会作为一个独立的安全类别被扫描和清理。</value>
+  </data>
+  <data name="Settings.AddFolder" xml:space="preserve">
+    <value>添加文件夹(_A)...</value>
+  </data>
+  <data name="Settings.RemoveFolder" xml:space="preserve">
+    <value>移除(_R)</value>
+  </data>
+  <data name="Settings.FolderPickerTitle" xml:space="preserve">
+    <value>选择文件夹</value>
+  </data>
+  <data name="Settings.Section.History" xml:space="preserve">
+    <value>历史记录</value>
+  </data>
+  <data name="Settings.HistoryRetention" xml:space="preserve">
+    <value>历史记录保留天数（0 表示全部保留）</value>
+  </data>
+  <data name="Settings.Section.Telemetry" xml:space="preserve">
+    <value>遥测</value>
+  </data>
+  <data name="Settings.TelemetryEnabled" xml:space="preserve">
+    <value>发送匿名使用计数</value>
+  </data>
+  <data name="Settings.TelemetryEndpoint" xml:space="preserve">
+    <value>遥测终结点（留空则禁用上传）</value>
+  </data>
+  <data name="Settings.TelemetryHint" xml:space="preserve">
+    <value>仅统计项目 ID、模式、界面语言和应用版本。不会发送路径、用户名或机器标识符。</value>
+  </data>
+  <data name="Settings.Save" xml:space="preserve">
+    <value>保存(_S)</value>
+  </data>
+  <data name="Settings.Reset" xml:space="preserve">
+    <value>恢复默认值(_R)</value>
+  </data>
+  <data name="Settings.ResetConfirmTitle" xml:space="preserve">
+    <value>重置设置</value>
+  </data>
+  <data name="Settings.ResetConfirmHeading" xml:space="preserve">
+    <value>要将所有设置恢复为默认值吗？</value>
+  </data>
+  <data name="Settings.ResetConfirmBody" xml:space="preserve">
+    <value>所有设置（包括自定义文件夹和遥测选项）都会恢复为默认值。</value>
+  </data>
+  <data name="Settings.ResetButton" xml:space="preserve">
+    <value>重置(_R)</value>
+  </data>
+  <data name="Settings.Saved" xml:space="preserve">
+    <value>设置已保存。</value>
+  </data>
+  <data name="Settings.SaveFailed" xml:space="preserve">
+    <value>无法保存设置：{0}</value>
+  </data>
+  <data name="Settings.InvalidUpdateFrequency" xml:space="preserve">
+    <value>更新检查间隔必须至少为一小时。</value>
+  </data>
+  <data name="Settings.InvalidRetention" xml:space="preserve">
+    <value>历史记录保留天数必须为零或正整数。</value>
+  </data>
+  <data name="Settings.InvalidNumber" xml:space="preserve">
+    <value>请在间隔和保留天数字段中输入整数。</value>
+  </data>
+  <data name="Settings.RestartNeeded" xml:space="preserve">
+    <value>界面语言将在 WinScrub 重启后更改。</value>
+  </data>
+  <data name="Settings.WarningsHeader" xml:space="preserve">
+    <value>设置文件中发现的问题</value>
+  </data>
+  <data name="Settings.Section.Logs" xml:space="preserve">
+    <value>日志查看器</value>
+  </data>
+  <data name="Settings.LogViewer.File" xml:space="preserve">
+    <value>日志文件：{0}</value>
+  </data>
+  <data name="Settings.LogViewer.NoLog" xml:space="preserve">
+    <value>尚未写入日志文件。</value>
+  </data>
+  <data name="Settings.LogViewer.Level" xml:space="preserve">
+    <value>级别</value>
+  </data>
+  <data name="Settings.LogViewer.LevelAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Settings.LogViewer.Refresh" xml:space="preserve">
+    <value>刷新(_R)</value>
+  </data>
+  <data name="Settings.LogViewer.OpenFolder" xml:space="preserve">
+    <value>打开日志文件夹(_F)</value>
+  </data>
+  <data name="Settings.LogViewer.OpenFailed" xml:space="preserve">
+    <value>无法打开日志文件夹：{0}</value>
+  </data>
+  <data name="About.Title" xml:space="preserve">
+    <value>关于 WinScrub</value>
+  </data>
+  <data name="About.Subtitle" xml:space="preserve">
+    <value>一款用于清理缓存、临时文件、日志和转储文件的 Windows 磁盘清理工具。</value>
+  </data>
+  <data name="About.Version" xml:space="preserve">
+    <value>版本 {0}</value>
+  </data>
+  <data name="About.Copyright" xml:space="preserve">
+    <value>版权所有 (c) 2026 OscarHRT</value>
+  </data>
+  <data name="About.LicenseHeader" xml:space="preserve">
+    <value>许可证</value>
+  </data>
+  <data name="About.LicenseText" xml:space="preserve">
+    <value>WinScrub 是依据 MIT 许可证发布的自由软件。完整许可证文本位于仓库中的 LICENSE 文件。</value>
+  </data>
+  <data name="About.LinksHeader" xml:space="preserve">
+    <value>链接</value>
+  </data>
+  <data name="About.Repository" xml:space="preserve">
+    <value>GitHub 仓库</value>
+  </data>
+  <data name="About.Privacy" xml:space="preserve">
+    <value>隐私政策</value>
+  </data>
+  <data name="About.CheckUpdates" xml:space="preserve">
+    <value>检查更新(_C)</value>
+  </data>
+  <data name="About.Checking" xml:space="preserve">
+    <value>正在检查更新...</value>
+  </data>
+  <data name="About.UpToDate" xml:space="preserve">
+    <value>您正在使用最新版本（{0}）。</value>
+  </data>
+  <data name="About.UpdateCheckDisabled" xml:space="preserve">
+    <value>更新检查已在设置中禁用。</value>
+  </data>
+  <data name="About.CheckFailed" xml:space="preserve">
+    <value>更新检查失败：{0}</value>
+  </data>
+  <data name="About.LatestVersion" xml:space="preserve">
+    <value>最新版本：{0} - 打开发布页面进行下载。</value>
+  </data>
+  <data name="About.OpenRelease" xml:space="preserve">
+    <value>打开发布页面</value>
+  </data>
+  <data name="TelemetryPrompt.Title" xml:space="preserve">
+    <value>帮助改进 WinScrub</value>
+  </data>
+  <data name="TelemetryPrompt.Heading" xml:space="preserve">
+    <value>共享匿名使用计数？</value>
+  </data>
+  <data name="TelemetryPrompt.Body" xml:space="preserve">
+    <value>WinScrub 可以发送匿名计数，包括扫描或清理了哪些清理类别、模式、界面语言和应用版本。不会包含路径、用户名或机器标识符。您可以稍后在设置中更改此选项。</value>
+  </data>
+  <data name="TelemetryPrompt.Checkbox" xml:space="preserve">
+    <value>发送匿名使用计数</value>
+  </data>
+  <data name="TelemetryPrompt.Enable" xml:space="preserve">
+    <value>启用(_E)</value>
+  </data>
+  <data name="TelemetryPrompt.NoThanks" xml:space="preserve">
+    <value>不用了(_N)</value>
+  </data>
+</root>

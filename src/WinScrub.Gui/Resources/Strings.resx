@@ -1,0 +1,654 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App.Title" xml:space="preserve">
+    <value>WinScrub</value>
+  </data>
+  <data name="App.FatalTitle" xml:space="preserve">
+    <value>WinScrub</value>
+  </data>
+  <data name="App.ManifestError" xml:space="preserve">
+    <value>The cleanup manifest could not be loaded: {0}</value>
+  </data>
+  <data name="Nav.Cleaner" xml:space="preserve">
+    <value>Cleaner</value>
+  </data>
+  <data name="Nav.History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Nav.Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Nav.About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="Common.OK" xml:space="preserve">
+    <value>_OK</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>_Close</value>
+  </data>
+  <data name="Common.Continue" xml:space="preserve">
+    <value>_Continue</value>
+  </data>
+  <data name="Common.Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Common.No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Common.RestorePoint" xml:space="preserve">
+    <value>Restore point: {0}</value>
+  </data>
+  <data name="Common.RestorePoint.Created" xml:space="preserve">
+    <value>created</value>
+  </data>
+  <data name="Common.RestorePoint.Failed" xml:space="preserve">
+    <value>failed</value>
+  </data>
+  <data name="Common.RestorePoint.NotAttempted" xml:space="preserve">
+    <value>not attempted</value>
+  </data>
+  <data name="Common.Mode.Standard" xml:space="preserve">
+    <value>Standard mode</value>
+  </data>
+  <data name="Common.Mode.OneClick" xml:space="preserve">
+    <value>One-click mode</value>
+  </data>
+  <data name="Common.Column.Path" xml:space="preserve">
+    <value>Path</value>
+  </data>
+  <data name="Common.Column.Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="Common.Column.Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Common.Column.Reason" xml:space="preserve">
+    <value>Reason</value>
+  </data>
+  <data name="Common.UnexpectedError" xml:space="preserve">
+    <value>An unexpected error occurred: {0}</value>
+  </data>
+  <data name="Unit.Bytes" xml:space="preserve">
+    <value>B</value>
+  </data>
+  <data name="Unit.KB" xml:space="preserve">
+    <value>KB</value>
+  </data>
+  <data name="Unit.MB" xml:space="preserve">
+    <value>MB</value>
+  </data>
+  <data name="Unit.GB" xml:space="preserve">
+    <value>GB</value>
+  </data>
+  <data name="Unit.TB" xml:space="preserve">
+    <value>TB</value>
+  </data>
+  <data name="Unit.PB" xml:space="preserve">
+    <value>PB</value>
+  </data>
+  <data name="Risk.Safe" xml:space="preserve">
+    <value>Safe</value>
+  </data>
+  <data name="Risk.Caution" xml:space="preserve">
+    <value>Caution</value>
+  </data>
+  <data name="Risk.Advanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="Status.Skipped" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="Status.Failed" xml:space="preserve">
+    <value>Failed</value>
+  </data>
+  <data name="Status.Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Cleaner.Title" xml:space="preserve">
+    <value>Cleaner</value>
+  </data>
+  <data name="Cleaner.Subtitle" xml:space="preserve">
+    <value>Scan the drives you choose, review the categories, then clean only what you select.</value>
+  </data>
+  <data name="Cleaner.DrivesHeader" xml:space="preserve">
+    <value>Drives</value>
+  </data>
+  <data name="Cleaner.NoDrives" xml:space="preserve">
+    <value>No fixed drives were found.</value>
+  </data>
+  <data name="Drive.Capacity" xml:space="preserve">
+    <value>{0} total, {1} free</value>
+  </data>
+  <data name="Cleaner.ItemsHeader" xml:space="preserve">
+    <value>Cleanup categories</value>
+  </data>
+  <data name="Cleaner.ScanButton" xml:space="preserve">
+    <value>_Scan</value>
+  </data>
+  <data name="Cleaner.CancelButton" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Cleaner.SelectSafeButton" xml:space="preserve">
+    <value>Select _safe items</value>
+  </data>
+  <data name="Cleaner.SelectAllButton" xml:space="preserve">
+    <value>Select _all</value>
+  </data>
+  <data name="Cleaner.ClearSelectionButton" xml:space="preserve">
+    <value>_Clear selection</value>
+  </data>
+  <data name="Cleaner.CleanButton" xml:space="preserve">
+    <value>_Clean ({0})</value>
+  </data>
+  <data name="Cleaner.OneClickLabel" xml:space="preserve">
+    <value>O_ne-click mode</value>
+  </data>
+  <data name="Cleaner.OneClickHint" xml:space="preserve">
+    <value>One-click mode scans the safe categories and the custom folders, then cleans after a single confirmation.</value>
+  </data>
+  <data name="Cleaner.SelectedTotal" xml:space="preserve">
+    <value>Selected: {0}</value>
+  </data>
+  <data name="Cleaner.ScanSummary" xml:space="preserve">
+    <value>Reclaimable: {0} in {1} files</value>
+  </data>
+  <data name="Cleaner.Status.Idle" xml:space="preserve">
+    <value>Ready.</value>
+  </data>
+  <data name="Cleaner.Status.Scanning" xml:space="preserve">
+    <value>Scanning {0} of {1}: {2}</value>
+  </data>
+  <data name="Cleaner.Status.Cleaning" xml:space="preserve">
+    <value>Cleaning {0} of {1}: {2}</value>
+  </data>
+  <data name="Cleaner.Status.ScanDone" xml:space="preserve">
+    <value>Scan finished: {0} reclaimable in {1} files.</value>
+  </data>
+  <data name="Cleaner.Status.CleanDone" xml:space="preserve">
+    <value>Clean finished: {0} freed in {1} files.</value>
+  </data>
+  <data name="Cleaner.Status.Cancelled" xml:space="preserve">
+    <value>Cancelled.</value>
+  </data>
+  <data name="Cleaner.Status.CleanCancelled" xml:space="preserve">
+    <value>Cleanup cancelled.</value>
+  </data>
+  <data name="Cleaner.Status.Failed" xml:space="preserve">
+    <value>Failed: {0}</value>
+  </data>
+  <data name="Cleaner.Status.NoDrives" xml:space="preserve">
+    <value>Select at least one drive.</value>
+  </data>
+  <data name="Cleaner.Status.NoItems" xml:space="preserve">
+    <value>Select at least one cleanup category.</value>
+  </data>
+  <data name="Cleaner.Status.RestorePoint" xml:space="preserve">
+    <value>Creating a system restore point...</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmTitle" xml:space="preserve">
+    <value>Confirm cleanup</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmHeading" xml:space="preserve">
+    <value>Clean {0} categories on {1}?</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmBody" xml:space="preserve">
+    <value>WinScrub permanently deletes the selected files. Deletion cannot be undone and there is no quarantine folder.
+
+Categories: {0}
+Drives: {1}
+Estimated size: {2}</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmButton" xml:space="preserve">
+    <value>_Clean</value>
+  </data>
+  <data name="Cleaner.Clean.RiskTitle" xml:space="preserve">
+    <value>Risky categories</value>
+  </data>
+  <data name="Cleaner.Clean.RiskHeading" xml:space="preserve">
+    <value>Review the higher-risk categories</value>
+  </data>
+  <data name="Cleaner.Clean.RiskBody" xml:space="preserve">
+    <value>The selected categories include higher-risk items. Read their descriptions before continuing:
+
+{0}</value>
+  </data>
+  <data name="Cleaner.Clean.RiskLine" xml:space="preserve">
+    <value>- {0} [{1}]
+  {2}</value>
+  </data>
+  <data name="Cleaner.Clean.ContinueButton" xml:space="preserve">
+    <value>_Continue</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedTitle" xml:space="preserve">
+    <value>Restore point failed</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedHeading" xml:space="preserve">
+    <value>A restore point could not be created</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedBody" xml:space="preserve">
+    <value>WinScrub could not create a system restore point:
+
+{0}
+
+Continue cleaning without a restore point?</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedButton" xml:space="preserve">
+    <value>_Continue without a restore point</value>
+  </data>
+  <data name="Cleaner.CustomFolders.Title" xml:space="preserve">
+    <value>Custom folders</value>
+  </data>
+  <data name="Cleaner.CustomFolders.Description" xml:space="preserve">
+    <value>Folders you added in Settings. They are scanned and cleaned as their own safe category.</value>
+  </data>
+  <data name="Summary.Title" xml:space="preserve">
+    <value>Cleanup summary</value>
+  </data>
+  <data name="Summary.Heading" xml:space="preserve">
+    <value>Cleanup complete</value>
+  </data>
+  <data name="Summary.Totals" xml:space="preserve">
+    <value>Freed {0} in {1} files.
+Skipped: {2}   Failed: {3}</value>
+  </data>
+  <data name="Summary.ItemsHeader" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="Summary.ItemLine" xml:space="preserve">
+    <value>{0}: {1} freed, {2} cleaned, {3} skipped, {4} failed</value>
+  </data>
+  <data name="Summary.NotesHeader" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Summary.DetailsHeader" xml:space="preserve">
+    <value>Skipped and failed files</value>
+  </data>
+  <data name="Summary.NoProblems" xml:space="preserve">
+    <value>No files were skipped or failed.</value>
+  </data>
+  <data name="Summary.Close" xml:space="preserve">
+    <value>_Close</value>
+  </data>
+  <data name="Update.Title" xml:space="preserve">
+    <value>Update available</value>
+  </data>
+  <data name="Update.Heading" xml:space="preserve">
+    <value>A new version of WinScrub is available</value>
+  </data>
+  <data name="Update.Body" xml:space="preserve">
+    <value>Version {0} is available. You are using version {1}.
+
+Open the release page to download it?</value>
+  </data>
+  <data name="Update.OpenButton" xml:space="preserve">
+    <value>_Open release page</value>
+  </data>
+  <data name="Update.UpToDateTitle" xml:space="preserve">
+    <value>WinScrub is up to date</value>
+  </data>
+  <data name="Update.UpToDateBody" xml:space="preserve">
+    <value>You are using the latest version ({0}).</value>
+  </data>
+  <data name="History.Title" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="History.Subtitle" xml:space="preserve">
+    <value>Every clean run is recorded here, including the full path of each file handled.</value>
+  </data>
+  <data name="History.Empty" xml:space="preserve">
+    <value>No history yet.</value>
+  </data>
+  <data name="History.SearchLabel" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="History.SearchPlaceholder" xml:space="preserve">
+    <value>Filter by path, category or reason</value>
+  </data>
+  <data name="History.ExportJson" xml:space="preserve">
+    <value>_Export JSON</value>
+  </data>
+  <data name="History.ExportCsv" xml:space="preserve">
+    <value>Export _CSV</value>
+  </data>
+  <data name="History.DetailHeader" xml:space="preserve">
+    <value>Run details</value>
+  </data>
+  <data name="History.NoSelection" xml:space="preserve">
+    <value>Select a run to see its details.</value>
+  </data>
+  <data name="History.RunLine" xml:space="preserve">
+    <value>{0} - {1} - {2} - {3} files</value>
+  </data>
+  <data name="History.Detail.Heading" xml:space="preserve">
+    <value>Run at {0}</value>
+  </data>
+  <data name="History.Detail.Mode" xml:space="preserve">
+    <value>Mode: {0}</value>
+  </data>
+  <data name="History.Detail.Totals" xml:space="preserve">
+    <value>Freed: {0} in {1} files.
+Succeeded: {2}   Skipped: {3}   Failed: {4}</value>
+  </data>
+  <data name="History.Detail.ItemsHeader" xml:space="preserve">
+    <value>Categories</value>
+  </data>
+  <data name="History.Detail.FilesHeader" xml:space="preserve">
+    <value>Files</value>
+  </data>
+  <data name="History.Detail.NoFiles" xml:space="preserve">
+    <value>This run has no file entries.</value>
+  </data>
+  <data name="History.Detail.NoItems" xml:space="preserve">
+    <value>This run has no category entries.</value>
+  </data>
+  <data name="History.ItemLine" xml:space="preserve">
+    <value>{0}: {1} freed, {2} cleaned, {3} skipped, {4} failed</value>
+  </data>
+  <data name="History.Status.Deleted" xml:space="preserve">
+    <value>deleted</value>
+  </data>
+  <data name="History.Status.Skipped" xml:space="preserve">
+    <value>skipped</value>
+  </data>
+  <data name="History.Status.Failed" xml:space="preserve">
+    <value>failed</value>
+  </data>
+  <data name="History.ExportJsonTitle" xml:space="preserve">
+    <value>Export run as JSON</value>
+  </data>
+  <data name="History.ExportCsvTitle" xml:space="preserve">
+    <value>Export run as CSV</value>
+  </data>
+  <data name="History.ExportFilterJson" xml:space="preserve">
+    <value>JSON files (*.json)|*.json</value>
+  </data>
+  <data name="History.ExportFilterCsv" xml:space="preserve">
+    <value>CSV files (*.csv)|*.csv</value>
+  </data>
+  <data name="History.Exported" xml:space="preserve">
+    <value>Exported to {0}.</value>
+  </data>
+  <data name="History.ExportFailed" xml:space="preserve">
+    <value>Export failed: {0}</value>
+  </data>
+  <data name="Settings.Title" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Settings.Subtitle" xml:space="preserve">
+    <value>Changes take effect when you press Save.</value>
+  </data>
+  <data name="Settings.Section.General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>UI language</value>
+  </data>
+  <data name="Settings.Language.System" xml:space="preserve">
+    <value>Follow system</value>
+  </data>
+  <data name="Settings.Language.en-US" xml:space="preserve">
+    <value>English</value>
+  </data>
+  <data name="Settings.Language.zh-CN" xml:space="preserve">
+    <value>Chinese (Simplified)</value>
+  </data>
+  <data name="Settings.Language.zh-TW" xml:space="preserve">
+    <value>Chinese (Traditional)</value>
+  </data>
+  <data name="Settings.Language.ja" xml:space="preserve">
+    <value>Japanese</value>
+  </data>
+  <data name="Settings.Language.ko" xml:space="preserve">
+    <value>Korean</value>
+  </data>
+  <data name="Settings.Language.de" xml:space="preserve">
+    <value>German</value>
+  </data>
+  <data name="Settings.Language.fr" xml:space="preserve">
+    <value>French</value>
+  </data>
+  <data name="Settings.Language.es" xml:space="preserve">
+    <value>Spanish</value>
+  </data>
+  <data name="Settings.Language.ru" xml:space="preserve">
+    <value>Russian</value>
+  </data>
+  <data name="Settings.Language.it" xml:space="preserve">
+    <value>Italian</value>
+  </data>
+  <data name="Settings.Language.pt-BR" xml:space="preserve">
+    <value>Portuguese (Brazil)</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="Settings.Theme.System" xml:space="preserve">
+    <value>Follow system</value>
+  </data>
+  <data name="Settings.Theme.Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Settings.Theme.Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Settings.DefaultMode" xml:space="preserve">
+    <value>Default cleaning mode</value>
+  </data>
+  <data name="Settings.Mode.Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Settings.Mode.OneClick" xml:space="preserve">
+    <value>One-click</value>
+  </data>
+  <data name="Settings.Section.Logging" xml:space="preserve">
+    <value>Logging</value>
+  </data>
+  <data name="Settings.LogLevel" xml:space="preserve">
+    <value>Log level</value>
+  </data>
+  <data name="Settings.LogLevel.Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Settings.LogLevel.Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Settings.LogLevel.Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Settings.LogLevel.Debug" xml:space="preserve">
+    <value>Debug</value>
+  </data>
+  <data name="Settings.LogDirectory" xml:space="preserve">
+    <value>Log directory</value>
+  </data>
+  <data name="Settings.Browse" xml:space="preserve">
+    <value>_Browse...</value>
+  </data>
+  <data name="Settings.Section.Updates" xml:space="preserve">
+    <value>Updates</value>
+  </data>
+  <data name="Settings.UpdateCheckEnabled" xml:space="preserve">
+    <value>Check for updates automatically</value>
+  </data>
+  <data name="Settings.UpdateCheckFrequency" xml:space="preserve">
+    <value>Check interval (hours)</value>
+  </data>
+  <data name="Settings.Section.Folders" xml:space="preserve">
+    <value>Custom cleanup folders</value>
+  </data>
+  <data name="Settings.CustomFoldersHint" xml:space="preserve">
+    <value>Folders added here are scanned and cleaned as their own safe category.</value>
+  </data>
+  <data name="Settings.AddFolder" xml:space="preserve">
+    <value>_Add folder...</value>
+  </data>
+  <data name="Settings.RemoveFolder" xml:space="preserve">
+    <value>_Remove</value>
+  </data>
+  <data name="Settings.FolderPickerTitle" xml:space="preserve">
+    <value>Choose a folder</value>
+  </data>
+  <data name="Settings.Section.History" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="Settings.HistoryRetention" xml:space="preserve">
+    <value>Keep history for (days, 0 keeps all)</value>
+  </data>
+  <data name="Settings.Section.Telemetry" xml:space="preserve">
+    <value>Telemetry</value>
+  </data>
+  <data name="Settings.TelemetryEnabled" xml:space="preserve">
+    <value>Send anonymous usage counts</value>
+  </data>
+  <data name="Settings.TelemetryEndpoint" xml:space="preserve">
+    <value>Telemetry endpoint (empty disables uploads)</value>
+  </data>
+  <data name="Settings.TelemetryHint" xml:space="preserve">
+    <value>Only item ids, the mode, the UI language and the app version are counted. No paths, no user names and no machine identifiers are sent.</value>
+  </data>
+  <data name="Settings.Save" xml:space="preserve">
+    <value>_Save</value>
+  </data>
+  <data name="Settings.Reset" xml:space="preserve">
+    <value>_Reset to defaults</value>
+  </data>
+  <data name="Settings.ResetConfirmTitle" xml:space="preserve">
+    <value>Reset settings</value>
+  </data>
+  <data name="Settings.ResetConfirmHeading" xml:space="preserve">
+    <value>Reset all settings to their defaults?</value>
+  </data>
+  <data name="Settings.ResetConfirmBody" xml:space="preserve">
+    <value>Every setting, including custom folders and the telemetry choice, returns to its default value.</value>
+  </data>
+  <data name="Settings.ResetButton" xml:space="preserve">
+    <value>_Reset</value>
+  </data>
+  <data name="Settings.Saved" xml:space="preserve">
+    <value>Settings saved.</value>
+  </data>
+  <data name="Settings.SaveFailed" xml:space="preserve">
+    <value>Settings could not be saved: {0}</value>
+  </data>
+  <data name="Settings.InvalidUpdateFrequency" xml:space="preserve">
+    <value>The update check interval must be at least one hour.</value>
+  </data>
+  <data name="Settings.InvalidRetention" xml:space="preserve">
+    <value>History retention must be zero or a positive number of days.</value>
+  </data>
+  <data name="Settings.InvalidNumber" xml:space="preserve">
+    <value>Enter a whole number for the interval and retention fields.</value>
+  </data>
+  <data name="Settings.RestartNeeded" xml:space="preserve">
+    <value>The UI language changes after WinScrub restarts.</value>
+  </data>
+  <data name="Settings.WarningsHeader" xml:space="preserve">
+    <value>Problems found in the settings file</value>
+  </data>
+  <data name="Settings.Section.Logs" xml:space="preserve">
+    <value>Log viewer</value>
+  </data>
+  <data name="Settings.LogViewer.File" xml:space="preserve">
+    <value>Log file: {0}</value>
+  </data>
+  <data name="Settings.LogViewer.NoLog" xml:space="preserve">
+    <value>No log file has been written yet.</value>
+  </data>
+  <data name="Settings.LogViewer.Level" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="Settings.LogViewer.LevelAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Settings.LogViewer.Refresh" xml:space="preserve">
+    <value>_Refresh</value>
+  </data>
+  <data name="Settings.LogViewer.OpenFolder" xml:space="preserve">
+    <value>Open log _folder</value>
+  </data>
+  <data name="Settings.LogViewer.OpenFailed" xml:space="preserve">
+    <value>The log folder could not be opened: {0}</value>
+  </data>
+  <data name="About.Title" xml:space="preserve">
+    <value>About WinScrub</value>
+  </data>
+  <data name="About.Subtitle" xml:space="preserve">
+    <value>A Windows disk cleanup utility for caches, temporary files, logs and dumps.</value>
+  </data>
+  <data name="About.Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="About.Copyright" xml:space="preserve">
+    <value>Copyright (c) 2026 OscarHRT</value>
+  </data>
+  <data name="About.LicenseHeader" xml:space="preserve">
+    <value>License</value>
+  </data>
+  <data name="About.LicenseText" xml:space="preserve">
+    <value>WinScrub is free software released under the MIT License. The full license text is in the LICENSE file in the repository.</value>
+  </data>
+  <data name="About.LinksHeader" xml:space="preserve">
+    <value>Links</value>
+  </data>
+  <data name="About.Repository" xml:space="preserve">
+    <value>GitHub repository</value>
+  </data>
+  <data name="About.Privacy" xml:space="preserve">
+    <value>Privacy policy</value>
+  </data>
+  <data name="About.CheckUpdates" xml:space="preserve">
+    <value>_Check for updates</value>
+  </data>
+  <data name="About.Checking" xml:space="preserve">
+    <value>Checking for updates...</value>
+  </data>
+  <data name="About.UpToDate" xml:space="preserve">
+    <value>You are using the latest version ({0}).</value>
+  </data>
+  <data name="About.UpdateCheckDisabled" xml:space="preserve">
+    <value>Update checks are disabled in settings.</value>
+  </data>
+  <data name="About.CheckFailed" xml:space="preserve">
+    <value>The update check failed: {0}</value>
+  </data>
+  <data name="About.LatestVersion" xml:space="preserve">
+    <value>Latest version: {0} - open the release page to download it.</value>
+  </data>
+  <data name="About.OpenRelease" xml:space="preserve">
+    <value>Open the release page</value>
+  </data>
+  <data name="TelemetryPrompt.Title" xml:space="preserve">
+    <value>Help improve WinScrub</value>
+  </data>
+  <data name="TelemetryPrompt.Heading" xml:space="preserve">
+    <value>Share anonymous usage counts?</value>
+  </data>
+  <data name="TelemetryPrompt.Body" xml:space="preserve">
+    <value>WinScrub can send anonymous counts of which cleanup categories were scanned or cleaned, the mode, the UI language and the app version. No paths, user names or machine identifiers are included. You can change this later in Settings.</value>
+  </data>
+  <data name="TelemetryPrompt.Checkbox" xml:space="preserve">
+    <value>Send anonymous usage counts</value>
+  </data>
+  <data name="TelemetryPrompt.Enable" xml:space="preserve">
+    <value>_Enable</value>
+  </data>
+  <data name="TelemetryPrompt.NoThanks" xml:space="preserve">
+    <value>_No thanks</value>
+  </data>
+</root>

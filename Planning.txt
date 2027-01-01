@@ -1,0 +1,36 @@
+Planning 
+
+DISK CLEANING
+Terminal Server Client Cache
+Windows Update Cache
+Web Cache (Internet Cache)
+Cookies
+Thumbnail Cache
+D3D Shader Cache
+.NET Assembly Cache
+Delivery Optimization Cache
+Outdated WinSxS Files
+Invalid App Packages
+Windows Logs
+Windows Error Reports
+Diagnostic Data
+Crash Dump Files (.dmp)
+Windows Defender Scan
+WinSxS Temporary Files
+System Temporary Files
+System Dump Files
+Recycle Bin
+All Temporary Files
+Prefetch Files
+NuGet Cache
+Maven / Gradle Cache
+TypeScript / ESLint / Prettier Cache
+Steam Cache
+DirectX Shader Cache
+OneDrive Cache
+App Installer / MSIX Cache
+Windows Sandbox / Hyper-V Cache
+WSL/Docker Cache
+Browser Cache
+Font Cache
+Office / WPS Cache

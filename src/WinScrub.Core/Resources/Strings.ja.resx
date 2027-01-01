@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- TODO review: placeholder machine translations -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Item.terminal-server-cache.Title" xml:space="preserve">
+    <value>ターミナル サーバー クライアント キャッシュ</value>
+  </data>
+  <data name="Item.terminal-server-cache.Description" xml:space="preserve">
+    <value>現在のユーザーのリモート デスクトップ セッションのキャッシュされたビットマップです。次に接続したときにキャッシュが再構築されます。</value>
+  </data>
+  <data name="Item.windows-update-cache.Title" xml:space="preserve">
+    <value>Windows Update キャッシュ</value>
+  </data>
+  <data name="Item.windows-update-cache.Description" xml:space="preserve">
+    <value>ダウンロードされた Windows Update ファイルです。Windows Update がフォルダーを使用している間は空にされず、ロックされているファイルはスキップされます。</value>
+  </data>
+  <data name="Item.wininet-cache.Title" xml:space="preserve">
+    <value>Web キャッシュ (Internet キャッシュ)</value>
+  </data>
+  <data name="Item.wininet-cache.Description" xml:space="preserve">
+    <value>現在の Windows ユーザーにキャッシュされているインターネット一時ファイルです。Web サイトは次回アクセス時に再読み込みします。</value>
+  </data>
+  <data name="Item.cookies.Title" xml:space="preserve">
+    <value>Cookie</value>
+  </data>
+  <data name="Item.cookies.Description" xml:space="preserve">
+    <value>Internet Explorer、Chrome、Edge、Firefox に保存されている Web サイトの Cookie です。Cookie を整理すると、Web サイトからサインアウトされます。</value>
+  </data>
+  <data name="Item.thumbnail-cache.Title" xml:space="preserve">
+    <value>サムネイル キャッシュ</value>
+  </data>
+  <data name="Item.thumbnail-cache.Description" xml:space="preserve">
+    <value>現在のユーザーのエクスプローラーのサムネイル キャッシュ ファイル (thumbcache_*.db) です。サムネイルは必要に応じて再作成されます。</value>
+  </data>
+  <data name="Item.d3d-shader-cache.Title" xml:space="preserve">
+    <value>D3D シェーダー キャッシュ</value>
+  </data>
+  <data name="Item.d3d-shader-cache.Description" xml:space="preserve">
+    <value>現在のユーザーの Direct3D シェーダー キャッシュです。ゲームやアプリケーションは次回起動時に再構築されます。</value>
+  </data>
+  <data name="Item.dotnet-assembly-cache.Title" xml:space="preserve">
+    <value>.NET アセンブリ キャッシュ</value>
+  </data>
+  <data name="Item.dotnet-assembly-cache.Description" xml:space="preserve">
+    <value>現在のユーザーの一時 ASP.NET アセンブリ ファイルです。コンパイルされたアプリケーションは自動的に再生成されます。</value>
+  </data>
+  <data name="Item.delivery-optimization-cache.Title" xml:space="preserve">
+    <value>配信の最適化キャッシュ</value>
+  </data>
+  <data name="Item.delivery-optimization-cache.Description" xml:space="preserve">
+    <value>Windows Update の配信の最適化キャッシュです。管理者権限が必要です。</value>
+  </data>
+  <data name="Item.winsxs-outdated.Title" xml:space="preserve">
+    <value>古い WinSxS ファイル</value>
+  </data>
+  <data name="Item.winsxs-outdated.Description" xml:space="preserve">
+    <value>Windows コンポーネント ストア内の古いコンポーネント バージョンで、DISM StartComponentCleanup でクリーンアップします。数分かかる場合があります。</value>
+  </data>
+  <data name="Item.invalid-appx-packages.Title" xml:space="preserve">
+    <value>無効なアプリ パッケージ</value>
+  </data>
+  <data name="Item.invalid-appx-packages.Description" xml:space="preserve">
+    <value>このシステムで登録が解除された AppX パッケージです。登録済みで正常に動作しているパッケージは一切変更されません。</value>
+  </data>
+  <data name="Item.windows-logs.Title" xml:space="preserve">
+    <value>Windows ログ</value>
+  </data>
+  <data name="Item.windows-logs.Description" xml:space="preserve">
+    <value>Windows のログ ファイルとイベント ログです。消去すると、管理者が必要とするイベント履歴が削除されます。</value>
+  </data>
+  <data name="Item.windows-error-reports.Title" xml:space="preserve">
+    <value>Windows エラー報告</value>
+  </data>
+  <data name="Item.windows-error-reports.Description" xml:space="preserve">
+    <value>システムと現在のユーザーの、キューに入っている Windows エラー報告ファイルとアーカイブ済みのファイルです。</value>
+  </data>
+  <data name="Item.diagnostic-data.Title" xml:space="preserve">
+    <value>診断データ</value>
+  </data>
+  <data name="Item.diagnostic-data.Description" xml:space="preserve">
+    <value>Windows が収集する診断およびフィードバック データです。クリーンアップすると Windows の診断レポートに影響します。</value>
+  </data>
+  <data name="Item.crash-dumps.Title" xml:space="preserve">
+    <value>クラッシュ ダンプ ファイル (.dmp)</value>
+  </data>
+  <data name="Item.crash-dumps.Description" xml:space="preserve">
+    <value>現在のユーザーのクラッシュ ダンプ ファイルとシステムのミニダンプです。クラッシュの診断に役立ちます。</value>
+  </data>
+  <data name="Item.windows-defender-scan.Title" xml:space="preserve">
+    <value>Windows Defender スキャン</value>
+  </data>
+  <data name="Item.windows-defender-scan.Description" xml:space="preserve">
+    <value>Windows Defender のスキャン キャッシュと残存する定義ファイルです。有効な定義は一切変更されません。</value>
+  </data>
+  <data name="Item.winsxs-temp.Title" xml:space="preserve">
+    <value>WinSxS 一時ファイル</value>
+  </data>
+  <data name="Item.winsxs-temp.Description" xml:space="preserve">
+    <value>Windows コンポーネント ストア内の一時ファイルです。管理者権限が必要です。</value>
+  </data>
+  <data name="Item.windows-temp.Title" xml:space="preserve">
+    <value>システム一時ファイル</value>
+  </data>
+  <data name="Item.windows-temp.Description" xml:space="preserve">
+    <value>Windows の一時フォルダー内のファイルです。使用中のファイルはスキップされます。</value>
+  </data>
+  <data name="Item.system-dump.Title" xml:space="preserve">
+    <value>システム ダンプ ファイル</value>
+  </data>
+  <data name="Item.system-dump.Description" xml:space="preserve">
+    <value>システム メモリ ダンプとカーネル ミニダンプです。サイズが大きくなることがあり、システムのクラッシュ診断に使われます。</value>
+  </data>
+  <data name="Item.recycle-bin.Title" xml:space="preserve">
+    <value>ごみ箱</value>
+  </data>
+  <data name="Item.recycle-bin.Description" xml:space="preserve">
+    <value>選択したドライブのごみ箱を空にします。ごみ箱から削除したファイルは完全に失われます。</value>
+  </data>
+  <data name="Item.all-temp.Title" xml:space="preserve">
+    <value>すべての一時ファイル</value>
+  </data>
+  <data name="Item.all-temp.Description" xml:space="preserve">
+    <value>現在のユーザーの一時ファイルとシステムの一時フォルダーです。重複するファイルは 1 回だけ数えられ、削除されます。</value>
+  </data>
+  <data name="Item.prefetch.Title" xml:space="preserve">
+    <value>プリフェッチ ファイル</value>
+  </data>
+  <data name="Item.prefetch.Description" xml:space="preserve">
+    <value>Windows のプリフェッチ ファイルです。Windows が再作成するため、アプリケーションの初回起動が遅くなる場合があります。</value>
+  </data>
+  <data name="Item.nuget-cache.Title" xml:space="preserve">
+    <value>NuGet キャッシュ</value>
+  </data>
+  <data name="Item.nuget-cache.Description" xml:space="preserve">
+    <value>現在のユーザーの NuGet HTTP キャッシュとプラグイン キャッシュです。パッケージは必要に応じて再ダウンロードされます。</value>
+  </data>
+  <data name="Item.maven-gradle-cache.Title" xml:space="preserve">
+    <value>Maven / Gradle キャッシュ</value>
+  </data>
+  <data name="Item.maven-gradle-cache.Description" xml:space="preserve">
+    <value>現在のユーザーがダウンロードした Maven アーティファクトと Gradle キャッシュです。ビルド時に再ダウンロードされます。</value>
+  </data>
+  <data name="Item.ts-lint-prettier-cache.Title" xml:space="preserve">
+    <value>TypeScript / ESLint / Prettier キャッシュ</value>
+  </data>
+  <data name="Item.ts-lint-prettier-cache.Description" xml:space="preserve">
+    <value>TypeScript、ESLint、Prettier が npx 経由で使用する npm パッケージのキャッシュです。プロジェクト ファイルは一切変更されません。</value>
+  </data>
+  <data name="Item.steam-cache.Title" xml:space="preserve">
+    <value>Steam キャッシュ</value>
+  </data>
+  <data name="Item.steam-cache.Description" xml:space="preserve">
+    <value>Steam の Web キャッシュ、シェーダー キャッシュ、ダウンロード キャッシュです。Steam ライブラリはレジストリの参照で特定されます。ダウンロード済みのゲームには影響しません。</value>
+  </data>
+  <data name="Item.directx-shader-cache.Title" xml:space="preserve">
+    <value>DirectX シェーダー キャッシュ</value>
+  </data>
+  <data name="Item.directx-shader-cache.Description" xml:space="preserve">
+    <value>現在のユーザーの DirectX シェーダー キャッシュです。プログラムは必要に応じて再構築します。</value>
+  </data>
+  <data name="Item.onedrive-cache.Title" xml:space="preserve">
+    <value>OneDrive キャッシュ</value>
+  </data>
+  <data name="Item.onedrive-cache.Description" xml:space="preserve">
+    <value>現在のユーザーの OneDrive セットアップ ログとログ ファイルです。同期されたファイルと同期データベースは一切変更されません。</value>
+  </data>
+  <data name="Item.app-installer-cache.Title" xml:space="preserve">
+    <value>アプリ インストーラー / MSIX キャッシュ</value>
+  </data>
+  <data name="Item.app-installer-cache.Description" xml:space="preserve">
+    <value>現在のユーザーのアプリ インストーラーのローカル キャッシュと一時的な状態です。</value>
+  </data>
+  <data name="Item.sandbox-hyperv-cache.Title" xml:space="preserve">
+    <value>Windows サンドボックス / Hyper-V キャッシュ</value>
+  </data>
+  <data name="Item.sandbox-hyperv-cache.Description" xml:space="preserve">
+    <value>Windows サンドボックスのキャッシュと一時的な状態です。クリーンアップする前に、仮想マシンが実行されていないことを確認してください。</value>
+  </data>
+  <data name="Item.wsl-docker-cache.Title" xml:space="preserve">
+    <value>WSL / Docker キャッシュ</value>
+  </data>
+  <data name="Item.wsl-docker-cache.Description" xml:space="preserve">
+    <value>現在のユーザーの Docker ログ ファイルです。仮想ディスク (VHDX) とボリュームは決して削除されません。</value>
+  </data>
+  <data name="Item.browser-cache.Title" xml:space="preserve">
+    <value>ブラウザー キャッシュ</value>
+  </data>
+  <data name="Item.browser-cache.Description" xml:space="preserve">
+    <value>現在のユーザーの Chrome、Edge、Firefox のキャッシュ ディレクトリです。Web サイトはファイルを再ダウンロードします。</value>
+  </data>
+  <data name="Item.font-cache.Title" xml:space="preserve">
+    <value>フォント キャッシュ</value>
+  </data>
+  <data name="Item.font-cache.Description" xml:space="preserve">
+    <value>Windows のフォント キャッシュです。Windows が再構築するため、再構築が終わるまでフォントの見た目が一時的に変わることがあります。</value>
+  </data>
+  <data name="Item.office-wps-cache.Title" xml:space="preserve">
+    <value>Office / WPS キャッシュ</value>
+  </data>
+  <data name="Item.office-wps-cache.Description" xml:space="preserve">
+    <value>Microsoft Office と WPS Office のローカル キャッシュ、最近使ったファイルの項目、一時的な自動保存ファイルです。ドキュメントは一切変更されません。</value>
+  </data>
+  <data name="Item.pip-cache.Title" xml:space="preserve">
+    <value>pip キャッシュ</value>
+  </data>
+  <data name="Item.pip-cache.Description" xml:space="preserve">
+    <value>ユーザー プロファイル内の pip ダウンロード キャッシュです。パッケージは必要に応じて再ダウンロードされます。</value>
+  </data>
+  <data name="Item.npm-yarn-pnpm-cache.Title" xml:space="preserve">
+    <value>npm / Yarn / pnpm キャッシュ</value>
+  </data>
+  <data name="Item.npm-yarn-pnpm-cache.Description" xml:space="preserve">
+    <value>ユーザー プロファイル内の npm、Yarn、pnpm のパッケージ ストアです。プロジェクトの node_modules フォルダーは一切変更されません。</value>
+  </data>
+  <data name="Item.windows-old.Title" xml:space="preserve">
+    <value>以前の Windows のインストール</value>
+  </data>
+  <data name="Item.windows-old.Description" xml:space="preserve">
+    <value>以前の Windows インストールの Windows.old フォルダーです。削除すると、システムを元に戻せなくなります。</value>
+  </data>
+  <data name="Item.hibernation-file.Title" xml:space="preserve">
+    <value>休止ファイル</value>
+  </data>
+  <data name="Item.hibernation-file.Description" xml:space="preserve">
+    <value>powercfg で休止状態をオフにします。hiberfil.sys が削除され、高速スタートアップも無効になります。</value>
+  </data>
+  <data name="Item.windows-store-cache.Title" xml:space="preserve">
+    <value>Microsoft Store キャッシュ</value>
+  </data>
+  <data name="Item.windows-store-cache.Description" xml:space="preserve">
+    <value>現在のユーザーの Microsoft Store アプリのローカル キャッシュと一時的な状態です。</value>
+  </data>
+</root>

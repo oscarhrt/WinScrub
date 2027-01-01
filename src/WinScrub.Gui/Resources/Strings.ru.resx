@@ -1,0 +1,655 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- TODO review: placeholder machine translations -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="App.Title" xml:space="preserve">
+    <value>WinScrub</value>
+  </data>
+  <data name="App.FatalTitle" xml:space="preserve">
+    <value>WinScrub</value>
+  </data>
+  <data name="App.ManifestError" xml:space="preserve">
+    <value>Не удалось загрузить манифест очистки: {0}</value>
+  </data>
+  <data name="Nav.Cleaner" xml:space="preserve">
+    <value>_Очистка</value>
+  </data>
+  <data name="Nav.History" xml:space="preserve">
+    <value>_История</value>
+  </data>
+  <data name="Nav.Settings" xml:space="preserve">
+    <value>_Настройки</value>
+  </data>
+  <data name="Nav.About" xml:space="preserve">
+    <value>_О программе</value>
+  </data>
+  <data name="Common.OK" xml:space="preserve">
+    <value>_ОК</value>
+  </data>
+  <data name="Common.Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Common.Close" xml:space="preserve">
+    <value>_Закрыть</value>
+  </data>
+  <data name="Common.Continue" xml:space="preserve">
+    <value>_Продолжить</value>
+  </data>
+  <data name="Common.Yes" xml:space="preserve">
+    <value>Да</value>
+  </data>
+  <data name="Common.No" xml:space="preserve">
+    <value>Нет</value>
+  </data>
+  <data name="Common.RestorePoint" xml:space="preserve">
+    <value>Точка восстановления: {0}</value>
+  </data>
+  <data name="Common.RestorePoint.Created" xml:space="preserve">
+    <value>создана</value>
+  </data>
+  <data name="Common.RestorePoint.Failed" xml:space="preserve">
+    <value>ошибка</value>
+  </data>
+  <data name="Common.RestorePoint.NotAttempted" xml:space="preserve">
+    <value>не выполнялась</value>
+  </data>
+  <data name="Common.Mode.Standard" xml:space="preserve">
+    <value>Стандартный режим</value>
+  </data>
+  <data name="Common.Mode.OneClick" xml:space="preserve">
+    <value>Режим одного клика</value>
+  </data>
+  <data name="Common.Column.Path" xml:space="preserve">
+    <value>Путь</value>
+  </data>
+  <data name="Common.Column.Size" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="Common.Column.Status" xml:space="preserve">
+    <value>Статус</value>
+  </data>
+  <data name="Common.Column.Reason" xml:space="preserve">
+    <value>Причина</value>
+  </data>
+  <data name="Common.UnexpectedError" xml:space="preserve">
+    <value>Произошла непредвиденная ошибка: {0}</value>
+  </data>
+  <data name="Unit.Bytes" xml:space="preserve">
+    <value>Б</value>
+  </data>
+  <data name="Unit.KB" xml:space="preserve">
+    <value>КБ</value>
+  </data>
+  <data name="Unit.MB" xml:space="preserve">
+    <value>МБ</value>
+  </data>
+  <data name="Unit.GB" xml:space="preserve">
+    <value>ГБ</value>
+  </data>
+  <data name="Unit.TB" xml:space="preserve">
+    <value>ТБ</value>
+  </data>
+  <data name="Unit.PB" xml:space="preserve">
+    <value>ПБ</value>
+  </data>
+  <data name="Risk.Safe" xml:space="preserve">
+    <value>Безопасно</value>
+  </data>
+  <data name="Risk.Caution" xml:space="preserve">
+    <value>Осторожно</value>
+  </data>
+  <data name="Risk.Advanced" xml:space="preserve">
+    <value>Дополнительно</value>
+  </data>
+  <data name="Status.Skipped" xml:space="preserve">
+    <value>Пропущено</value>
+  </data>
+  <data name="Status.Failed" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="Status.Completed" xml:space="preserve">
+    <value>Завершено</value>
+  </data>
+  <data name="Cleaner.Title" xml:space="preserve">
+    <value>Очистка</value>
+  </data>
+  <data name="Cleaner.Subtitle" xml:space="preserve">
+    <value>Просканируйте выбранные диски, просмотрите категории и очистите только то, что выбрали.</value>
+  </data>
+  <data name="Cleaner.DrivesHeader" xml:space="preserve">
+    <value>Диски</value>
+  </data>
+  <data name="Cleaner.NoDrives" xml:space="preserve">
+    <value>Фиксированные диски не найдены.</value>
+  </data>
+  <data name="Drive.Capacity" xml:space="preserve">
+    <value>Всего {0}, свободно {1}</value>
+  </data>
+  <data name="Cleaner.ItemsHeader" xml:space="preserve">
+    <value>Категории очистки</value>
+  </data>
+  <data name="Cleaner.ScanButton" xml:space="preserve">
+    <value>_Сканировать</value>
+  </data>
+  <data name="Cleaner.CancelButton" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Cleaner.SelectSafeButton" xml:space="preserve">
+    <value>Выбрать _безопасные элементы</value>
+  </data>
+  <data name="Cleaner.SelectAllButton" xml:space="preserve">
+    <value>Выбрать _всё</value>
+  </data>
+  <data name="Cleaner.ClearSelectionButton" xml:space="preserve">
+    <value>_Снять выбор</value>
+  </data>
+  <data name="Cleaner.CleanButton" xml:space="preserve">
+    <value>_Очистить ({0})</value>
+  </data>
+  <data name="Cleaner.OneClickLabel" xml:space="preserve">
+    <value>Режим _одного клика</value>
+  </data>
+  <data name="Cleaner.OneClickHint" xml:space="preserve">
+    <value>Режим одного клика сканирует безопасные категории и пользовательские папки, а затем очищает их после одного подтверждения.</value>
+  </data>
+  <data name="Cleaner.SelectedTotal" xml:space="preserve">
+    <value>Выбрано: {0}</value>
+  </data>
+  <data name="Cleaner.ScanSummary" xml:space="preserve">
+    <value>Можно освободить: {0} в {1} файлах</value>
+  </data>
+  <data name="Cleaner.Status.Idle" xml:space="preserve">
+    <value>Готово.</value>
+  </data>
+  <data name="Cleaner.Status.Scanning" xml:space="preserve">
+    <value>Сканирование {0} из {1}: {2}</value>
+  </data>
+  <data name="Cleaner.Status.Cleaning" xml:space="preserve">
+    <value>Очистка {0} из {1}: {2}</value>
+  </data>
+  <data name="Cleaner.Status.ScanDone" xml:space="preserve">
+    <value>Сканирование завершено: можно освободить {0} в {1} файлах.</value>
+  </data>
+  <data name="Cleaner.Status.CleanDone" xml:space="preserve">
+    <value>Очистка завершена: освобождено {0} в {1} файлах.</value>
+  </data>
+  <data name="Cleaner.Status.Cancelled" xml:space="preserve">
+    <value>Отменено.</value>
+  </data>
+  <data name="Cleaner.Status.CleanCancelled" xml:space="preserve">
+    <value>Очистка отменена.</value>
+  </data>
+  <data name="Cleaner.Status.Failed" xml:space="preserve">
+    <value>Ошибка: {0}</value>
+  </data>
+  <data name="Cleaner.Status.NoDrives" xml:space="preserve">
+    <value>Выберите хотя бы один диск.</value>
+  </data>
+  <data name="Cleaner.Status.NoItems" xml:space="preserve">
+    <value>Выберите хотя бы одну категорию очистки.</value>
+  </data>
+  <data name="Cleaner.Status.RestorePoint" xml:space="preserve">
+    <value>Создание точки восстановления системы...</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmTitle" xml:space="preserve">
+    <value>Подтверждение очистки</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmHeading" xml:space="preserve">
+    <value>Очистить {0} категорий на {1}?</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmBody" xml:space="preserve">
+    <value>WinScrub безвозвратно удаляет выбранные файлы. Удаление нельзя отменить, и карантинной папки нет.
+
+Категории: {0}
+Диски: {1}
+Приблизительный размер: {2}</value>
+  </data>
+  <data name="Cleaner.Clean.ConfirmButton" xml:space="preserve">
+    <value>_Очистить</value>
+  </data>
+  <data name="Cleaner.Clean.RiskTitle" xml:space="preserve">
+    <value>Категории повышенного риска</value>
+  </data>
+  <data name="Cleaner.Clean.RiskHeading" xml:space="preserve">
+    <value>Проверьте категории повышенного риска</value>
+  </data>
+  <data name="Cleaner.Clean.RiskBody" xml:space="preserve">
+    <value>Выбранные категории содержат элементы повышенного риска. Прочитайте их описания перед продолжением:
+
+{0}</value>
+  </data>
+  <data name="Cleaner.Clean.RiskLine" xml:space="preserve">
+    <value>- {0} [{1}]
+  {2}</value>
+  </data>
+  <data name="Cleaner.Clean.ContinueButton" xml:space="preserve">
+    <value>_Продолжить</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedTitle" xml:space="preserve">
+    <value>Ошибка точки восстановления</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedHeading" xml:space="preserve">
+    <value>Не удалось создать точку восстановления</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedBody" xml:space="preserve">
+    <value>WinScrub не удалось создать точку восстановления системы:
+
+{0}
+
+Продолжить очистку без точки восстановления?</value>
+  </data>
+  <data name="Cleaner.Clean.RestoreFailedButton" xml:space="preserve">
+    <value>_Продолжить без точки восстановления</value>
+  </data>
+  <data name="Cleaner.CustomFolders.Title" xml:space="preserve">
+    <value>Пользовательские папки</value>
+  </data>
+  <data name="Cleaner.CustomFolders.Description" xml:space="preserve">
+    <value>Папки, добавленные в настройках. Они сканируются и очищаются как отдельная безопасная категория.</value>
+  </data>
+  <data name="Summary.Title" xml:space="preserve">
+    <value>Сводка очистки</value>
+  </data>
+  <data name="Summary.Heading" xml:space="preserve">
+    <value>Очистка завершена</value>
+  </data>
+  <data name="Summary.Totals" xml:space="preserve">
+    <value>Освобождено {0} в {1} файлах.
+Пропущено: {2}   Ошибок: {3}</value>
+  </data>
+  <data name="Summary.ItemsHeader" xml:space="preserve">
+    <value>Категории</value>
+  </data>
+  <data name="Summary.ItemLine" xml:space="preserve">
+    <value>{0}: освобождено {1}, очищено {2}, пропущено {3}, ошибок {4}</value>
+  </data>
+  <data name="Summary.NotesHeader" xml:space="preserve">
+    <value>Примечания</value>
+  </data>
+  <data name="Summary.DetailsHeader" xml:space="preserve">
+    <value>Пропущенные файлы и файлы с ошибками</value>
+  </data>
+  <data name="Summary.NoProblems" xml:space="preserve">
+    <value>Ни один файл не был пропущен, ошибок не было.</value>
+  </data>
+  <data name="Summary.Close" xml:space="preserve">
+    <value>_Закрыть</value>
+  </data>
+  <data name="Update.Title" xml:space="preserve">
+    <value>Доступно обновление</value>
+  </data>
+  <data name="Update.Heading" xml:space="preserve">
+    <value>Доступна новая версия WinScrub</value>
+  </data>
+  <data name="Update.Body" xml:space="preserve">
+    <value>Доступна версия {0}. Вы используете версию {1}.
+
+Открыть страницу выпуска для загрузки?</value>
+  </data>
+  <data name="Update.OpenButton" xml:space="preserve">
+    <value>_Открыть страницу выпуска</value>
+  </data>
+  <data name="Update.UpToDateTitle" xml:space="preserve">
+    <value>WinScrub обновлён</value>
+  </data>
+  <data name="Update.UpToDateBody" xml:space="preserve">
+    <value>Вы используете последнюю версию ({0}).</value>
+  </data>
+  <data name="History.Title" xml:space="preserve">
+    <value>История</value>
+  </data>
+  <data name="History.Subtitle" xml:space="preserve">
+    <value>Здесь записывается каждый запуск очистки, включая полный путь каждого обработанного файла.</value>
+  </data>
+  <data name="History.Empty" xml:space="preserve">
+    <value>История пока пуста.</value>
+  </data>
+  <data name="History.SearchLabel" xml:space="preserve">
+    <value>Поиск</value>
+  </data>
+  <data name="History.SearchPlaceholder" xml:space="preserve">
+    <value>Фильтр по пути, категории или причине</value>
+  </data>
+  <data name="History.ExportJson" xml:space="preserve">
+    <value>_Экспорт JSON</value>
+  </data>
+  <data name="History.ExportCsv" xml:space="preserve">
+    <value>Экспорт _CSV</value>
+  </data>
+  <data name="History.DetailHeader" xml:space="preserve">
+    <value>Сведения о запуске</value>
+  </data>
+  <data name="History.NoSelection" xml:space="preserve">
+    <value>Выберите запуск, чтобы увидеть его сведения.</value>
+  </data>
+  <data name="History.RunLine" xml:space="preserve">
+    <value>{0} - {1} - {2} - {3} файлов</value>
+  </data>
+  <data name="History.Detail.Heading" xml:space="preserve">
+    <value>Запущено {0}</value>
+  </data>
+  <data name="History.Detail.Mode" xml:space="preserve">
+    <value>Режим: {0}</value>
+  </data>
+  <data name="History.Detail.Totals" xml:space="preserve">
+    <value>Освобождено: {0} в {1} файлах.
+Успешно: {2}   Пропущено: {3}   Ошибок: {4}</value>
+  </data>
+  <data name="History.Detail.ItemsHeader" xml:space="preserve">
+    <value>Категории</value>
+  </data>
+  <data name="History.Detail.FilesHeader" xml:space="preserve">
+    <value>Файлы</value>
+  </data>
+  <data name="History.Detail.NoFiles" xml:space="preserve">
+    <value>В этом запуске нет записей о файлах.</value>
+  </data>
+  <data name="History.Detail.NoItems" xml:space="preserve">
+    <value>В этом запуске нет записей о категориях.</value>
+  </data>
+  <data name="History.ItemLine" xml:space="preserve">
+    <value>{0}: освобождено {1}, очищено {2}, пропущено {3}, ошибок {4}</value>
+  </data>
+  <data name="History.Status.Deleted" xml:space="preserve">
+    <value>удалён</value>
+  </data>
+  <data name="History.Status.Skipped" xml:space="preserve">
+    <value>пропущен</value>
+  </data>
+  <data name="History.Status.Failed" xml:space="preserve">
+    <value>ошибка</value>
+  </data>
+  <data name="History.ExportJsonTitle" xml:space="preserve">
+    <value>Экспортировать запуск в JSON</value>
+  </data>
+  <data name="History.ExportCsvTitle" xml:space="preserve">
+    <value>Экспортировать запуск в CSV</value>
+  </data>
+  <data name="History.ExportFilterJson" xml:space="preserve">
+    <value>Файлы JSON (*.json)|*.json</value>
+  </data>
+  <data name="History.ExportFilterCsv" xml:space="preserve">
+    <value>Файлы CSV (*.csv)|*.csv</value>
+  </data>
+  <data name="History.Exported" xml:space="preserve">
+    <value>Экспортировано в {0}.</value>
+  </data>
+  <data name="History.ExportFailed" xml:space="preserve">
+    <value>Не удалось экспортировать: {0}</value>
+  </data>
+  <data name="Settings.Title" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Settings.Subtitle" xml:space="preserve">
+    <value>Изменения вступают в силу после нажатия «Сохранить».</value>
+  </data>
+  <data name="Settings.Section.General" xml:space="preserve">
+    <value>Общие</value>
+  </data>
+  <data name="Settings.Language" xml:space="preserve">
+    <value>Язык интерфейса</value>
+  </data>
+  <data name="Settings.Language.System" xml:space="preserve">
+    <value>Как в системе</value>
+  </data>
+  <data name="Settings.Language.en-US" xml:space="preserve">
+    <value>Английский</value>
+  </data>
+  <data name="Settings.Language.zh-CN" xml:space="preserve">
+    <value>Китайский (упрощённый)</value>
+  </data>
+  <data name="Settings.Language.zh-TW" xml:space="preserve">
+    <value>Китайский (традиционный)</value>
+  </data>
+  <data name="Settings.Language.ja" xml:space="preserve">
+    <value>Японский</value>
+  </data>
+  <data name="Settings.Language.ko" xml:space="preserve">
+    <value>Корейский</value>
+  </data>
+  <data name="Settings.Language.de" xml:space="preserve">
+    <value>Немецкий</value>
+  </data>
+  <data name="Settings.Language.fr" xml:space="preserve">
+    <value>Французский</value>
+  </data>
+  <data name="Settings.Language.es" xml:space="preserve">
+    <value>Испанский</value>
+  </data>
+  <data name="Settings.Language.ru" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="Settings.Language.it" xml:space="preserve">
+    <value>Итальянский</value>
+  </data>
+  <data name="Settings.Language.pt-BR" xml:space="preserve">
+    <value>Португальский (Бразилия)</value>
+  </data>
+  <data name="Settings.Theme" xml:space="preserve">
+    <value>Тема</value>
+  </data>
+  <data name="Settings.Theme.System" xml:space="preserve">
+    <value>Как в системе</value>
+  </data>
+  <data name="Settings.Theme.Light" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="Settings.Theme.Dark" xml:space="preserve">
+    <value>Тёмная</value>
+  </data>
+  <data name="Settings.DefaultMode" xml:space="preserve">
+    <value>Режим очистки по умолчанию</value>
+  </data>
+  <data name="Settings.Mode.Standard" xml:space="preserve">
+    <value>Стандартный</value>
+  </data>
+  <data name="Settings.Mode.OneClick" xml:space="preserve">
+    <value>Один клик</value>
+  </data>
+  <data name="Settings.Section.Logging" xml:space="preserve">
+    <value>Журналирование</value>
+  </data>
+  <data name="Settings.LogLevel" xml:space="preserve">
+    <value>Уровень журнала</value>
+  </data>
+  <data name="Settings.LogLevel.Error" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="Settings.LogLevel.Warning" xml:space="preserve">
+    <value>Предупреждение</value>
+  </data>
+  <data name="Settings.LogLevel.Info" xml:space="preserve">
+    <value>Информация</value>
+  </data>
+  <data name="Settings.LogLevel.Debug" xml:space="preserve">
+    <value>Отладка</value>
+  </data>
+  <data name="Settings.LogDirectory" xml:space="preserve">
+    <value>Каталог журналов</value>
+  </data>
+  <data name="Settings.Browse" xml:space="preserve">
+    <value>_Обзор...</value>
+  </data>
+  <data name="Settings.Section.Updates" xml:space="preserve">
+    <value>Обновления</value>
+  </data>
+  <data name="Settings.UpdateCheckEnabled" xml:space="preserve">
+    <value>Проверять обновления автоматически</value>
+  </data>
+  <data name="Settings.UpdateCheckFrequency" xml:space="preserve">
+    <value>Интервал проверки (часы)</value>
+  </data>
+  <data name="Settings.Section.Folders" xml:space="preserve">
+    <value>Пользовательские папки очистки</value>
+  </data>
+  <data name="Settings.CustomFoldersHint" xml:space="preserve">
+    <value>Папки, добавленные здесь, сканируются и очищаются как отдельная безопасная категория.</value>
+  </data>
+  <data name="Settings.AddFolder" xml:space="preserve">
+    <value>_Добавить папку...</value>
+  </data>
+  <data name="Settings.RemoveFolder" xml:space="preserve">
+    <value>_Удалить</value>
+  </data>
+  <data name="Settings.FolderPickerTitle" xml:space="preserve">
+    <value>Выберите папку</value>
+  </data>
+  <data name="Settings.Section.History" xml:space="preserve">
+    <value>История</value>
+  </data>
+  <data name="Settings.HistoryRetention" xml:space="preserve">
+    <value>Хранить историю (дней, 0 — хранить всё)</value>
+  </data>
+  <data name="Settings.Section.Telemetry" xml:space="preserve">
+    <value>Телеметрия</value>
+  </data>
+  <data name="Settings.TelemetryEnabled" xml:space="preserve">
+    <value>Отправлять анонимные счётчики использования</value>
+  </data>
+  <data name="Settings.TelemetryEndpoint" xml:space="preserve">
+    <value>Конечная точка телеметрии (пусто — отправка отключена)</value>
+  </data>
+  <data name="Settings.TelemetryHint" xml:space="preserve">
+    <value>Учитываются только идентификаторы элементов, режим, язык интерфейса и версия приложения. Пути, имена пользователей и идентификаторы машин не отправляются.</value>
+  </data>
+  <data name="Settings.Save" xml:space="preserve">
+    <value>_Сохранить</value>
+  </data>
+  <data name="Settings.Reset" xml:space="preserve">
+    <value>_Сбросить настройки</value>
+  </data>
+  <data name="Settings.ResetConfirmTitle" xml:space="preserve">
+    <value>Сброс настроек</value>
+  </data>
+  <data name="Settings.ResetConfirmHeading" xml:space="preserve">
+    <value>Сбросить все настройки до значений по умолчанию?</value>
+  </data>
+  <data name="Settings.ResetConfirmBody" xml:space="preserve">
+    <value>Все настройки, включая пользовательские папки и выбор телеметрии, вернутся к значениям по умолчанию.</value>
+  </data>
+  <data name="Settings.ResetButton" xml:space="preserve">
+    <value>_Сбросить</value>
+  </data>
+  <data name="Settings.Saved" xml:space="preserve">
+    <value>Настройки сохранены.</value>
+  </data>
+  <data name="Settings.SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить настройки: {0}</value>
+  </data>
+  <data name="Settings.InvalidUpdateFrequency" xml:space="preserve">
+    <value>Интервал проверки обновлений должен быть не менее одного часа.</value>
+  </data>
+  <data name="Settings.InvalidRetention" xml:space="preserve">
+    <value>Срок хранения истории должен быть нулём или положительным числом дней.</value>
+  </data>
+  <data name="Settings.InvalidNumber" xml:space="preserve">
+    <value>Введите целое число в поля интервала и хранения.</value>
+  </data>
+  <data name="Settings.RestartNeeded" xml:space="preserve">
+    <value>Язык интерфейса изменится после перезапуска WinScrub.</value>
+  </data>
+  <data name="Settings.WarningsHeader" xml:space="preserve">
+    <value>Проблемы в файле настроек</value>
+  </data>
+  <data name="Settings.Section.Logs" xml:space="preserve">
+    <value>Просмотр журналов</value>
+  </data>
+  <data name="Settings.LogViewer.File" xml:space="preserve">
+    <value>Файл журнала: {0}</value>
+  </data>
+  <data name="Settings.LogViewer.NoLog" xml:space="preserve">
+    <value>Файл журнала ещё не записан.</value>
+  </data>
+  <data name="Settings.LogViewer.Level" xml:space="preserve">
+    <value>Уровень</value>
+  </data>
+  <data name="Settings.LogViewer.LevelAll" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="Settings.LogViewer.Refresh" xml:space="preserve">
+    <value>_Обновить</value>
+  </data>
+  <data name="Settings.LogViewer.OpenFolder" xml:space="preserve">
+    <value>Открыть _папку журналов</value>
+  </data>
+  <data name="Settings.LogViewer.OpenFailed" xml:space="preserve">
+    <value>Не удалось открыть папку журналов: {0}</value>
+  </data>
+  <data name="About.Title" xml:space="preserve">
+    <value>О программе WinScrub</value>
+  </data>
+  <data name="About.Subtitle" xml:space="preserve">
+    <value>Утилита очистки диска Windows для кэша, временных файлов, журналов и дампов.</value>
+  </data>
+  <data name="About.Version" xml:space="preserve">
+    <value>Версия {0}</value>
+  </data>
+  <data name="About.Copyright" xml:space="preserve">
+    <value>Copyright (c) 2026 OscarHRT</value>
+  </data>
+  <data name="About.LicenseHeader" xml:space="preserve">
+    <value>Лицензия</value>
+  </data>
+  <data name="About.LicenseText" xml:space="preserve">
+    <value>WinScrub — свободное программное обеспечение, распространяемое по лицензии MIT. Полный текст лицензии находится в файле LICENSE в репозитории.</value>
+  </data>
+  <data name="About.LinksHeader" xml:space="preserve">
+    <value>Ссылки</value>
+  </data>
+  <data name="About.Repository" xml:space="preserve">
+    <value>Репозиторий GitHub</value>
+  </data>
+  <data name="About.Privacy" xml:space="preserve">
+    <value>Политика конфиденциальности</value>
+  </data>
+  <data name="About.CheckUpdates" xml:space="preserve">
+    <value>_Проверить обновления</value>
+  </data>
+  <data name="About.Checking" xml:space="preserve">
+    <value>Проверка обновлений...</value>
+  </data>
+  <data name="About.UpToDate" xml:space="preserve">
+    <value>Вы используете последнюю версию ({0}).</value>
+  </data>
+  <data name="About.UpdateCheckDisabled" xml:space="preserve">
+    <value>Проверка обновлений отключена в настройках.</value>
+  </data>
+  <data name="About.CheckFailed" xml:space="preserve">
+    <value>Ошибка проверки обновлений: {0}</value>
+  </data>
+  <data name="About.LatestVersion" xml:space="preserve">
+    <value>Последняя версия: {0} — откройте страницу выпуска, чтобы загрузить её.</value>
+  </data>
+  <data name="About.OpenRelease" xml:space="preserve">
+    <value>Открыть страницу выпуска</value>
+  </data>
+  <data name="TelemetryPrompt.Title" xml:space="preserve">
+    <value>Помогите улучшить WinScrub</value>
+  </data>
+  <data name="TelemetryPrompt.Heading" xml:space="preserve">
+    <value>Делиться анонимными счётчиками использования?</value>
+  </data>
+  <data name="TelemetryPrompt.Body" xml:space="preserve">
+    <value>WinScrub может отправлять анонимные счётчики того, какие категории очистки сканировались или очищались, а также режим, язык интерфейса и версию приложения. Пути, имена пользователей и идентификаторы машин не включаются. Это можно изменить позже в настройках.</value>
+  </data>
+  <data name="TelemetryPrompt.Checkbox" xml:space="preserve">
+    <value>Отправлять анонимные счётчики использования</value>
+  </data>
+  <data name="TelemetryPrompt.Enable" xml:space="preserve">
+    <value>_Включить</value>
+  </data>
+  <data name="TelemetryPrompt.NoThanks" xml:space="preserve">
+    <value>_Нет, спасибо</value>
+  </data>
+</root>

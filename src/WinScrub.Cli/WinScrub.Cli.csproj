@@ -11,6 +11,20 @@
     <AnalysisLevel>latest</AnalysisLevel>
   </PropertyGroup>
 
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <!-- net48 does not reference System.Net.Http by default; UpdateChecker needs it. -->
+    <Reference Include="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="WinScrub.Tests" />
+  </ItemGroup>
+
+  <!-- Records with init-only properties need IsExternalInit on net48. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <Compile Include="..\WinScrub.Core\Compatibility\IsExternalInit.cs" Link="Compatibility\IsExternalInit.cs" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\WinScrub.Core\WinScrub.Core.csproj" />
   </ItemGroup>

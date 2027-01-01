@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- TODO review: placeholder machine translations -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Item.terminal-server-cache.Title" xml:space="preserve">
+    <value>终端服务器客户端缓存</value>
+  </data>
+  <data name="Item.terminal-server-cache.Description" xml:space="preserve">
+    <value>当前用户远程桌面会话的缓存位图。下次连接时会重新生成缓存。</value>
+  </data>
+  <data name="Item.windows-update-cache.Title" xml:space="preserve">
+    <value>Windows 更新缓存</value>
+  </data>
+  <data name="Item.windows-update-cache.Description" xml:space="preserve">
+    <value>已下载的 Windows 更新文件。Windows 更新正在使用该文件夹时不会清空；被占用的文件会被跳过。</value>
+  </data>
+  <data name="Item.wininet-cache.Title" xml:space="preserve">
+    <value>网页缓存（Internet 缓存）</value>
+  </data>
+  <data name="Item.wininet-cache.Description" xml:space="preserve">
+    <value>当前 Windows 用户缓存的 Internet 临时文件。网站会在下次访问时重新加载这些文件。</value>
+  </data>
+  <data name="Item.cookies.Title" xml:space="preserve">
+    <value>Cookie</value>
+  </data>
+  <data name="Item.cookies.Description" xml:space="preserve">
+    <value>网站存储在 Internet Explorer、Chrome、Edge 和 Firefox 中的 Cookie。清理 Cookie 会使你从网站退出登录。</value>
+  </data>
+  <data name="Item.thumbnail-cache.Title" xml:space="preserve">
+    <value>缩略图缓存</value>
+  </data>
+  <data name="Item.thumbnail-cache.Description" xml:space="preserve">
+    <value>当前用户的资源管理器缩略图缓存文件（thumbcache_*.db）。缩略图会根据需要重新生成。</value>
+  </data>
+  <data name="Item.d3d-shader-cache.Title" xml:space="preserve">
+    <value>D3D 着色器缓存</value>
+  </data>
+  <data name="Item.d3d-shader-cache.Description" xml:space="preserve">
+    <value>当前用户的 Direct3D 着色器缓存。游戏和应用程序会在下次启动时重新生成。</value>
+  </data>
+  <data name="Item.dotnet-assembly-cache.Title" xml:space="preserve">
+    <value>.NET 程序集缓存</value>
+  </data>
+  <data name="Item.dotnet-assembly-cache.Description" xml:space="preserve">
+    <value>当前用户的临时 ASP.NET 程序集文件。编译的应用程序会自动重新生成。</value>
+  </data>
+  <data name="Item.delivery-optimization-cache.Title" xml:space="preserve">
+    <value>传递优化缓存</value>
+  </data>
+  <data name="Item.delivery-optimization-cache.Description" xml:space="preserve">
+    <value>Windows 更新传递优化缓存。需要管理员权限。</value>
+  </data>
+  <data name="Item.winsxs-outdated.Title" xml:space="preserve">
+    <value>过时的 WinSxS 文件</value>
+  </data>
+  <data name="Item.winsxs-outdated.Description" xml:space="preserve">
+    <value>Windows 组件存储中过时的组件版本，使用 DISM StartComponentCleanup 清理。这可能需要几分钟。</value>
+  </data>
+  <data name="Item.invalid-appx-packages.Title" xml:space="preserve">
+    <value>无效的应用包</value>
+  </data>
+  <data name="Item.invalid-appx-packages.Description" xml:space="preserve">
+    <value>此系统上不再注册的 AppX 包。已注册且正常工作的包绝不会被改动。</value>
+  </data>
+  <data name="Item.windows-logs.Title" xml:space="preserve">
+    <value>Windows 日志</value>
+  </data>
+  <data name="Item.windows-logs.Description" xml:space="preserve">
+    <value>Windows 日志文件和事件日志。清除它们会删除管理员可能需要的事件历史记录。</value>
+  </data>
+  <data name="Item.windows-error-reports.Title" xml:space="preserve">
+    <value>Windows 错误报告</value>
+  </data>
+  <data name="Item.windows-error-reports.Description" xml:space="preserve">
+    <value>系统和当前用户排队及存档的 Windows 错误报告文件。</value>
+  </data>
+  <data name="Item.diagnostic-data.Title" xml:space="preserve">
+    <value>诊断数据</value>
+  </data>
+  <data name="Item.diagnostic-data.Description" xml:space="preserve">
+    <value>Windows 收集的诊断和反馈数据。清理它会影响 Windows 诊断报告。</value>
+  </data>
+  <data name="Item.crash-dumps.Title" xml:space="preserve">
+    <value>崩溃转储文件（.dmp）</value>
+  </data>
+  <data name="Item.crash-dumps.Description" xml:space="preserve">
+    <value>当前用户的崩溃转储文件和系统小型转储。诊断崩溃时它们很有用。</value>
+  </data>
+  <data name="Item.windows-defender-scan.Title" xml:space="preserve">
+    <value>Windows Defender 扫描</value>
+  </data>
+  <data name="Item.windows-defender-scan.Description" xml:space="preserve">
+    <value>Windows Defender 扫描缓存和残留的定义文件。活动定义绝不会被改动。</value>
+  </data>
+  <data name="Item.winsxs-temp.Title" xml:space="preserve">
+    <value>WinSxS 临时文件</value>
+  </data>
+  <data name="Item.winsxs-temp.Description" xml:space="preserve">
+    <value>Windows 组件存储中的临时文件。需要管理员权限。</value>
+  </data>
+  <data name="Item.windows-temp.Title" xml:space="preserve">
+    <value>系统临时文件</value>
+  </data>
+  <data name="Item.windows-temp.Description" xml:space="preserve">
+    <value>Windows 临时文件夹中的文件。正在使用的文件会被跳过。</value>
+  </data>
+  <data name="Item.system-dump.Title" xml:space="preserve">
+    <value>系统转储文件</value>
+  </data>
+  <data name="Item.system-dump.Description" xml:space="preserve">
+    <value>系统内存转储和内核小型转储。它们可能很大，用于诊断系统崩溃。</value>
+  </data>
+  <data name="Item.recycle-bin.Title" xml:space="preserve">
+    <value>回收站</value>
+  </data>
+  <data name="Item.recycle-bin.Description" xml:space="preserve">
+    <value>清空所选驱动器上的回收站。从回收站删除的文件将永久消失。</value>
+  </data>
+  <data name="Item.all-temp.Title" xml:space="preserve">
+    <value>所有临时文件</value>
+  </data>
+  <data name="Item.all-temp.Description" xml:space="preserve">
+    <value>当前用户的临时文件以及系统临时文件夹。重叠的文件只计算和删除一次。</value>
+  </data>
+  <data name="Item.prefetch.Title" xml:space="preserve">
+    <value>预取文件</value>
+  </data>
+  <data name="Item.prefetch.Description" xml:space="preserve">
+    <value>Windows 预取文件。Windows 会重新生成它们，这可能会减慢应用程序的首次启动。</value>
+  </data>
+  <data name="Item.nuget-cache.Title" xml:space="preserve">
+    <value>NuGet 缓存</value>
+  </data>
+  <data name="Item.nuget-cache.Description" xml:space="preserve">
+    <value>当前用户的 NuGet HTTP 和插件缓存。包会在需要时重新下载。</value>
+  </data>
+  <data name="Item.maven-gradle-cache.Title" xml:space="preserve">
+    <value>Maven / Gradle 缓存</value>
+  </data>
+  <data name="Item.maven-gradle-cache.Description" xml:space="preserve">
+    <value>当前用户已下载的 Maven 工件和 Gradle 缓存。构建时会重新下载。</value>
+  </data>
+  <data name="Item.ts-lint-prettier-cache.Title" xml:space="preserve">
+    <value>TypeScript / ESLint / Prettier 缓存</value>
+  </data>
+  <data name="Item.ts-lint-prettier-cache.Description" xml:space="preserve">
+    <value>通过 npx 使用的 TypeScript、ESLint 和 Prettier 的 npm 缓存包。项目文件绝不会被改动。</value>
+  </data>
+  <data name="Item.steam-cache.Title" xml:space="preserve">
+    <value>Steam 缓存</value>
+  </data>
+  <data name="Item.steam-cache.Description" xml:space="preserve">
+    <value>Steam 网页缓存、着色器缓存和下载缓存。通过注册表查找定位 Steam 库；已下载的游戏不受影响。</value>
+  </data>
+  <data name="Item.directx-shader-cache.Title" xml:space="preserve">
+    <value>DirectX 着色器缓存</value>
+  </data>
+  <data name="Item.directx-shader-cache.Description" xml:space="preserve">
+    <value>当前用户的 DirectX 着色器缓存。程序会在需要时重新生成。</value>
+  </data>
+  <data name="Item.onedrive-cache.Title" xml:space="preserve">
+    <value>OneDrive 缓存</value>
+  </data>
+  <data name="Item.onedrive-cache.Description" xml:space="preserve">
+    <value>当前用户的 OneDrive 安装日志和日志文件。同步的文件和同步数据库绝不会被改动。</value>
+  </data>
+  <data name="Item.app-installer-cache.Title" xml:space="preserve">
+    <value>应用安装程序 / MSIX 缓存</value>
+  </data>
+  <data name="Item.app-installer-cache.Description" xml:space="preserve">
+    <value>当前用户的应用安装程序本地缓存和临时状态。</value>
+  </data>
+  <data name="Item.sandbox-hyperv-cache.Title" xml:space="preserve">
+    <value>Windows 沙盒 / Hyper-V 缓存</value>
+  </data>
+  <data name="Item.sandbox-hyperv-cache.Description" xml:space="preserve">
+    <value>Windows 沙盒的缓存和临时状态。清理前请确认没有虚拟机正在运行。</value>
+  </data>
+  <data name="Item.wsl-docker-cache.Title" xml:space="preserve">
+    <value>WSL / Docker 缓存</value>
+  </data>
+  <data name="Item.wsl-docker-cache.Description" xml:space="preserve">
+    <value>当前用户的 Docker 日志文件。虚拟磁盘（VHDX）和卷绝不会被删除。</value>
+  </data>
+  <data name="Item.browser-cache.Title" xml:space="preserve">
+    <value>浏览器缓存</value>
+  </data>
+  <data name="Item.browser-cache.Description" xml:space="preserve">
+    <value>当前用户的 Chrome、Edge 和 Firefox 缓存目录。网站会重新下载它们的文件。</value>
+  </data>
+  <data name="Item.font-cache.Title" xml:space="preserve">
+    <value>字体缓存</value>
+  </data>
+  <data name="Item.font-cache.Description" xml:space="preserve">
+    <value>Windows 字体缓存。Windows 会重新生成它，在重建完成之前字体可能暂时看起来不同。</value>
+  </data>
+  <data name="Item.office-wps-cache.Title" xml:space="preserve">
+    <value>Office / WPS 缓存</value>
+  </data>
+  <data name="Item.office-wps-cache.Description" xml:space="preserve">
+    <value>Microsoft Office 和 WPS Office 的本地缓存、最近文件条目和临时自动保存文件。文档绝不会被改动。</value>
+  </data>
+  <data name="Item.pip-cache.Title" xml:space="preserve">
+    <value>pip 缓存</value>
+  </data>
+  <data name="Item.pip-cache.Description" xml:space="preserve">
+    <value>用户配置文件中的 pip 下载缓存。包会在需要时重新下载。</value>
+  </data>
+  <data name="Item.npm-yarn-pnpm-cache.Title" xml:space="preserve">
+    <value>npm / Yarn / pnpm 缓存</value>
+  </data>
+  <data name="Item.npm-yarn-pnpm-cache.Description" xml:space="preserve">
+    <value>用户配置文件中的 npm、Yarn 和 pnpm 包存储。项目的 node_modules 文件夹绝不会被改动。</value>
+  </data>
+  <data name="Item.windows-old.Title" xml:space="preserve">
+    <value>以前的 Windows 安装</value>
+  </data>
+  <data name="Item.windows-old.Description" xml:space="preserve">
+    <value>以前 Windows 安装留下的 Windows.old 文件夹。删除它意味着系统将无法再回滚。</value>
+  </data>
+  <data name="Item.hibernation-file.Title" xml:space="preserve">
+    <value>休眠文件</value>
+  </data>
+  <data name="Item.hibernation-file.Description" xml:space="preserve">
+    <value>使用 powercfg 关闭休眠，这会删除 hiberfil.sys 并同时禁用快速启动。</value>
+  </data>
+  <data name="Item.windows-store-cache.Title" xml:space="preserve">
+    <value>Microsoft Store 缓存</value>
+  </data>
+  <data name="Item.windows-store-cache.Description" xml:space="preserve">
+    <value>当前用户的 Microsoft Store 应用的本地缓存和临时状态。</value>
+  </data>
+</root>
