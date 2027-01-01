@@ -157,6 +157,9 @@
   <data name="Cleaner.CleanButton" xml:space="preserve">
     <value>_Limpiar ({0})</value>
   </data>
+  <data name="Cleaner.CleanButtonUnscanned" xml:space="preserve">
+    <value>_Limpiar</value>
+  </data>
   <data name="Cleaner.OneClickLabel" xml:space="preserve">
     <value>Modo de un _clic</value>
   </data>
@@ -165,6 +168,9 @@
   </data>
   <data name="Cleaner.SelectedTotal" xml:space="preserve">
     <value>Seleccionado: {0}</value>
+  </data>
+  <data name="Cleaner.SelectedTotalUnscanned" xml:space="preserve">
+    <value>Seleccionado: aún sin analizar</value>
   </data>
   <data name="Cleaner.ScanSummary" xml:space="preserve">
     <value>Recuperable: {0} en {1} archivos</value>
