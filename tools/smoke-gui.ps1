@@ -1,4 +1,4 @@
-param([string]$Action = "launch", [string]$OutFile = "C:\Users\oscar\WinScrub-main.png")
+﻿param([string]$Action = "launch", [string]$OutFile = "$env:TEMP\WinScrub-main.png")
 Add-Type -AssemblyName System.Drawing
 
 function Get-WinScrub {
@@ -9,7 +9,7 @@ $wshell = New-Object -ComObject WScript.Shell
 
 switch ($Action) {
     "launch" {
-        Start-Process 'C:\Users\oscar\OneDrive\Documents\WinScrub\src\WinScrub.Gui\bin\Release\net48\WinScrub.exe'
+        Start-Process (Join-Path (Split-Path -Parent $PSScriptRoot) '')
         Start-Sleep -Seconds 12
         $p = Get-WinScrub
         if (-not $p) { Write-Output 'EXITED_EARLY'; exit 1 }

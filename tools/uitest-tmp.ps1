@@ -1,5 +1,5 @@
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
-$out = 'C:\Users\oscar\OneDrive\Documents\WinScrub\tools\uitest-out.txt'
+﻿Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+$out = (Join-Path $PSScriptRoot '')
 function Log($m) { Add-Content -Path $out -Value $m -Encoding UTF8 }
 Set-Content -Path $out -Value '' -Encoding UTF8
 try {

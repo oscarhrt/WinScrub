@@ -192,15 +192,21 @@ internal sealed class CleanDeletionEngine
     {
         _cancellationToken.ThrowIfCancellationRequested();
 
-        if (File.Exists(root))
+        // Re-validate the declared root at runtime before touching the filesystem.
+        if (!ValidatePath(acc, root, root, out var normalizedRoot))
         {
-            DeleteSingleFile(acc, root, patterns, excludes, root);
             return;
         }
 
-        if (Directory.Exists(root))
+        if (File.Exists(normalizedRoot))
         {
-            DeleteDirectory(acc, root, recursive || deleteRoot, patterns, excludes, root, deleteRoot);
+            DeleteSingleFile(acc, normalizedRoot, patterns, excludes, normalizedRoot);
+            return;
+        }
+
+        if (Directory.Exists(normalizedRoot))
+        {
+            DeleteDirectory(acc, normalizedRoot, recursive || deleteRoot, patterns, excludes, normalizedRoot, deleteRoot);
             return;
         }
 
@@ -259,6 +265,12 @@ internal sealed class CleanDeletionEngine
             _cancellationToken.ThrowIfCancellationRequested();
 
             var currentDir = stack.Pop();
+            if (!ValidatePath(acc, allowedRoot, currentDir, out var safeCurrentDir))
+            {
+                continue;
+            }
+
+            currentDir = safeCurrentDir;
 
             string[] entries;
             try
@@ -334,9 +346,14 @@ internal sealed class CleanDeletionEngine
         // visitedDirectories[0] is the root because it was pushed first and popped first.
         for (var i = visitedDirectories.Count - 1; i >= 1; i--)
         {
+            if (PathGuard.Check(allowedRoot, visitedDirectories[i], out var normalizedDir) != PathGuard.PathCheckResult.Safe)
+            {
+                continue;
+            }
+
             try
             {
-                Directory.Delete(visitedDirectories[i], false);
+                Directory.Delete(normalizedDir, false);
             }
             catch (Exception ex) when (!(ex is OperationCanceledException))
             {
@@ -344,9 +361,14 @@ internal sealed class CleanDeletionEngine
             }
         }
 
+        if (PathGuard.Check(allowedRoot, directory, out var normalizedDirectory) != PathGuard.PathCheckResult.Safe)
+        {
+            return;
+        }
+
         try
         {
-            Directory.Delete(directory, false);
+            Directory.Delete(normalizedDirectory, false);
         }
         catch (Exception ex) when (!(ex is OperationCanceledException))
         {
@@ -356,22 +378,8 @@ internal sealed class CleanDeletionEngine
 
     private void DeleteFileCore(CleanAccumulator acc, string filePath, string allowedRoot)
     {
-        string normalized;
-        try
+        if (!ValidatePath(acc, allowedRoot, filePath, out var normalized))
         {
-            normalized = PathSafety.NormalizeFullPath(filePath);
-        }
-        catch (Exception ex) when (ex is ArgumentException or ArgumentNullException)
-        {
-            acc.MarkSafetySkippedFile();
-            acc.Files.Add(new CleanFileRecord(filePath, 0, CleanFileStatus.Skipped, "Invalid path."));
-            return;
-        }
-
-        if (!PathSafety.IsWithinRoot(allowedRoot, normalized))
-        {
-            acc.MarkSafetySkippedFile();
-            acc.Files.Add(new CleanFileRecord(normalized, 0, CleanFileStatus.Skipped, "Path is outside the allowed root."));
             return;
         }
 
@@ -441,6 +449,25 @@ internal sealed class CleanDeletionEngine
             acc.MarkFileFailed();
             acc.Files.Add(new CleanFileRecord(normalized, length, CleanFileStatus.Failed, ex.Message));
         }
+    }
+
+    private static bool ValidatePath(CleanAccumulator acc, string allowedRoot, string candidate, out string normalized)
+    {
+        var result = PathGuard.Check(allowedRoot, candidate, out normalized);
+        if (result == PathGuard.PathCheckResult.Safe)
+        {
+            return true;
+        }
+
+        acc.MarkSafetySkippedFile();
+        var reason = result switch
+        {
+            PathGuard.PathCheckResult.Invalid => "Invalid path.",
+            PathGuard.PathCheckResult.OutsideRoot => "Path is outside the allowed root.",
+            _ => "Reparse point.",
+        };
+        acc.Files.Add(new CleanFileRecord(normalized, 0, CleanFileStatus.Skipped, reason));
+        return false;
     }
 
     private static string NormalizeOrRaw(string path)

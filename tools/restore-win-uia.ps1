@@ -1,5 +1,5 @@
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
-$out = 'C:\Users\oscar\OneDrive\Documents\WinScrub\tools\uitest-out.txt'
+﻿Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+$out = (Join-Path $PSScriptRoot '')
 $lines = @()
 try {
     $root = [System.Windows.Automation.AutomationElement]::RootElement

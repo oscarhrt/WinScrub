@@ -1,4 +1,4 @@
-$log = 'C:\Users\oscar\OneDrive\Documents\WinScrub\tools\uia-probe.log'
+﻿$log = (Join-Path $PSScriptRoot '')
 function L($m) { Add-Content -Path $log -Value ((Get-Date -Format 'HH:mm:ss') + ' ' + $m) -Encoding utf8 }
 ('=== start ===') | Set-Content $log
 L 'before Add-Type'

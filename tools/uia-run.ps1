@@ -1,10 +1,10 @@
-param(
+﻿param(
     [string]$Phase = 'inspect',
     [string]$Nav = ''
 )
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 
-$log = 'C:\Users\oscar\OneDrive\Documents\WinScrub\tools\uia-run.log'
+$log = (Join-Path $PSScriptRoot '')
 function Log($m) { Add-Content -Path $log -Value $m -Encoding utf8 }
 
 $root = [System.Windows.Automation.AutomationElement]::RootElement
@@ -132,7 +132,7 @@ if ($Phase -eq 'snapshot') {
 if ($Phase -eq 'clean') {
     $b = FindBtn 'Clean'
     if (-not $b) {
-        # Clean button name is 'Clean (932.13 MB)' etc. — match by prefix
+        # Clean button name is 'Clean (932.13 MB)' etc. 鈥?match by prefix
         $btns = $win.FindAll($ts, $btnCond)
         foreach ($x in $btns) { if ($x.Current.Name -like 'Clean *') { $b = $x } }
     }
@@ -292,7 +292,7 @@ if ($Phase -eq 'acceptdialog') {
         $clicked = $false
         foreach ($bb in $dts) {
             if ($bb.Current.Name -match 'Clean' -and $bb.Current.Name -notmatch 'Cancel') {
-                # real mouse click at button center — InvokePattern was unreliable on this dialog
+                # real mouse click at button center 鈥?InvokePattern was unreliable on this dialog
                 ClickPoint $bb
                 Log ('ClickPoint dialog button: [' + $bb.Current.Name + '] at ' + $bb.Current.BoundingRectangle.ToString())
                 $clicked = $true

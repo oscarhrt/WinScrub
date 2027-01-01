@@ -54,4 +54,4 @@ body:
       label: Safety
       options:
         - label: This report does not describe data deleted outside the selected cleanup items.
-          required: false
+          required: true

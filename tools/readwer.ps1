@@ -1,4 +1,4 @@
-$out = 'C:\Users\oscar\OneDrive\Documents\WinScrub\.smoke\wer.txt'
+﻿$out = (Join-Path (Split-Path -Parent $PSScriptRoot) '')
 $lines = @()
 try {
   $dirs = Get-ChildItem 'C:\ProgramData\Microsoft\Windows\WER\ReportArchive' -Filter *WinScrub* | Sort-Object LastWriteTime -Descending

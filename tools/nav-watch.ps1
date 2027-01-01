@@ -1,8 +1,8 @@
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
-$log = 'C:\Users\oscar\OneDrive\Documents\WinScrub\tools\nav-watch.log'
+﻿Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+$log = (Join-Path $PSScriptRoot '')
 function L($m) { Add-Content -Path $log -Value ((Get-Date -Format 'HH:mm:ss') + ' ' + $m) -Encoding utf8 }
 ('=== start ===') | Set-Content $log -Encoding utf8
-$exe = 'C:\Users\oscar\OneDrive\Documents\WinScrub\src\WinScrub.Gui\bin\Release\net48\WinScrub.exe'
+$exe = (Join-Path (Split-Path -Parent $PSScriptRoot) '')
 Get-Process WinScrub -ErrorAction SilentlyContinue | ForEach-Object { $_.Kill() }
 Start-Sleep -Milliseconds 500
 Start-Process -FilePath $exe

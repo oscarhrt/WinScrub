@@ -39,5 +39,6 @@ $RECYCLE.BIN/
 staging/
 .smoke/
 tools/*.log
+tools/_b*.txt
 app.manifest.bak
 publish/

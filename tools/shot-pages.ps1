@@ -1,5 +1,5 @@
-param([string]$Spec = '6|cleaner,history,settings,about')
-$exe = 'C:\Users\oscar\OneDrive\Documents\WinScrub\src\WinScrub.Gui\bin\Release\net48\WinScrub.exe'
+﻿param([string]$Spec = '6|cleaner,history,settings,about')
+$exe = (Join-Path (Split-Path -Parent $PSScriptRoot) '')
 Get-Process WinScrub -ErrorAction SilentlyContinue | ForEach-Object { $_.Kill() }
 Start-Sleep -Milliseconds 800
 Get-ChildItem "$env:TEMP\winscrub-page-*.png" -ErrorAction SilentlyContinue | Remove-Item -Force

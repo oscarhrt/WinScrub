@@ -1,8 +1,8 @@
-param([string]$Spec = '6|cleaner,history,settings,about')
-$exe = 'C:\Users\oscar\OneDrive\Documents\WinScrub\src\WinScrub.Gui\bin\Release\net48\WinScrub.exe'
+﻿param([string]$Spec = '6|cleaner,history,settings,about')
+$exe = (Join-Path (Split-Path -Parent $PSScriptRoot) '')
 $out = "$env:TEMP\winscrub-shot-out.txt"
 $err = "$env:TEMP\winscrub-shot-err.txt"
-$log = 'C:\Users\oscar\OneDrive\Documents\WinScrub\tools\shot-elevated.log'
+$log = (Join-Path $PSScriptRoot '')
 function L($m) { Add-Content -Path $log -Value ((Get-Date -Format 'HH:mm:ss') + ' ' + $m) -Encoding utf8 }
 ('=== start ===') | Set-Content $log -Encoding utf8
 Get-Process WinScrub -ErrorAction SilentlyContinue | ForEach-Object { $_.Kill() }

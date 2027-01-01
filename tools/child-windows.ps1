@@ -1,5 +1,5 @@
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
-$log = 'C:\Users\oscar\OneDrive\Documents\WinScrub\tools\windows.log'
+﻿Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+$log = (Join-Path $PSScriptRoot '')
 $root=[System.Windows.Automation.AutomationElement]::RootElement
 $cond = New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::NameProperty, 'WinScrub')
 $win = $root.FindFirst([System.Windows.Automation.TreeScope]::Children, $cond)

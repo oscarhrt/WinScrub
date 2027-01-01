@@ -1,4 +1,4 @@
-$log = 'C:\Users\oscar\OneDrive\Documents\WinScrub\tools\wer-read.log'
+﻿$log = (Join-Path $PSScriptRoot '')
 ("=== " + (Get-Date)) | Set-Content $log
 $ev = Get-WinEvent -FilterHashtable @{LogName='Application'; StartTime=(Get-Date).AddHours(-3)} -ErrorAction SilentlyContinue | Where-Object { $_.ProviderName -match 'Application Error|\.NET Runtime|Windows Error Reporting' }
 foreach ($e in ($ev | Select-Object -First 12)) {

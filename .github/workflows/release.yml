@@ -228,9 +228,43 @@ jobs:
             staging/SHA256SUMS-${{ matrix.arch }}.txt
           retention-days: 30
 
+  sbom:
+    name: Generate SBOM
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore
+        run: dotnet restore WinScrub.sln
+
+      - name: Generate CycloneDX SBOM
+        shell: pwsh
+        run: |
+          $toolDir = Join-Path $env:RUNNER_TEMP 'cdx-tool'
+          dotnet tool install CycloneDX --tool-path $toolDir --version 6.3.2
+          $out = 'staging/sbom'
+          New-Item -ItemType Directory -Force $out | Out-Null
+          $bom = "WinScrub-${{ github.event.inputs.version }}-sbom.json"
+          & (Join-Path $toolDir 'dotnet-CycloneDX.exe') WinScrub.sln -o $out -F Json -fn $bom -t -c Release -dpr
+          if (-not (Test-Path (Join-Path $out $bom))) { throw "SBOM was not generated at $out/$bom" }
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-sbom
+          path: staging/sbom/WinScrub-${{ github.event.inputs.version }}-sbom.json
+          retention-days: 30
+
   create-release:
     name: Create GitHub Release
-    needs: build-and-sign
+    needs: [build-and-sign, sbom]
     runs-on: ubuntu-latest
     if: github.event_name == 'workflow_dispatch'
     permissions:
@@ -262,6 +296,7 @@ jobs:
             ./artifacts/WinScrub-*-setup.exe
             ./artifacts/WinScrub-*-portable.zip
             ./artifacts/SHA256SUMS-*.txt
+            ./artifacts/WinScrub-*-sbom.json
           body: |
             ## WinScrub ${{ github.event.inputs.version }}
 
@@ -282,6 +317,8 @@ jobs:
             ### Verification
 
             SHA256 checksums are provided in `SHA256SUMS-*.txt` files.
+
+            An SBOM in CycloneDX JSON format is attached as `WinScrub-${{ github.event.inputs.version }}-sbom.json`.
 
             ### Changes
 

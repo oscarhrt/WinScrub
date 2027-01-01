@@ -458,6 +458,73 @@ public sealed class CleanupCleanerTests
     }
 
     [TestMethod]
+    public async Task Cleaner_FilesHandler_JunctionAsRoot_SkippedAndTargetUntouched()
+    {
+        using var temp = new TempDir();
+        var targetDir = temp.Combine("Target");
+        Directory.CreateDirectory(targetDir);
+        var targetFile = Path.Combine(targetDir, "target.tmp");
+        File.WriteAllText(targetFile, new string('t', 100));
+
+        var junctionRoot = temp.Combine("JunctionRoot");
+        if (!CreateJunction(junctionRoot, targetDir))
+        {
+            return; // Junctions not available in this environment.
+        }
+
+        var drive = GetTempDrive();
+        var platform = new FakePlatform { EnvironmentVariables = { ["TEMP"] = temp.Path } };
+        var manifest = FilesItem("test-junction-root", false, @"%TEMP%\JunctionRoot", ", \"patterns\": [\"*.tmp\"], \"recursive\": true");
+        var cleaner = new CleanupCleaner(LoadManifest(manifest), platform);
+        var request = new CleanRequest(new[] { drive }, new[] { "test-junction-root" });
+
+        var result = await cleaner.CleanAsync(request);
+
+        var item = result.Items[0];
+        Assert.AreEqual(CleanItemStatus.Completed, item.Status);
+        Assert.AreEqual(0, item.FilesCleaned);
+        Assert.AreEqual(0, item.BytesCleaned);
+        Assert.IsTrue(item.FilesSkipped >= 1);
+        Assert.IsTrue(File.Exists(targetFile));
+        Assert.IsTrue(Directory.Exists(targetDir));
+    }
+
+    [TestMethod]
+    public async Task Cleaner_FilesHandler_JunctionInAncestorChain_SkippedAndTargetUntouched()
+    {
+        using var temp = new TempDir();
+        var realDir = temp.Combine("Real");
+        var cleanTarget = Path.Combine(realDir, "CleanTarget");
+        Directory.CreateDirectory(cleanTarget);
+        var targetFile = Path.Combine(cleanTarget, "target.tmp");
+        File.WriteAllText(targetFile, new string('t', 100));
+
+        var container = temp.Combine("Container");
+        Directory.CreateDirectory(container);
+        var junction = Path.Combine(container, "Link");
+        if (!CreateJunction(junction, realDir))
+        {
+            return; // Junctions not available in this environment.
+        }
+
+        var drive = GetTempDrive();
+        var platform = new FakePlatform { EnvironmentVariables = { ["TEMP"] = temp.Path } };
+        var manifest = FilesItem("test-junction-ancestor", false, @"%TEMP%\Container\Link\CleanTarget", ", \"patterns\": [\"*.tmp\"], \"recursive\": true");
+        var cleaner = new CleanupCleaner(LoadManifest(manifest), platform);
+        var request = new CleanRequest(new[] { drive }, new[] { "test-junction-ancestor" });
+
+        var result = await cleaner.CleanAsync(request);
+
+        var item = result.Items[0];
+        Assert.AreEqual(CleanItemStatus.Completed, item.Status);
+        Assert.AreEqual(0, item.FilesCleaned);
+        Assert.AreEqual(0, item.BytesCleaned);
+        Assert.IsTrue(item.FilesSkipped >= 1);
+        Assert.IsTrue(File.Exists(targetFile));
+        Assert.IsTrue(Directory.Exists(cleanTarget));
+    }
+
+    [TestMethod]
     public async Task Cleaner_NonAdminItem_SkippedWithNoteAndFilesUntouched()
     {
         using var temp = new TempDir();

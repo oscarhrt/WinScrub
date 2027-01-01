@@ -1,5 +1,5 @@
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
-$log = 'C:\Users\oscar\OneDrive\Documents\WinScrub\tools\windows.log'
+﻿Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+$log = (Join-Path $PSScriptRoot '')
 $root=[System.Windows.Automation.AutomationElement]::RootElement
 $wins=$root.FindAll([System.Windows.Automation.TreeScope]::Children,[System.Windows.Automation.Condition]::TrueCondition)
 $out = @()

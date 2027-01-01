@@ -1,4 +1,4 @@
-param()
+﻿param()
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 
 $root = [System.Windows.Automation.AutomationElement]::RootElement
@@ -14,5 +14,5 @@ $btns = $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, $btnCon
 Write-Output ('Buttons: ' + $btns.Count)
 foreach ($b in $btns) { Write-Output ('BTN: ' + $b.Current.Name) }
 
-$all | ForEach-Object { Write-Output ('EL: ' + $_.Current.ControlType.ProgrammaticName + ' name=' + $_.Current.Name) } | Out-File -FilePath 'C:\Users\oscar\OneDrive\Documents\WinScrub\tools\uiatree.out.txt' -Encoding utf8
+$all | ForEach-Object { Write-Output ('EL: ' + $_.Current.ControlType.ProgrammaticName + ' name=' + $_.Current.Name) } | Out-File -FilePath (Join-Path $PSScriptRoot '') -Encoding utf8
 Write-Output 'DONE'
