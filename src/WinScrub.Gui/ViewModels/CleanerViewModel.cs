@@ -244,7 +244,18 @@ public sealed class CleanerViewModel : ObservableObject
 
     public void UpdateSelectedTotal()
     {
-        var total = Items.Where(i => i.IsSelected && i.Scan is { Status: ScanItemStatus.Completed })
+        var selected = Items.Where(i => i.IsSelected).ToList();
+        if (selected.Count > 0 && selected.Any(i => i.Scan is null))
+        {
+            // Nothing has been scanned for at least one selected row yet, so any number
+            // would be an incomplete estimate. Showing "0 B" here is what issue #1
+            // reported; use an explicit not-scanned-yet caption instead.
+            SelectedTotalText = UiStringsBridge.Get("Cleaner.SelectedTotalUnscanned");
+            CleanText = UiStringsBridge.Get("Cleaner.CleanButtonUnscanned");
+            return;
+        }
+
+        var total = selected.Where(i => i.Scan is { Status: ScanItemStatus.Completed })
             .Sum(i => i.Scan!.ReclaimableBytes);
         SelectedTotalText = UiStringsBridge.Format("Cleaner.SelectedTotal", UiStringsBridge.Bytes(total));
         CleanText = UiStringsBridge.Format("Cleaner.CleanButton", UiStringsBridge.Bytes(total));
