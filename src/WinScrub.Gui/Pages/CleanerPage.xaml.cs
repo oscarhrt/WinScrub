@@ -38,7 +38,7 @@ public partial class CleanerPage : UserControl, ICleanerDialogs
         viewModel.SelectAllText = UiStringsBridge.Get("Cleaner.SelectAllButton");
         viewModel.ClearText = UiStringsBridge.Get("Cleaner.ClearSelectionButton");
         viewModel.ScanText = UiStringsBridge.Get("Cleaner.ScanButton");
-        viewModel.CleanText = UiStringsBridge.Format("Cleaner.CleanButton", UiStringsBridge.Bytes(0));
+        viewModel.CleanText = UiStringsBridge.Get("Cleaner.CleanButtonUnscanned");
         viewModel.OneClickText = UiStringsBridge.Get("Cleaner.OneClickLabel");
         flow = new CleaningFlow(services, platformFactory, this, viewModel);
         DataContext = viewModel;
@@ -75,7 +75,6 @@ public partial class CleanerPage : UserControl, ICleanerDialogs
         viewModel.SelectAllText = UiStringsBridge.Get("Cleaner.SelectAllButton");
         viewModel.ClearText = UiStringsBridge.Get("Cleaner.ClearSelectionButton");
         viewModel.ScanText = UiStringsBridge.Get("Cleaner.ScanButton");
-        viewModel.CleanText = UiStringsBridge.Format("Cleaner.CleanButton", UiStringsBridge.Bytes(0));
         viewModel.OneClickText = UiStringsBridge.Get("Cleaner.OneClickLabel");
         viewModel.Reset();
     }
