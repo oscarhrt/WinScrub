@@ -73,7 +73,13 @@ public partial class App : System.Windows.Application
         {
             mainWindow = new MainWindow(services, () => new WinScrub.Core.Platform.WindowsPlatform());
             CurrentMainWindow = mainWindow;
+            MainWindow = mainWindow;
             mainWindow.Show();
+
+            // The first-run telemetry dialog is the only window alive during the
+            // prompt, so the app must not shut down when it closes. From here on
+            // the main window is what keeps the application running.
+            ShutdownMode = ShutdownMode.OnMainWindowClose;
 
             if (settings.UpdateCheckEnabled)
             {
