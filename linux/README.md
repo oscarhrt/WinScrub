@@ -6,7 +6,7 @@ this repository, has its own solution file and build settings, and does not modi
 on the Windows solution. The Windows WinScrub (C#/.NET + WPF GUI + CLI) remains the main
 product at the repository root.
 
-- Current version: **0.1.0** (independent SemVer for the Linux CLI)
+- Current version: **0.1.3** (tracks the WinScrub release version)
 - License: MIT (see [LICENSE](LICENSE))
 - Supported targets: `linux-x64` and `linux-arm64` (glibc; musl/Alpine is not a release target)
 
@@ -25,23 +25,24 @@ product at the repository root.
 
 ### Release binary (recommended)
 
-Each release provides self-contained single-file executables (the .NET runtime is bundled;
-no .NET installation is required):
+Linux CLI assets are published in the same GitHub Release as WinScrub for Windows. Each
+release provides self-contained single-file executables (the .NET runtime is bundled; no
+.NET installation is required):
 
 ```
 winscrub-<version>-linux-x64.tar.gz
 winscrub-<version>-linux-x64.tar.gz.sha256
 winscrub-<version>-linux-arm64.tar.gz
 winscrub-<version>-linux-arm64.tar.gz.sha256
-SHA256SUMS
+SHA256SUMS-linux.txt
 ```
 
 Verify and install:
 
 ```bash
-sha256sum -c SHA256SUMS
-tar -xzf winscrub-0.1.0-linux-x64.tar.gz
-sudo install -m 0755 winscrub-0.1.0-linux-x64/winscrub /usr/local/bin/winscrub
+sha256sum -c SHA256SUMS-linux.txt
+tar -xzf winscrub-0.1.3-linux-x64.tar.gz
+sudo install -m 0755 winscrub-0.1.3-linux-x64/winscrub /usr/local/bin/winscrub
 winscrub version
 ```
 
@@ -89,8 +90,9 @@ winscrub scan --items user-cache,browser-cache
 winscrub scan --items developer-caches --path ~/.cache/pip
 ```
 
-Exit codes: `0` success, `1` failure reading the manifest (or an unexpected error),
-`2` invalid arguments.
+Exit codes: `0` success, `1` failure reading the manifest, an item error, or an unexpected
+error, `2` invalid arguments. Root-only items that are unavailable to a normal user are
+reported as `requires-root`; that alone does not change the scan exit code.
 
 ### `clean`
 
@@ -103,7 +105,7 @@ winscrub clean --yes                # clean the default-selected safe items
 winscrub clean --yes --dry-run      # simulate a clean; deletes nothing and writes no history
 winscrub clean --yes --items trash --accept-risky
 winscrub clean --yes --all --accept-risky --dry-run
-winscrub clean --yes --items package-cache --accept-risky --path /var/cache/apt/archives
+winscrub clean --yes --items package-cache --accept-risky
 ```
 
 Confirmation and risk rules:
@@ -126,7 +128,7 @@ Common options for `scan` and `clean`:
 | `--safe` | Select every `safe` item (the default is the default-selected safe items). |
 | `--all` | Select every item, including `caution` and `advanced` items. |
 | `--items <ids>` | Comma-separated item ids (`,`, `;`, `:` separators also work); may be repeated. |
-| `--path <dir>` | Only operate on files inside this directory. It narrows the manifest roots and can never add a new root. |
+| `--path <dir>` | Only operate on files inside this directory. It narrows the manifest roots and can never add a new root. It does not apply to `package-cache` or `journal-vacuum`, and a delete-root policy never removes a directory above the filter. |
 | `--json` | Emit JSON instead of a table. |
 
 ### `list-items`
@@ -188,11 +190,11 @@ handlers.
 | `user-thumbnails` | safe | yes | no | `$XDG_CACHE_HOME/thumbnails` (rebuilt by the file manager). |
 | `browser-cache` | safe | yes | no | Cache / Code Cache / cache2 directories for Chrome, Chromium, Firefox, Brave, Edge, Vivaldi and Opera profiles. Profiles and cookies are never touched. |
 | `trash` | caution | no | no | Empties the freedesktop.org trash (`$XDG_DATA_HOME/Trash`): trashed files and orphaned `.trashinfo` metadata. |
-| `user-logs` | caution | no | no | `*.log`, `*.log.*`, `*.old`, `*.gz` files older than 30 days under `$XDG_STATE_HOME`, never WinScrub's own logs. |
+| `user-logs` | caution | no | no | `*.log` and `*.log.*` (rotated log files) older than 30 days under `$XDG_STATE_HOME`, never WinScrub's own logs. |
 | `system-logs` | advanced | no | **yes** | Same log patterns older than 30 days under `/var/log`. Clearing system logs removes audit history. |
-| `journal-vacuum` | caution | no | **yes** | Runs `journalctl --vacuum-time=30d` to discard journal entries older than 30 days. |
-| `package-cache` | caution | no | **yes** | Downloaded packages older than 7 days in apt (`/var/cache/apt/archives/*.deb`), dnf (`/var/cache/dnf/**/*.rpm`) and pacman (`/var/cache/pacman/pkg/*.pkg.tar*`) caches. Package metadata and installed packages are never touched. |
-| `developer-caches` | caution | no | no | Download/build caches for pip, node-gyp, yarn, pnpm, npm, cargo, Gradle, Maven, Go and NuGet (project sources are never touched). |
+| `journal-vacuum` | advanced | no | **yes** | Runs a fixed-path `journalctl --vacuum-time=30d` to discard journal entries older than 30 days; `PATH` is never consulted. |
+| `package-cache` | caution | no | **yes** | Uses the official package-manager commands (`apt-get clean`, `dnf clean packages`, `pacman -Sc --noconfirm`) for installed managers. Skips when a package-manager transaction is running, requires fixed-path executables, and never touches package metadata or installed packages. |
+| `developer-caches` | advanced | no | no | Download/build caches for pip, node-gyp, yarn, pnpm, npm, cargo, Gradle, Go and NuGet. The Maven local repository (`~/.m2/repository`) is intentionally excluded; project sources are never touched. Hard-linked files are skipped. |
 
 Risk levels:
 
@@ -218,21 +220,29 @@ See [docs/cleanup-items.md](docs/cleanup-items.md) for the full item reference a
   Templates with unknown variables, relative segments, `..`, backslashes or `~` are rejected.
 - **Never `/` or `$HOME` itself.** `/`, `$HOME`, ancestors of `$HOME`, `/proc`, `/sys`,
   `/dev`, and WinScrub's own config/data/state/cache directories can never be cleanup roots.
-- **No symlink following.** Symbolic links are never traversed or cleaned (root paths and
-  path segments are checked with `lstat`), and each candidate's resolved path must stay
-  inside its allowed root. Special files (FIFOs, sockets, devices) and hard-linked files are
-  skipped.
+- **No symlink following.** Symbolic links are never traversed or cleaned, and a cleanup root
+  itself cannot be a symbolic link. An operating-system symlink above the root (for example
+  Fedora's `/home` → `/var/home`) is tolerated by canonicalizing the root and checking that
+  each candidate's resolved path stays inside the canonical root. Special files (FIFOs,
+  sockets, devices) and hard-linked files are skipped.
 - **Per-file validation.** Every file operation re-validates the path against its allowed
   root immediately before acting. A failure on one file is recorded and skipped; it does not
   abort the rest of the clean.
 - **No privilege escalation.** WinScrub never invokes `sudo` or any elevation mechanism.
-- **No shell.** The only external command is `journalctl --vacuum-time=<validated value>`,
-  run without a shell for the journal item.
+- **Root mode is deliberately conservative.** When the effective UID is 0, WinScrub ignores
+  `HOME`, `XDG_*` and `WINSCRUB_*_DIR` for its own paths, uses the root account's home from
+  `/etc/passwd` (normally `/root`), and refuses `WINSCRUB_MANIFEST`. Cleanup roots must be
+  owned by root and not group/world-writable; external commands must be fixed-path,
+  root-owned, and not group/world-writable.
+- **No shell.** The only external commands are a fixed-path `journalctl --vacuum-time=<validated value>`
+  and the allowlisted package-manager cache commands. They run without a shell; the
+  executable is never resolved through `PATH`.
 - **Permanent deletion.** There is no restore point, no UAC, and cleaned files do not go to
   the trash. Use `--dry-run` first if you are unsure.
 
 The manifest can be replaced for testing or advanced use with the `WINSCRUB_MANIFEST`
-environment variable (a file path); all path safety checks still apply.
+environment variable (a file path); all path safety checks still apply. The override is
+rejected with exit code `2` when WinScrub runs as root.
 
 ## Configuration, history and logs (XDG)
 
@@ -243,8 +253,11 @@ environment variable (a file path); all path safety checks still apply.
 | Logs (`winscrub-YYYYMMDD.log`) | `$XDG_STATE_HOME/winscrub/logs/` (`~/.local/state/winscrub/logs/`) | `WINSCRUB_STATE_DIR` |
 
 `XDG_*_HOME` variables are honoured; relative values are ignored. `HOME` must be an
-absolute path. Logs are written at the configured level (`error`, `warning`, `info`,
-`debug`) and pruned after `logRetentionDays`.
+absolute path. In root mode the environment is not trusted for these locations: config,
+data and state are always under the root account's home (`/root/.config/winscrub`,
+`/root/.local/share/winscrub`, `/root/.local/state/winscrub`), and `WINSCRUB_*_DIR` is
+ignored. Logs are written at the configured level (`error`, `warning`, `info`, `debug`)
+and pruned after `logRetentionDays`.
 
 `history.jsonl` is JSON Lines: **one clean run per line**, with the run id, timestamp,
 command, totals, and for each item every file's path, bytes, status and reason. Example
@@ -263,10 +276,10 @@ JSON output uses camelCase keys. `scan --json` reports `timestampUtc`, `isRoot`,
 
 | Code | Meaning |
 | --- | --- |
-| `0` | Success (including previews and dry runs). |
-| `1` | General failure: manifest/validation failure, unexpected error, or some files failed. |
-| `2` | Invalid arguments or selection (including risky items without confirmation when stdin is redirected). |
-| `3` | Administrator/root required: root-only items were skipped because the process is not root. |
+| `0` | Success (including previews and dry runs with no item errors). |
+| `1` | General failure: manifest/validation failure, unexpected error, any item reported an error, or some files failed. |
+| `2` | Invalid arguments or selection (including risky items without confirmation when stdin is redirected, or `WINSCRUB_MANIFEST` as root). |
+| `3` | Administrator/root required: only root-only items were skipped because the process is not root (no item errors or file failures). |
 | `4` | User cancelled at the confirmation prompt. |
 
 ## Testing
@@ -284,23 +297,26 @@ skipped.
 
 CI (`.github/workflows/linux-ci.yml`) builds and tests on Ubuntu and smoke-tests the
 published single-file binary in Ubuntu 22.04/24.04, Debian 12, Fedora and Arch Linux
-containers. Releases (`linux-release.yml`) are built from `linux-v*` tags for linux-x64 and
-linux-arm64, with `.sha256` files and a combined `SHA256SUMS`. Neither workflow requires
-secrets.
+containers. The main `.github/workflows/release.yml` builds the Linux CLI for `linux-x64`
+and `linux-arm64` and attaches its tar.gz archives, `.sha256` files and
+`SHA256SUMS-linux.txt` to the same GitHub Release as the Windows installers and portable
+ZIPs. `.github/workflows/linux-release.yml` is a manual workflow for attaching Linux assets
+to an existing release. Neither workflow requires secrets.
 
 ### Releasing
 
-The release is driven by a tag (the version in the artifacts and in `winscrub version` comes
-from the tag, overriding `Version` in `linux/Directory.Build.props`):
+The Linux CLI shares the WinScrub version number (`0.1.3` in
+`linux/Directory.Build.props`) and is released as part of the normal WinScrub release:
 
-```bash
-git tag linux-v0.1.1
-git push origin linux-v0.1.1
-```
+1. Update the version in the repository build files and changelogs.
+2. Run the main `Release` workflow with `version`/`tag` inputs; it builds Windows and Linux,
+   creates the tag and publishes one release containing both platforms' assets.
+3. For an already-published release that is missing Linux assets, run the
+   `Linux CLI release assets` workflow with the existing `tag` and matching `version`.
 
-The workflow tests the solution, publishes both architectures, packages
-`winscrub-<version>-<rid>.tar.gz` with `README.md` and `LICENSE`, creates a `.sha256` per
-archive plus a combined `SHA256SUMS`, and publishes all of them as a GitHub release.
+Each archive is named `winscrub-<version>-<rid>.tar.gz` (for example
+`winscrub-0.1.3-linux-x64.tar.gz`), contains `winscrub`, `README.md` and `LICENSE`, and has
+a matching `.sha256` file.
 
 ## Project layout
 

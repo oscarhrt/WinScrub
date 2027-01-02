@@ -230,6 +230,62 @@ jobs:
             staging/SHA256SUMS-${{ matrix.arch }}.txt
           retention-days: 30
 
+  build-linux:
+    name: Build Linux CLI (${{ matrix.rid }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [linux-x64, linux-arm64]
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore
+        run: dotnet restore linux/WinScrub.Linux.slnx
+
+      - name: Test
+        run: dotnet test linux/WinScrub.Linux.slnx -c Release --logger "console;verbosity=normal"
+
+      - name: Publish
+        run: |
+          set -euo pipefail
+          version='${{ github.event.inputs.version }}'
+          rid='${{ matrix.rid }}'
+          dotnet publish linux/src/WinScrub.Linux.Cli/WinScrub.Linux.Cli.csproj \
+            -c Release -r "$rid" --self-contained true \
+            -p:PublishSingleFile=true \
+            -p:Version="$version" \
+            -o "dist/$rid"
+
+      - name: Package and checksum
+        run: |
+          set -euo pipefail
+          version='${{ github.event.inputs.version }}'
+          rid='${{ matrix.rid }}'
+          name="winscrub-${version}-${rid}"
+          mkdir -p "dist/package/${name}"
+          install -m 0755 "dist/${rid}/winscrub" "dist/package/${name}/winscrub"
+          cp linux/README.md linux/LICENSE "dist/package/${name}/"
+          tar -C dist/package -czf "dist/${name}.tar.gz" "${name}"
+          (cd dist && sha256sum "${name}.tar.gz" > "${name}.tar.gz.sha256")
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-linux-${{ matrix.rid }}
+          path: |
+            dist/*.tar.gz
+            dist/*.sha256
+          if-no-files-found: error
+          retention-days: 30
+
   sbom:
     name: Generate SBOM
     runs-on: windows-latest
@@ -266,7 +322,7 @@ jobs:
 
   create-release:
     name: Create GitHub Release
-    needs: [build-and-sign, sbom]
+    needs: [build-and-sign, build-linux, sbom]
     runs-on: ubuntu-latest
     if: github.event_name == 'workflow_dispatch'
     permissions:
@@ -284,6 +340,19 @@ jobs:
           path: ./artifacts
           pattern: release-*
           merge-multiple: true
+
+      - name: Combine Linux checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(./artifacts/*.tar.gz.sha256)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No Linux checksum files found." >&2
+            exit 1
+          fi
+          cat "${files[@]}" > ./artifacts/SHA256SUMS-linux.txt
+          cat ./artifacts/SHA256SUMS-linux.txt
 
       - name: Create tag
         run: |
@@ -303,6 +372,8 @@ jobs:
           files: |
             ./artifacts/WinScrub-*-setup.exe
             ./artifacts/WinScrub-*-portable.zip
+            ./artifacts/winscrub-*.tar.gz
+            ./artifacts/winscrub-*.tar.gz.sha256
             ./artifacts/SHA256SUMS-*.txt
             ./artifacts/WinScrub-*-sbom.json
           body: |
@@ -322,9 +393,17 @@ jobs:
 
             Extract and run; settings and data stay beside the executable.
 
+            **Linux CLI (tar.gz, glibc x64 / ARM64):**
+            - `winscrub-${{ github.event.inputs.version }}-linux-x64.tar.gz` — Linux x64
+            - `winscrub-${{ github.event.inputs.version }}-linux-arm64.tar.gz` — Linux ARM64
+
+            Each archive contains the self-contained `winscrub` CLI, `README.md`, and `LICENSE`.
+            Extract it, then run `winscrub version` or install it as described in the Linux README.
+
             ### Verification
 
-            SHA256 checksums are provided in `SHA256SUMS-*.txt` files.
+            SHA256 checksums are provided in `SHA256SUMS-*.txt` files (including
+            `SHA256SUMS-linux.txt` for Linux) and in a `.sha256` file beside each Linux archive.
 
             An SBOM in CycloneDX JSON format is attached as `WinScrub-${{ github.event.inputs.version }}-sbom.json`.
 

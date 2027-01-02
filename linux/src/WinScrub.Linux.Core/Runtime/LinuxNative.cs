@@ -24,10 +24,12 @@ internal static class LinuxNative
 
     public static uint GetEuid() => GetEuidNative();
 
-    public static bool TryLStat(string path, out FileKind kind, out uint linkCount)
+    public static bool TryLStat(string path, out FileKind kind, out uint linkCount, out uint uid, out uint mode)
     {
         kind = FileKind.Unknown;
         linkCount = 1;
+        uid = uint.MaxValue;
+        mode = 0;
         if (!OperatingSystem.IsLinux())
         {
             return false;
@@ -39,18 +41,19 @@ internal static class LinuxNative
             return false;
         }
 
-        uint mode;
         switch (RuntimeInformation.ProcessArchitecture)
         {
             case Architecture.X64:
-                // glibc x86_64: st_dev(8) st_ino(8) st_nlink(8) st_mode(4)
+                // glibc x86_64: st_dev(8) st_ino(8) st_nlink(8) st_mode(4) st_uid(4)
                 mode = BitConverter.ToUInt32(buffer, 24);
+                uid = BitConverter.ToUInt32(buffer, 28);
                 linkCount = (uint)BitConverter.ToUInt64(buffer, 16);
                 break;
             case Architecture.Arm64:
-                // glibc aarch64: st_dev(8) st_ino(8) st_mode(4) st_nlink(4)
+                // glibc aarch64: st_dev(8) st_ino(8) st_mode(4) st_nlink(4) st_uid(4)
                 mode = BitConverter.ToUInt32(buffer, 16);
                 linkCount = BitConverter.ToUInt32(buffer, 20);
+                uid = BitConverter.ToUInt32(buffer, 24);
                 break;
             default:
                 return false;

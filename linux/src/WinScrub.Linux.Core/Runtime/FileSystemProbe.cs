@@ -12,7 +12,12 @@ public enum FileKind
     Unknown,
 }
 
-public readonly record struct FileEntryInfo(bool Exists, FileKind Kind, uint LinkCount)
+public readonly record struct FileEntryInfo(
+    bool Exists,
+    FileKind Kind,
+    uint LinkCount,
+    uint Uid = 0,
+    uint Mode = 0)
 {
     public bool IsRegular => Kind == FileKind.Regular;
 
@@ -21,6 +26,9 @@ public readonly record struct FileEntryInfo(bool Exists, FileKind Kind, uint Lin
     public bool IsSymlink => Kind == FileKind.SymbolicLink;
 
     public bool IsSpecial => Kind is FileKind.Fifo or FileKind.Socket or FileKind.Device or FileKind.Unknown;
+
+    /// <summary>True when the entry is writable by its group or by anyone.</summary>
+    public bool IsGroupOrWorldWritable => (Mode & 0x12) != 0;
 }
 
 /// <summary>Classifies filesystem entries without following symlinks.</summary>
@@ -30,9 +38,9 @@ public static class FileSystemProbe
     {
         if (OperatingSystem.IsLinux())
         {
-            if (LinuxNative.TryLStat(path, out var kind, out var linkCount))
+            if (LinuxNative.TryLStat(path, out var kind, out var linkCount, out var uid, out var mode))
             {
-                return new FileEntryInfo(true, kind, linkCount);
+                return new FileEntryInfo(true, kind, linkCount, uid, mode);
             }
 
             return new FileEntryInfo(false, FileKind.Missing, 0);
@@ -49,15 +57,15 @@ public static class FileSystemProbe
             var attributes = File.GetAttributes(path);
             if ((attributes & FileAttributes.ReparsePoint) != 0)
             {
-                return new FileEntryInfo(true, FileKind.SymbolicLink, 1);
+                return new FileEntryInfo(true, FileKind.SymbolicLink, 1, 0, 0);
             }
 
             if ((attributes & FileAttributes.Directory) != 0)
             {
-                return new FileEntryInfo(true, FileKind.Directory, 1);
+                return new FileEntryInfo(true, FileKind.Directory, 1, 0, 0);
             }
 
-            return new FileEntryInfo(true, FileKind.Regular, 1);
+            return new FileEntryInfo(true, FileKind.Regular, 1, 0, 0);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

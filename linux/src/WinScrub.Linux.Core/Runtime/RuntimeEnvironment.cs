@@ -9,10 +9,23 @@ public interface IRuntimeEnvironment
 {
     string? GetEnvironmentVariable(string name);
     bool IsRoot { get; }
+
+    /// <summary>
+    /// The account home directory used when running as root. In root mode this value is
+    /// trusted instead of HOME/XDG_* environment variables.
+    /// </summary>
+    string? RootHome { get; }
+
     DateTimeOffset Now { get; }
     string OsDescription { get; }
     string Architecture { get; }
     ICommandRunner CommandRunner { get; }
+
+    /// <summary>
+    /// Resolves an allowlisted external program to a fixed absolute path without using
+    /// PATH. Returns null when the program is not available.
+    /// </summary>
+    string? FindExecutable(string name);
 }
 
 /// <summary>Runs external programs without a shell. The CLI never invokes sudo.</summary>
@@ -31,6 +44,34 @@ public sealed class SystemRuntimeEnvironment : IRuntimeEnvironment
 
     public bool IsRoot => OperatingSystem.IsLinux() && LinuxNative.GetEuid() == 0;
 
+    public string? RootHome
+    {
+        get
+        {
+            if (!OperatingSystem.IsLinux())
+            {
+                return null;
+            }
+
+            try
+            {
+                foreach (var line in File.ReadLines("/etc/passwd"))
+                {
+                    var fields = line.Split(':');
+                    if (fields.Length >= 6 && fields[2] == "0" && fields[5].StartsWith('/'))
+                    {
+                        return fields[5];
+                    }
+                }
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+            }
+
+            return "/root";
+        }
+    }
+
     public DateTimeOffset Now => DateTimeOffset.Now;
 
     public string OsDescription => RuntimeInformation.OSDescription;
@@ -38,6 +79,32 @@ public sealed class SystemRuntimeEnvironment : IRuntimeEnvironment
     public string Architecture => RuntimeInformation.ProcessArchitecture.ToString().ToLowerInvariant();
 
     public ICommandRunner CommandRunner { get; } = new ProcessCommandRunner();
+
+    public string? FindExecutable(string name)
+    {
+        var candidates = name switch
+        {
+            "journalctl" => new[]
+            {
+                "/usr/bin/journalctl", "/bin/journalctl", "/usr/sbin/journalctl",
+                "/run/current-system/sw/bin/journalctl",
+            },
+            "apt-get" => new[] { "/usr/bin/apt-get", "/bin/apt-get" },
+            "dnf" => new[] { "/usr/bin/dnf", "/bin/dnf" },
+            "pacman" => new[] { "/usr/bin/pacman", "/bin/pacman" },
+            _ => [],
+        };
+
+        foreach (var candidate in candidates)
+        {
+            if (File.Exists(candidate))
+            {
+                return candidate;
+            }
+        }
+
+        return null;
+    }
 }
 
 public sealed class ProcessCommandRunner : ICommandRunner

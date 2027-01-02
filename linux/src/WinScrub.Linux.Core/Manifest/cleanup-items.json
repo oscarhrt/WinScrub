@@ -94,7 +94,7 @@
         "locations": [
           {
             "path": "$XDG_STATE_HOME",
-            "patterns": ["**/*.log", "**/*.log.*", "**/*.old", "**/*.gz"],
+            "patterns": ["**/*.log", "**/*.log.*"],
             "minAgeDays": 30,
             "excludeChildren": ["winscrub"]
           }
@@ -124,7 +124,7 @@
       "id": "journal-vacuum",
       "titleKey": "Item.journal-vacuum.Title",
       "descriptionKey": "Item.journal-vacuum.Description",
-      "risk": "caution",
+      "risk": "advanced",
       "defaultSelected": false,
       "requiresAdmin": true,
       "handler": "journal",
@@ -140,34 +140,16 @@
       "risk": "caution",
       "defaultSelected": false,
       "requiresAdmin": true,
-      "handler": "files",
+      "handler": "packageManager",
       "parameters": {
-        "locations": [
-          {
-            "path": "/var/cache/apt/archives",
-            "patterns": ["*.deb"],
-            "minAgeDays": 7,
-            "excludeChildren": ["partial", "lock"]
-          },
-          {
-            "path": "/var/cache/dnf",
-            "patterns": ["**/*.rpm"],
-            "minAgeDays": 7,
-            "excludeChildren": ["metadata_lock.pid"]
-          },
-          {
-            "path": "/var/cache/pacman/pkg",
-            "patterns": ["*.pkg.tar*"],
-            "minAgeDays": 7
-          }
-        ]
+        "managers": ["apt", "dnf", "pacman"]
       }
     },
     {
       "id": "developer-caches",
       "titleKey": "Item.developer-caches.Title",
       "descriptionKey": "Item.developer-caches.Description",
-      "risk": "caution",
+      "risk": "advanced",
       "defaultSelected": false,
       "requiresAdmin": false,
       "handler": "files",
@@ -184,7 +166,6 @@
           { "path": "$HOME/.cargo/registry/cache", "deleteRoot": true },
           { "path": "$HOME/.gradle/caches", "deleteRoot": true },
           { "path": "$HOME/.gradle/daemon", "deleteRoot": true },
-          { "path": "$HOME/.m2/repository", "deleteRoot": true },
           { "path": "$HOME/go/pkg/mod/cache/download", "deleteRoot": true },
           { "path": "$HOME/.nuget/packages", "deleteRoot": true }
         ]

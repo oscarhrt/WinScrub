@@ -48,6 +48,8 @@ public sealed class CleanupParameters
     public string? Action { get; init; }
 
     public string? Value { get; init; }
+
+    public IReadOnlyList<string> Managers { get; init; } = [];
 }
 
 public sealed record CleanupItem(
@@ -72,6 +74,7 @@ public static class HandlerKinds
     public const string Files = "files";
     public const string Trash = "trash";
     public const string Journal = "journal";
+    public const string PackageManager = "packageManager";
 
-    public static readonly IReadOnlyList<string> All = [Files, Trash, Journal];
+    public static readonly IReadOnlyList<string> All = [Files, Trash, Journal, PackageManager];
 }

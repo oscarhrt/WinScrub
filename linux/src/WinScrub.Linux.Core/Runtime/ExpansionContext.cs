@@ -10,7 +10,8 @@ public sealed class ExpansionContext
         string xdgConfigHome,
         string xdgDataHome,
         string xdgStateHome,
-        string? xdgRuntimeDir)
+        string? xdgRuntimeDir,
+        bool isRoot)
     {
         AppPaths = appPaths;
         Home = home;
@@ -19,9 +20,12 @@ public sealed class ExpansionContext
         XdgDataHome = xdgDataHome;
         XdgStateHome = xdgStateHome;
         XdgRuntimeDir = xdgRuntimeDir;
+        IsRoot = isRoot;
     }
 
     public AppPaths AppPaths { get; }
+
+    public bool IsRoot { get; }
 
     public string Home { get; }
 
@@ -39,6 +43,20 @@ public sealed class ExpansionContext
     {
         var paths = AppPaths.Resolve(env);
         var home = paths.Home;
+        if (env.IsRoot)
+        {
+            // Root mode ignores XDG_* and WINSCRUB_*_DIR; only the account home is trusted.
+            return new ExpansionContext(
+                paths,
+                home,
+                AppPaths.Canonicalize(Path.Combine(home, ".cache")),
+                AppPaths.Canonicalize(Path.Combine(home, ".config")),
+                AppPaths.Canonicalize(Path.Combine(home, ".local", "share")),
+                AppPaths.Canonicalize(Path.Combine(home, ".local", "state")),
+                null,
+                true);
+        }
+
         return new ExpansionContext(
             paths,
             home,
@@ -46,7 +64,8 @@ public sealed class ExpansionContext
             AppPaths.Absolute(env, "XDG_CONFIG_HOME") ?? Path.Combine(home, ".config"),
             AppPaths.Absolute(env, "XDG_DATA_HOME") ?? Path.Combine(home, ".local", "share"),
             AppPaths.Absolute(env, "XDG_STATE_HOME") ?? Path.Combine(home, ".local", "state"),
-            AppPaths.Absolute(env, "XDG_RUNTIME_DIR"));
+            AppPaths.Absolute(env, "XDG_RUNTIME_DIR"),
+            false);
     }
 
     public string GetVariable(string name)

@@ -346,6 +346,7 @@ public class EngineTests
         var file = workspace.WriteFile("home/testroot/a.tmp", "1");
         var (engine, environment) = CreateEngine(workspace);
         environment.IsRoot = true;
+        environment.RootHome = workspace.Home;
 
         var result = engine.Clean(manifest, [manifest.Items[0]], null, dryRun: false);
 
@@ -452,7 +453,7 @@ public class EngineTests
         var result = engine.Clean(manifest, [manifest.Items[0]], null, dryRun: false);
 
         var call = Assert.Single(runner.Calls);
-        Assert.Equal("journalctl", call.FileName);
+        Assert.Equal("/usr/bin/journalctl", call.FileName);
         Assert.Equal(new[] { "--vacuum-time=30d" }, call.Arguments);
         Assert.Equal(ItemStatuses.Ok, result.Items[0].Status);
         Assert.Equal("journal vacuum completed", result.Items[0].Note);
@@ -541,6 +542,97 @@ public class EngineTests
         Assert.False(File.Exists(regular));
         Assert.Equal(FileKind.Fifo, FileSystemProbe.Probe(fifo).Kind);
         Assert.Contains("special file", result.Items[0].Note, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Scan_of_requires_root_item_skips_scanning_when_not_root()
+    {
+        using var workspace = new TempWorkspace();
+        var environment = workspace.CreateEnvironment();
+        environment.IsRoot = false;
+        var file = workspace.WriteFile("home/testroot/a.tmp", "1");
+        var manifest = TestManifests.Load(TestManifests.FilesItem(
+            """{ "path": "$HOME/testroot" }""", risk: "caution", defaultSelected: false, requiresAdmin: true));
+        var context = ExpansionContext.Create(environment);
+        var engine = new CleanupEngine(context, environment);
+
+        var result = engine.Scan(manifest, [manifest.Items[0]], null);
+
+        Assert.Equal(ItemStatuses.RequiresRoot, result.Items[0].Status);
+        Assert.Equal(0, result.TotalReclaimableBytes);
+        Assert.Equal(0, result.TotalFileCount);
+        Assert.True(File.Exists(file));
+    }
+
+    [Fact]
+    public void Path_filter_does_not_delete_a_delete_root_above_the_filter()
+    {
+        using var workspace = new TempWorkspace();
+        var manifest = TestManifests.Load(TestManifests.FilesItem(
+            """{ "path": "$HOME/testroot", "deleteRoot": true }"""));
+        var inside = workspace.WriteFile("home/testroot/sub/a.tmp", "1");
+        var outside = workspace.WriteFile("home/testroot/b.tmp", "1");
+        var (engine, _) = CreateEngine(workspace);
+
+        var result = engine.Clean(manifest, [manifest.Items[0]], workspace.PathOf("home/testroot/sub"), dryRun: false);
+
+        Assert.False(File.Exists(inside));
+        Assert.True(File.Exists(outside));
+        Assert.True(Directory.Exists(workspace.PathOf("home/testroot")));
+        Assert.Equal(1, result.TotalFilesCleaned);
+    }
+
+    [Fact]
+    public void Journal_item_reports_error_when_journalctl_is_not_at_a_fixed_path()
+    {
+        using var workspace = new TempWorkspace();
+        var environment = workspace.CreateEnvironment();
+        environment.ExecutableFinder = _ => null;
+        var manifest = TestManifests.Load(TestManifests.JournalItem());
+        var context = ExpansionContext.Create(environment);
+        var engine = new CleanupEngine(context, environment);
+
+        var result = engine.Clean(manifest, [manifest.Items[0]], null, dryRun: false);
+
+        Assert.Equal(ItemStatuses.Error, result.Items[0].Status);
+        Assert.Contains("journalctl is not available at a fixed system path", result.Items[0].Note, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Package_manager_dry_run_uses_the_fixed_official_command()
+    {
+        using var workspace = new TempWorkspace();
+        var environment = workspace.CreateEnvironment();
+        environment.IsRoot = true;
+        environment.RootHome = workspace.Home;
+        environment.ExecutableFinder = name => name == "apt-get" ? "/usr/bin/apt-get" : null;
+        var manifest = TestManifests.Load(TestManifests.PackageManagerItem("""["apt"]"""));
+        var context = ExpansionContext.Create(environment);
+        var engine = new CleanupEngine(context, environment);
+
+        var result = engine.Clean(manifest, [manifest.Items[0]], null, dryRun: true);
+
+        Assert.Equal(ItemStatuses.Ok, result.Items[0].Status);
+        Assert.Contains("dry run: would run /usr/bin/apt-get clean", result.Items[0].Note, StringComparison.Ordinal);
+        Assert.Empty(((RecordingCommandRunner)environment.CommandRunner).Calls);
+    }
+
+    [Fact]
+    public void Package_manager_without_an_executable_reports_an_error()
+    {
+        using var workspace = new TempWorkspace();
+        var environment = workspace.CreateEnvironment();
+        environment.IsRoot = true;
+        environment.RootHome = workspace.Home;
+        environment.ExecutableFinder = _ => null;
+        var manifest = TestManifests.Load(TestManifests.PackageManagerItem("""["apt"]"""));
+        var context = ExpansionContext.Create(environment);
+        var engine = new CleanupEngine(context, environment);
+
+        var result = engine.Clean(manifest, [manifest.Items[0]], null, dryRun: true);
+
+        Assert.Equal(ItemStatuses.Error, result.Items[0].Status);
+        Assert.Contains("no supported package manager is available", result.Items[0].Note, StringComparison.Ordinal);
     }
 
     [Fact]

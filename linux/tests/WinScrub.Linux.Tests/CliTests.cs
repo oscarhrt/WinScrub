@@ -579,23 +579,59 @@ public class CliTests
     }
 
     [Fact]
-    public void Requires_root_item_is_cleaned_when_running_as_root()
+    public void Root_mode_cleans_safe_items_in_the_root_home()
     {
         using var workspace = new TempWorkspace();
         var environment = workspace.CreateEnvironment();
         environment.IsRoot = true;
-        var file = workspace.WriteFile("home/testroot/a.tmp", "1");
-        var manifest = TestManifests.FilesItem(
-            """{ "path": "$HOME/testroot" }""", id: "root-item", risk: "caution", defaultSelected: false, requiresAdmin: true);
+        environment.RootHome = workspace.Home;
+        var file = workspace.WriteFile("home/.cache/root-cache.tmp", "1");
 
-        var (exitCode, _, _) = Run(
+        var (exitCode, _, error) = RunDefault(
             workspace,
             environment,
-            ["clean", "--yes", "--items", "root-item", "--accept-risky"],
-            manifestJson: manifest);
+            "clean", "--yes", "--items", "user-cache");
 
         Assert.Equal(ExitCodes.Success, exitCode);
+        Assert.Equal(string.Empty, error);
         Assert.False(File.Exists(file));
+    }
+
+    [Fact]
+    public void Root_mode_rejects_the_manifest_override()
+    {
+        using var workspace = new TempWorkspace();
+        var environment = workspace.CreateEnvironment();
+        environment.IsRoot = true;
+        environment.RootHome = workspace.Home;
+        var manifest = TestManifests.FilesItem("""{ "path": "$HOME/testroot" }""");
+
+        var (exitCode, _, error) = Run(
+            workspace,
+            environment,
+            ["list-items"],
+            manifestJson: manifest);
+
+        Assert.Equal(ExitCodes.InvalidArguments, exitCode);
+        Assert.Contains("WINSCRUB_MANIFEST is not allowed when running as root", error, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Missing_journalctl_returns_exit_code_1()
+    {
+        using var workspace = new TempWorkspace();
+        var environment = workspace.CreateEnvironment();
+        environment.ExecutableFinder = _ => null;
+        var manifest = TestManifests.JournalItem();
+
+        var (exitCode, output, _) = Run(
+            workspace,
+            environment,
+            ["clean", "--yes", "--items", "journal-vacuum", "--accept-risky"],
+            manifestJson: manifest);
+
+        Assert.Equal(ExitCodes.GeneralFailure, exitCode);
+        Assert.Contains("journalctl is not available at a fixed system path", output, StringComparison.Ordinal);
     }
 
     [Fact]

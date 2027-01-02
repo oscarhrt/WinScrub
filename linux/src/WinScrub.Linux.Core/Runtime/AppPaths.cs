@@ -31,24 +31,39 @@ public sealed class AppPaths
 
     public static AppPaths Resolve(IRuntimeEnvironment env)
     {
+        if (env.IsRoot)
+        {
+            // Root mode never trusts HOME, XDG_* or WINSCRUB_*_DIR. The account home is read
+            // from the password database (RootHome), and all WinScrub state is fixed under it.
+            var rootHome = env.RootHome;
+            if (string.IsNullOrWhiteSpace(rootHome) || !Path.IsPathRooted(rootHome))
+            {
+                rootHome = "/root";
+            }
+
+            var canonicalRootHome = Canonicalize(rootHome);
+            return new AppPaths(
+                Trim(canonicalRootHome),
+                Trim(Path.Combine(canonicalRootHome, ".config", "winscrub")),
+                Trim(Path.Combine(canonicalRootHome, ".local", "share", "winscrub")),
+                Trim(Path.Combine(canonicalRootHome, ".local", "state", "winscrub")));
+        }
+
         var home = Absolute(env, "HOME")
             ?? throw new InvalidOperationException("HOME is not set to an absolute path.");
 
-        var configBase = Absolute(env, "WINSCRUB_CONFIG_DIR")
-            ?? Absolute(env, "XDG_CONFIG_HOME")
-            ?? Path.Combine(home, ".config");
-        var dataBase = Absolute(env, "WINSCRUB_DATA_DIR")
-            ?? Absolute(env, "XDG_DATA_HOME")
-            ?? Path.Combine(home, ".local", "share");
-        var stateBase = Absolute(env, "WINSCRUB_STATE_DIR")
-            ?? Absolute(env, "XDG_STATE_HOME")
-            ?? Path.Combine(home, ".local", "state");
+        var configOverride = Absolute(env, "WINSCRUB_CONFIG_DIR");
+        var dataOverride = Absolute(env, "WINSCRUB_DATA_DIR");
+        var stateOverride = Absolute(env, "WINSCRUB_STATE_DIR");
+        var configBase = Absolute(env, "XDG_CONFIG_HOME") ?? Path.Combine(home, ".config");
+        var dataBase = Absolute(env, "XDG_DATA_HOME") ?? Path.Combine(home, ".local", "share");
+        var stateBase = Absolute(env, "XDG_STATE_HOME") ?? Path.Combine(home, ".local", "state");
 
-        var configDirectory = Absolute(env, "WINSCRUB_CONFIG_DIR") ?? Path.Combine(configBase, "winscrub");
-        var dataDirectory = Absolute(env, "WINSCRUB_DATA_DIR") ?? Path.Combine(dataBase, "winscrub");
-        var stateDirectory = Absolute(env, "WINSCRUB_STATE_DIR") ?? Path.Combine(stateBase, "winscrub");
+        var configDirectory = configOverride ?? Path.Combine(configBase, "winscrub");
+        var dataDirectory = dataOverride ?? Path.Combine(dataBase, "winscrub");
+        var stateDirectory = stateOverride ?? Path.Combine(stateBase, "winscrub");
 
-        return new AppPaths(home, Trim(configDirectory), Trim(dataDirectory), Trim(stateDirectory));
+        return new AppPaths(Trim(home), Trim(configDirectory), Trim(dataDirectory), Trim(stateDirectory));
     }
 
     internal static string? Absolute(IRuntimeEnvironment env, string name)
@@ -59,7 +74,23 @@ public sealed class AppPaths
             return null;
         }
 
-        return Trim(Path.GetFullPath(value));
+        return Canonicalize(value);
+    }
+
+    /// <summary>
+    /// Resolves symlinked base directories (for example /home -> /var/home) once, at the
+    /// boundary. PathGuard then validates roots and candidates against these canonical bases.
+    /// </summary>
+    internal static string Canonicalize(string path)
+    {
+        var normalized = Trim(Path.GetFullPath(path));
+        if (!OperatingSystem.IsLinux())
+        {
+            return normalized;
+        }
+
+        var resolved = LinuxNative.TryRealPath(normalized);
+        return resolved is null ? normalized : Trim(resolved);
     }
 
     internal static string Trim(string path) => Path.TrimEndingDirectorySeparator(path);

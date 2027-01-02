@@ -100,10 +100,15 @@ explicitly asked for permanent deletion semantics).
 the whitelist `$HOME`, `$XDG_CACHE_HOME`, `$XDG_CONFIG_HOME`, `$XDG_DATA_HOME`,
 `$XDG_STATE_HOME`, `$XDG_RUNTIME_DIR`. The following are rejected as roots, filters or
 candidates: `/`, `$HOME` itself, ancestors of `$HOME`, `/proc`, `/sys`, `/dev`, WinScrub's
-own config/data/state/cache directories, symlinked roots/segments, `..`/relative templates,
-and anything outside the allowed root after real-path resolution. Symlinks are never
-followed; special files and hard-linked files are skipped. Every file operation re-validates
-its path. `--path` narrows the manifest roots and cannot add a root.
+own config/data/state/cache directories, symlinks at the cleanup root or below it,
+`..`/relative templates, and anything outside the allowed root after real-path resolution.
+A symlinked operating-system base above the root (e.g. `/home` → `/var/home`) is tolerated
+by canonicalizing the root and comparing canonical paths; the root itself and every segment
+below it are still checked. Symlinks are never followed; special files and hard-linked files
+are skipped. In root mode (euid 0), cleanup roots must be owned by root and not
+group/world-writable. Every file operation re-validates its path. `--path` narrows the
+manifest roots and cannot add a root; a delete-root policy never removes an ancestor of the
+filter.
 
 **Why:** a cleanup tool is only as safe as its path checks. Validating at load time (template
 grammar), at root resolution, before every delete, and again through the real path closes
@@ -111,7 +116,8 @@ the common escape routes (symlinked cache directories, `..`, mount tricks) witho
 the manifest. Skipping hard links avoids deleting a second name for data that may be linked
 from outside the cleanup root. **Rejected:** a user-configurable extra-roots list (would
 reintroduce the "clean arbitrary path" risk); trusting `realpath` alone (does not cover
-symlinks at the leaf and special files).
+symlinks at the leaf and special files); rejecting a root because an OS-managed base
+directory is symlinked (breaks Fedora Silverblue-style systems).
 
 ## D-008 — XDG layout with whole-directory overrides
 
@@ -120,6 +126,9 @@ symlinks at the leaf and special files).
 be absolute; relative `XDG_*_HOME` values are ignored. `WINSCRUB_CONFIG_DIR`,
 `WINSCRUB_DATA_DIR`, `WINSCRUB_STATE_DIR` replace the entire `winscrub` directory (not just
 the XDG base), and `WINSCRUB_MANIFEST` replaces the manifest. All are documented in `--help`.
+When running as root (effective UID 0), `HOME`, `XDG_*`, and `WINSCRUB_*_DIR` are ignored for
+WinScrub's own locations; the root account's passwd home is used instead, and
+`WINSCRUB_MANIFEST` is rejected.
 
 **Why:** XDG Base Directory is the standard on Linux and plays well with backups and
 containers. The `WINSCRUB_*` overrides are required for predictable tests and make it easy to
@@ -129,9 +138,11 @@ them, and relative paths make safety checks ambiguous).
 
 ## D-009 — Exit codes
 
-**Decision:** `0` success, `1` general failure (manifest errors, unexpected errors, some
-files failed), `2` invalid arguments/selection/path, `3` administrator/root required
-(root-only items were skipped, no other failure), `4` user cancelled at the prompt.
+**Decision:** `0` success, `1` general failure (manifest errors, unexpected errors, any item
+reporting an `error` status, or some files failed), `2` invalid arguments/selection/path
+(including using `WINSCRUB_MANIFEST` as root), `3` administrator/root required (root-only
+items were skipped, with no item errors or file failures), `4` user cancelled at the prompt.
+An item error takes precedence over `requires-root`.
 
 **Why:** scripts need to distinguish "nothing was wrong" from "you need root" and from "you
 aborted". The set is small and stable, documented in the README, `--help`, and
@@ -171,9 +182,11 @@ temp directory and point `HOME`/`XDG_*` at them; they never touch real `/etc`, `
 user data. Operations are validated through `Program.Run` + a fake `CliHost`, the engine
 through `FakeEnvironment`/`RecordingCommandRunner`. Platform-limited cases (symlinks, FIFOs)
 are skipped when the host cannot create them. CI runs on `ubuntu-latest` and smoke-tests the
-published binary in Ubuntu 22.04/24.04, Debian 12, Fedora and Arch containers. The release
-workflow builds from `linux-v*` tags for `linux-x64` and `linux-arm64`, emits
-`winscrub-<version>-<rid>.tar.gz`, its `.sha256`, and a combined `SHA256SUMS`.
+published binary in Ubuntu 22.04/24.04, Debian 12, Fedora and Arch containers. The main
+release workflow builds Linux `linux-x64` and `linux-arm64` assets in the same GitHub Release
+as the Windows builds and emits `winscrub-<version>-<rid>.tar.gz`, its `.sha256`, and a
+combined `SHA256SUMS-linux.txt`. The manual `linux-release.yml` workflow attaches the same
+assets to an existing release.
 
 **Why:** the developer machine is Windows and the CI runner must not be trusted with real
 system state; temp trees plus injected environment/clock make every failure reproducible.
@@ -185,22 +198,26 @@ have to build).
 ## D-013 — `WINSCRUB_MANIFEST` does not relax safety
 
 **Decision:** the manifest path override exists for tests and advanced users, but the
-`PathGuard`/`PathTemplate` rules apply identically to it.
+`PathGuard`/`PathTemplate` rules apply identically to it. When running as root, the override
+is refused entirely, because root mode does not trust environment-provided paths.
 
 **Why:** it makes custom-item testing possible without weakening the shipped safety model.
-A manifest is data, not a permission grant.
+A manifest is data, not a permission grant; an environment variable is not trusted for
+root's cleanup policy.
 
 ## D-014 — Versioning and changelog
 
-**Decision:** the Linux CLI has its own SemVer starting at 0.1.0, tags `linux-v*`, a
-project-local `CHANGELOG.md` (Keep a Changelog), and an `Unreleased` entry in the repository
-changelog pointing to the Linux CLI. The `Version` property in `linux/Directory.Build.props`
-is the single source of truth; the release workflow overrides it with the tag version so the
-binary's `winscrub version` matches the tag.
+**Decision:** the Linux CLI shares the WinScrub release version (starting with the 0.1.3
+release) and is published in the same GitHub Release as Windows. `linux/Directory.Build.props`
+holds the version; the main release workflow passes the requested version to the build, and
+the manual attach workflow verifies that the tag `v<version>` matches it. There are no
+`linux-v*` tags/releases. `linux/CHANGELOG.md` remains project-local (Keep a Changelog) and
+the repository changelog also records the Linux changes.
 
-**Why:** the Windows product is at 0.1.2; Linux items ship independently. The tag override
-keeps `CoreInfo.Version` (read from the informational version) consistent with artifact
-names. **Rejected:** sharing the Windows version number (the feature sets differ).
+**Why:** the user asked for Linux to be part of the 0.1.3 release and for future releases
+to work the same way; a single version and release keeps artifact names, tags, and release
+notes aligned. **Rejected:** a separate Linux SemVer line with `linux-v*` tags (the original
+0.1.0 choice; superseded to keep releases unified).
 
 ## D-015 — Hard links are skipped
 

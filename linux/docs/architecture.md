@@ -110,7 +110,8 @@ Location fields (`parameters.locations[]`):
 `parameters` for `trash` has `directories` (array of literal or variable-rooted paths; each is
 the freedesktop `Trash` directory with `files/` and `info/`) and optional `minAgeDays`.
 `parameters` for `journal` has `action` (only `vacuumTime`) and `value` (must match
-`^[0-9]+(?:d|w|M|y|s)$`, e.g. `30d`).
+`^[0-9]+(?:d|w|M|y|s)$`, e.g. `30d`). `parameters` for `packageManager` has `managers`
+(a subset of `apt`, `dnf`, `pacman`).
 
 Path templates are validated by `PathTemplate.Validate`:
 
@@ -124,7 +125,9 @@ Path templates are validated by `PathTemplate.Validate`:
   `PathGuard.ValidateRoot`).
 
 `WINSCRUB_MANIFEST=<file>` loads a different manifest file for testing or advanced use. It
-does not relax any safety checks; tests use it to exercise custom item definitions.
+does not relax any safety checks; tests use it to exercise custom item definitions. It is
+rejected with exit code 2 when the process runs as root (`AppPaths`/`Program`); root mode
+never trusts manifest selection from the environment.
 
 ## Handlers
 
@@ -160,10 +163,31 @@ symlinks and keeps the same per-file validation, dry-run and skip semantics as `
 
 ### `journal`
 
-Only one operation is supported: `journalctl --vacuum-time=<value>` (`value` validated by the
-loader, e.g. `30d`). The command is run via `ICommandRunner` without a shell. A dry run
-reports what would run and does not invoke `journalctl`. Requires root; without root it is
-skipped (`requires-root`). `--path` does not apply and yields a note.
+Only one operation is supported: `<journalctl> --vacuum-time=<value>` (`value` validated by
+the loader, e.g. `30d`). `journalctl` is resolved only from fixed system paths (never
+`PATH`; for example `/usr/bin/journalctl`, `/bin/journalctl`, `/usr/sbin/journalctl`). Run as
+real root, the executable must be a regular root-owned file that is not group/world-writable.
+The command is run via `ICommandRunner` without a shell. A dry run reports what would run
+and does not invoke `journalctl`. Requires root; without root it is skipped (`requires-root`).
+A missing, unsafe, or failed `journalctl` makes the item report an error (exit code 1).
+`--path` does not apply and yields a note.
+
+### `packageManager`
+
+Runs the package manager's own cache command instead of deleting cache files directly:
+
+| Manager | Command |
+| --- | --- |
+| apt | `apt-get clean` |
+| dnf | `dnf clean packages` |
+| pacman | `pacman -Sc --noconfirm` |
+
+Executables are resolved only from fixed system paths. In root mode they must be regular,
+root-owned, and not group/world-writable. On Linux, if a package-manager process is running
+(checked by scanning `/proc/*/comm` for `apt`, `apt-get`, `aptitude`, `dpkg`, `dnf`, `yum`,
+`rpm`, `pacman`, `unattended-upgr`), the item is skipped with a note. A missing manager is
+skipped; if no configured manager is available the item reports an error. `--path` does not
+apply. A dry run reports the resolved executable and arguments without running them.
 
 ## Safety enforcement
 
@@ -173,23 +197,35 @@ skipped (`requires-root`). `--path` does not apply and yields a note.
   that is a symbolic link is also dropped, so a template can never traverse a link.
 - **Root validation** (`PathGuard.ValidateRoot`): rejects `/`, `$HOME`, ancestors of `$HOME`,
   anything under `/proc`, `/sys`, `/dev`, and WinScrub's own config/data/state/cache
-  directories. The root must exist as a real directory (no symlink at the root path), and on
-  Linux its `realpath` must equal the normalized path (no symlinked ancestor).
+  directories. The root must exist as a real directory (the root path itself must not be a
+  symbolic link). On Linux the existing root is canonicalized with `realpath`, so a
+  symlinked operating-system base such as `/home` → `/var/home` works while every segment
+  below the root is still checked. In root mode (euid 0) the root must be owned by root and
+  not group/world-writable.
 - **Candidate validation** (`PathGuard.TryValidateCandidate`): the normalized candidate must
-  be inside the allowed root; each path component is checked with `lstat` for symlinks (and
-  must exist for intermediate components); on Linux the final `realpath` must stay inside the
-  root. Re-validation happens immediately before every file operation.
+  be inside the allowed root; each path component below the root is checked with `lstat` for
+  symlinks (and must exist for intermediate components); on Linux the candidate's
+  `realpath` must stay inside the canonical root. Re-validation happens immediately before
+  every file operation.
 - **`--path` filter** (`PathGuard.ValidateFilter`): must exist, not be a symlink, and not be
-  `/`, `$HOME`, an ancestor of `$HOME`, a protected path, or a symlinked path. The filter only
-  narrows the manifest roots; it can never introduce a root.
+  `/`, `$HOME`, an ancestor of `$HOME`, a protected path. It is canonicalized like a root.
+  The filter only narrows the manifest roots; it can never introduce a root. A delete-root
+  policy only removes a directory when the filter is absent or inside (or equal to) that
+  root, never an ancestor of the filter.
+- **Root-mode environment**: `AppPaths`/`ExpansionContext` ignore `HOME`, `XDG_*` and
+  `WINSCRUB_*_DIR` when the effective UID is 0, use the root account's passwd home (normally
+  `/root`), and place WinScrub storage under that home. External executables must resolve
+  from fixed paths, be root-owned, and not group/world-writable.
 - **No special files / hard links**: `FileSystemProbe.Probe` returns the kind and link count
   from `lstat` (P/Invoke on Linux, with a portable fallback on non-Linux dev hosts), and the
   engine skips anything that is not a regular file.
 - **Per-file failure isolation**: collection/delete errors are recorded in the result
   (`failed`) with the reason; the remaining files and items continue. A single failure does
-  not abort the run. Exit code 1 is returned when any file failed.
-- **No elevation / no shell**: the CLI never invokes `sudo`; the only external process is
-  `journalctl` with validated arguments.
+  not abort the run. Exit code 1 is returned when any item reported an `error` status or any
+  file failed.
+- **No elevation / no shell**: the CLI never invokes `sudo`; the only external processes are
+  a fixed-path `journalctl` with validated arguments and the allowlisted package-manager
+  cache commands, all run without a shell.
 
 ## JSON contracts
 
@@ -232,21 +268,25 @@ Status values: item `status` is `ok`, `requires-root` or `error`; file `status` 
 
 | Code | Name | When |
 | --- | --- | --- |
-| 0 | `Success` | Command completed; previews and dry runs are success. |
-| 1 | `GeneralFailure` | Manifest validation error, unexpected error, or some files failed. |
-| 2 | `InvalidArguments` | Bad options, unknown item, conflicting flags, unsafe path, or risky items without confirmation when stdin is redirected. |
-| 3 | `AdministratorRequired` | A clean skipped root-only items and no files failed. |
+| 0 | `Success` | Command completed; previews and dry runs with no item errors are success. |
+| 1 | `GeneralFailure` | Manifest validation error, unexpected error, any item reported an `error` status, or some files failed. |
+| 2 | `InvalidArguments` | Bad options, unknown item, conflicting flags, unsafe path, risky items without confirmation when stdin is redirected, or `WINSCRUB_MANIFEST` used as root. |
+| 3 | `AdministratorRequired` | A clean skipped root-only items, with no item errors and no files failed. |
 | 4 | `UserCancelled` | The user did not type `yes` at the confirmation prompt. |
 
-`clean` returns 3 only when `requiresAdmin` items were skipped (`requires-root`) and
-`TotalFilesFailed == 0`; if some files failed, exit 1 takes precedence. Root-only items are
-treated as skipped, not cleaned, and the run still records history.
+`clean` returns 1 when any item has `status: error` or any file failed; that takes precedence
+over `requires-root`. It returns 3 only when at least one root-only item was skipped
+(`requires-root`) and there were no item errors or file failures. Root-only items are
+treated as skipped, not cleaned, and the run still records history. `scan` also returns 1
+when any item reports `error`; root-only items shown as `requires-root` do not by themselves
+make a scan fail.
 
 ## Testability
 
-- `IRuntimeEnvironment` abstracts environment variables, root status, the clock, OS/arch
-  and the command runner. `FakeEnvironment` and `RecordingCommandRunner` in the tests let
-  the engine be exercised without touching the host.
+- `IRuntimeEnvironment` abstracts environment variables, root status, the root account
+  home, the clock, OS/arch, fixed-path executable lookup and the command runner.
+  `FakeEnvironment` and `RecordingCommandRunner` in the tests let the engine be exercised
+  without touching the host.
 - `CliHost.ForTest(output, error, input, environment)` drives `Program.Run` in-process with
   string writers/readers; tests assert stdout, stderr and exit codes for every command and
   error path.
@@ -264,12 +304,17 @@ treated as skipped, not cleaned, and the run still records history.
   `debian:12`, `fedora:41` and `archlinux:latest` containers (running `version`,
   `list-items --json`, `scan --json` and `clean --dry-run --json` against a throwaway
   `HOME`).
-- `.github/workflows/linux-release.yml`: triggered by `linux-v*` tags; builds and tests,
-  publishes `linux-x64` and `linux-arm64` single-file binaries (the version is taken from the
-  tag and passed as `-p:Version=`), packages each as
-  `winscrub-<version>-<rid>.tar.gz` with a `.sha256` file, combines both checksums into
-  `SHA256SUMS`, and attaches them to the GitHub release. No secrets are required (the
-  workflow uses the automatic `GITHUB_TOKEN` with `contents: write`).
+- `.github/workflows/release.yml` (main release): builds the Windows installers/ZIPs and the
+  Linux CLI `linux-x64`/`linux-arm64` single-file binaries, packages Linux as
+  `winscrub-<version>-<rid>.tar.gz` with a `.sha256` file and combined
+  `SHA256SUMS-linux.txt`, and publishes all assets in one GitHub Release. The Linux version
+  is `linux/Directory.Build.props` and matches the release version.
+- `.github/workflows/linux-release.yml`: manual `workflow_dispatch` workflow
+  (`tag`/`version`) that validates the tag equals `v<version>` and matches
+  `linux/Directory.Build.props`, builds and tests the same Linux artifacts, and uploads them
+  with `gh release upload --clobber` to an existing release. It does not create or replace a
+  release. No secrets are required (the workflow uses the automatic `GITHUB_TOKEN` with
+  `contents: write`).
 
 ## Link to the Windows product
 

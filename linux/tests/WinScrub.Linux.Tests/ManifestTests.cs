@@ -51,6 +51,23 @@ public class ManifestTests
     }
 
     [Fact]
+    public void Default_manifest_uses_conservative_risks_and_log_patterns()
+    {
+        var manifest = ManifestLoader.LoadDefault();
+        var journal = manifest.Items.Single(item => item.Id == "journal-vacuum");
+        var developers = manifest.Items.Single(item => item.Id == "developer-caches");
+        var packageCache = manifest.Items.Single(item => item.Id == "package-cache");
+        var userLogs = manifest.Items.Single(item => item.Id == "user-logs");
+
+        Assert.Equal(RiskLevel.Advanced, journal.Risk);
+        Assert.Equal(RiskLevel.Advanced, developers.Risk);
+        Assert.Equal("packageManager", packageCache.Handler);
+        Assert.DoesNotContain(developers.Parameters.Locations, location => location.Path.Contains(".m2/repository", StringComparison.Ordinal));
+        Assert.DoesNotContain(userLogs.Parameters.Locations.SelectMany(location => location.Patterns),
+            pattern => pattern is "**/*.old" or "**/*.gz");
+    }
+
+    [Fact]
     public void Every_path_template_is_valid_and_never_the_filesystem_root_or_home()
     {
         var manifest = ManifestLoader.LoadDefault();

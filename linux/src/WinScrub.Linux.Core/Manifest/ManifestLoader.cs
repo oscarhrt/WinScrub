@@ -33,6 +33,9 @@ public static class ManifestLoader
     private static readonly HashSet<string> FilesParameterProperties = new(StringComparer.Ordinal) { "locations" };
     private static readonly HashSet<string> TrashParameterProperties = new(StringComparer.Ordinal) { "directories", "minAgeDays" };
     private static readonly HashSet<string> JournalParameterProperties = new(StringComparer.Ordinal) { "action", "value" };
+    private static readonly HashSet<string> PackageManagerParameterProperties = new(StringComparer.Ordinal) { "managers" };
+
+    private static readonly HashSet<string> SupportedPackageManagers = new(StringComparer.Ordinal) { "apt", "dnf", "pacman" };
 
     public static CleanupManifest LoadDefault()
     {
@@ -253,6 +256,21 @@ public static class ManifestLoader
                     }
 
                     return new CleanupParameters { Action = action, Value = value };
+                }
+
+            case HandlerKinds.PackageManager:
+                {
+                    CheckUnknownProperties(element, PackageManagerParameterProperties, path, errors);
+                    var managers = ParseStringArray(element, "managers", path, errors, required: true);
+                    foreach (var manager in managers)
+                    {
+                        if (!SupportedPackageManagers.Contains(manager))
+                        {
+                            errors.Add($"{path}: unsupported package manager '{manager}'.");
+                        }
+                    }
+
+                    return new CleanupParameters { Managers = managers.Distinct(StringComparer.Ordinal).ToList() };
                 }
 
             default:

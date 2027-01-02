@@ -1,5 +1,9 @@
 WinScrub Linux CLI 安全與支援審查（純文字）
 
+版本註記（2027-01-02，0.1.3）：本文件是 Linux CLI 0.1.0 的審查存檔，以下保留當時原文；
+F-01 至 F-11 的修正已隨 WinScrub 0.1.3 推出，實際行為以 linux/README.md、
+linux/CHANGELOG.md 與 linux/docs/ 為準。這份審查不再描述目前版本的全部限制。
+
 審查日期：2027-01-02（Asia/Shanghai）
 審查對象：C:\Users\oscar\OneDrive\Documents\WinScrub 工作目錄中的 linux/（WinScrub Linux CLI 0.1.0）、相關原始碼、測試、文件與 GitHub Actions 定義。
 審查者角色：Linux 系統管理員與安全工程師。

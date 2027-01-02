@@ -11,11 +11,27 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
 ### Added
 
 - Linux CLI (`winscrub`), an independent project under `linux/` with its own solution,
-  build settings, tests and CI. The Windows solution is not modified. See
-  `linux/README.md` and `linux/CHANGELOG.md` for the command set, Linux cleanup items,
-  safety model (no sudo, no restore point, permanent deletion) and release process.
+  tests and CI, now part of the **0.1.3** release: x64 and ARM64 tar.gz builds are attached
+  to the same GitHub Release as the Windows installers and portable ZIPs. The Windows
+  solution is not modified. See `linux/README.md` and `linux/CHANGELOG.md` for the command
+  set, Linux cleanup items, safety model (no sudo, no restore point, permanent deletion)
+  and release process.
 - Linux support review `docs/linux-support.txt`: supported distributions, architectures,
   installation, cleanup differences, permissions and known limitations.
+
+### Fixed (Linux CLI)
+
+- Root mode no longer trusts `HOME`, `XDG_*`, `WINSCRUB_*_DIR`, or `WINSCRUB_MANIFEST`;
+  it uses the root account's home and rejects the manifest override, validates root-owned
+  cleanup paths, and resolves external executables from fixed system paths.
+- Cleanup roots are canonicalized so systems with a symlinked `/home` work; `--path` can no
+  longer delete a delete-root parent outside the filter; non-root scans skip root-only
+  directories; item errors now return a nonzero exit code.
+- `package-cache` uses the official `apt-get clean`, `dnf clean packages`, and
+  `pacman -Sc --noconfirm` commands and refuses to run during a package-manager
+  transaction; `developer-caches` no longer deletes the Maven local repository;
+  `user-logs` matches only `*.log` and `*.log.*`; `journal-vacuum` is `advanced` and uses a
+  fixed-path `journalctl`.
 
 ### Changed
 

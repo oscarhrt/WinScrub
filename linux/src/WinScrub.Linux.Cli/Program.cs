@@ -258,7 +258,9 @@ internal static class Program
             WriteScanTable(host.Output, result);
         }
 
-        return ExitCodes.Success;
+        return result.Items.Any(item => item.Status == ItemStatuses.Error)
+            ? ExitCodes.GeneralFailure
+            : ExitCodes.Success;
     }
 
     private static void WriteScanTable(TextWriter output, ScanResult result)
@@ -328,7 +330,9 @@ internal static class Program
                 WriteScanTable(host.Output, preview);
             }
 
-            return ExitCodes.Success;
+            return preview.Items.Any(item => item.Status == ItemStatuses.Error)
+                ? ExitCodes.GeneralFailure
+                : ExitCodes.Success;
         }
 
         // Caution/advanced items need an extra explicit confirmation: the --accept-risky
@@ -401,15 +405,16 @@ internal static class Program
             WriteCleanTable(host.Output, result, dryRun);
         }
 
-        var requiresRoot = !dryRun && result.Items.Any(item => item.Status == ItemStatuses.RequiresRoot);
-        if (requiresRoot && result.TotalFilesFailed == 0)
-        {
-            return ExitCodes.AdministratorRequired;
-        }
-
-        if (result.TotalFilesFailed > 0)
+        var hasErrorItems = result.Items.Any(item => item.Status == ItemStatuses.Error);
+        if (hasErrorItems || result.TotalFilesFailed > 0)
         {
             return ExitCodes.GeneralFailure;
+        }
+
+        var requiresRoot = !dryRun && result.Items.Any(item => item.Status == ItemStatuses.RequiresRoot);
+        if (requiresRoot)
+        {
+            return ExitCodes.AdministratorRequired;
         }
 
         return ExitCodes.Success;
@@ -685,6 +690,11 @@ internal static class Program
     private static CleanupManifest LoadManifest(CliHost host)
     {
         var overridePath = host.Environment.GetEnvironmentVariable("WINSCRUB_MANIFEST");
+        if (host.Environment.IsRoot && !string.IsNullOrWhiteSpace(overridePath))
+        {
+            throw new CliUsageException("WINSCRUB_MANIFEST is not allowed when running as root.");
+        }
+
         return string.IsNullOrWhiteSpace(overridePath)
             ? ManifestLoader.LoadDefault()
             : ManifestLoader.LoadFile(overridePath);

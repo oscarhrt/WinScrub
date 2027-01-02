@@ -1,16 +1,51 @@
-name: Linux CLI release
+name: Linux CLI release assets
 
 on:
-  push:
-    tags:
-      - "linux-v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing Windows/GitHub release tag to attach to (e.g. v0.1.3)'
+        required: true
+        type: string
+      version:
+        description: 'Release version; must match tag (e.g. 0.1.3)'
+        required: true
+        type: string
 
 permissions:
   contents: write
 
 jobs:
+  validate:
+    name: Verify the target release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the release tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag }}
+
+      - name: Validate tag, release and project version
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag='${{ github.event.inputs.tag }}'
+          version='${{ github.event.inputs.version }}'
+          if [ "$tag" != "v$version" ]; then
+            echo "Tag '${tag}' does not match version '${version}' (expected v${version})." >&2
+            exit 1
+          fi
+          gh release view "$tag" --repo "${{ github.repository }}" > /dev/null
+          project_version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' linux/Directory.Build.props | head -n 1)
+          if [ "$project_version" != "$version" ]; then
+            echo "linux/Directory.Build.props has version '${project_version}', expected '${version}'." >&2
+            exit 1
+          fi
+
   publish:
     name: Publish ${{ matrix.rid }}
+    needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -19,24 +54,15 @@ jobs:
         rid: [linux-x64, linux-arm64]
 
     steps:
-      - name: Check out
+      - name: Check out the release tag
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag }}
 
       - name: Set up .NET
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "10.0.x"
-
-      - name: Compute version
-        id: version
-        run: |
-          set -euo pipefail
-          version="${GITHUB_REF_NAME#linux-v}"
-          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-.+][0-9A-Za-z.-]+)?$'; then
-            echo "Tag '${GITHUB_REF_NAME}' is not of the form linux-v<semver>." >&2
-            exit 1
-          fi
-          echo "version=${version}" >> "${GITHUB_OUTPUT}"
 
       - name: Restore
         run: dotnet restore linux/WinScrub.Linux.slnx
@@ -47,17 +73,19 @@ jobs:
       - name: Publish
         run: |
           set -euo pipefail
+          version='${{ github.event.inputs.version }}'
+          rid='${{ matrix.rid }}'
           dotnet publish linux/src/WinScrub.Linux.Cli/WinScrub.Linux.Cli.csproj \
-            -c Release -r ${{ matrix.rid }} --self-contained true \
+            -c Release -r "$rid" --self-contained true \
             -p:PublishSingleFile=true \
-            -p:Version=${{ steps.version.outputs.version }} \
-            -o dist/${{ matrix.rid }}
+            -p:Version="$version" \
+            -o "dist/$rid"
 
       - name: Package and checksum
         run: |
           set -euo pipefail
-          version="${{ steps.version.outputs.version }}"
-          rid="${{ matrix.rid }}"
+          version='${{ github.event.inputs.version }}'
+          rid='${{ matrix.rid }}'
           name="winscrub-${version}-${rid}"
           mkdir -p "dist/package/${name}"
           install -m 0755 "dist/${rid}/winscrub" "dist/package/${name}/winscrub"
@@ -75,7 +103,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    name: Publish GitHub release
+    name: Attach Linux assets to existing release
     needs: publish
     runs-on: ubuntu-latest
 
@@ -84,20 +112,31 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           path: release
+          pattern: release-*
           merge-multiple: true
 
       - name: Combine checksums
         run: |
           set -euo pipefail
+          shopt -s nullglob
           cd release
-          cat *.tar.gz.sha256 > SHA256SUMS
-          cat SHA256SUMS
+          files=(*.tar.gz.sha256)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No Linux checksum files found." >&2
+            exit 1
+          fi
+          cat "${files[@]}" > SHA256SUMS-linux.txt
+          cat SHA256SUMS-linux.txt
 
-      - name: Create release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            release/*.tar.gz
-            release/*.sha256
-            release/SHA256SUMS
-          generate_release_notes: true
+      - name: Upload assets to the existing release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag='${{ github.event.inputs.tag }}'
+          gh release upload "$tag" \
+            release/winscrub-*.tar.gz \
+            release/winscrub-*.tar.gz.sha256 \
+            release/SHA256SUMS-linux.txt \
+            --clobber \
+            --repo "${{ github.repository }}"

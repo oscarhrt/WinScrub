@@ -11,8 +11,8 @@ runtime.
 | Level | Selected by default | Extra confirmation | Meaning |
 | --- | --- | --- | --- |
 | `safe` | If `defaultSelected: true` | No | Regenerable cache data; no user documents or settings. |
-| `caution` | Never | Yes | Discards data that may be wanted (trash, logs, developer caches, package downloads); review before selecting. |
-| `advanced` | Never | Yes | System-level data where loss can remove audit history; requires root as well. |
+| `caution` | Never | Yes | Discards data that may be wanted (trash, user logs, package downloads); review before selecting. |
+| `advanced` | Never | Yes | System-level data or build caches where loss can remove audit history or force long rebuilds; system items also require root. |
 
 "Extra confirmation" means `--accept-risky` or typing `yes` at the terminal prompt. Only
 `safe` items may have `defaultSelected: true`; the manifest loader rejects anything else.
@@ -67,9 +67,10 @@ Selection flags:
 
 ### `user-logs` — caution, no root
 
-- Path: `$XDG_STATE_HOME` (default `~/.local/state`), files matching `**/*.log`,
-  `**/*.log.*`, `**/*.old`, `**/*.gz`, modified more than 30 days ago (`minAgeDays: 30`);
-  excludes the direct child `winscrub` (WinScrub's own logs and state).
+- Path: `$XDG_STATE_HOME` (default `~/.local/state`), files matching `**/*.log` and
+  `**/*.log.*` (rotated logs; broad `*.old`/`*.gz` globs are intentionally not used),
+  modified more than 30 days ago (`minAgeDays: 30`); excludes the direct child `winscrub`
+  (WinScrub's own logs and state).
 - Why caution: old logs can be useful for troubleshooting and are not regenerated after
   deletion.
 
@@ -80,26 +81,31 @@ Selection flags:
 - Why advanced + root: clearing system logs can remove audit and incident history and
   affects the whole machine. Without root it is reported as `requires-root` and skipped.
 
-### `journal-vacuum` — caution, requires root
+### `journal-vacuum` — advanced, requires root
 
 - Handler `journal`, parameters `action: vacuumTime`, `value: 30d`.
-- What it does: runs `journalctl --vacuum-time=30d` (no shell; arguments validated) to drop
-  journal entries older than 30 days.
-- Why caution + root: journal entries are often needed for debugging and auditing; the
+- What it does: runs a fixed-path `journalctl --vacuum-time=30d` (no shell, no `PATH`
+  lookup; executable must be root-owned and not group/world-writable when running as root)
+  to drop journal entries older than 30 days. When `journalctl` is absent or fails, the item
+  reports an error and the run exits nonzero.
+- Why advanced + root: journal entries are often needed for debugging and auditing; the
   vacuum is system-wide. `scan` cannot measure it; a dry run reports the command instead of
   running it.
 
 ### `package-cache` — caution, requires root
 
-- Paths and patterns:
-  - `/var/cache/apt/archives`, `*.deb` older than 7 days, excludes `partial` and `lock`.
-  - `/var/cache/dnf`, `**/*.rpm` older than 7 days, excludes `metadata_lock.pid`.
-  - `/var/cache/pacman/pkg`, `*.pkg.tar*` older than 7 days.
+- Handler `packageManager`, parameters list the managers to use when installed (`apt-get`,
+  `dnf`, `pacman`).
+- What it does: runs the package manager's own cache command — `apt-get clean`, `dnf clean
+  packages`, or `pacman -Sc --noconfirm` — using a fixed system path (never `PATH`). It skips
+  an item while a package-manager process is running (`/proc/*/comm`), and in root mode the
+  executable must be root-owned and not group/world-writable.
 - Why caution + root: downloaded packages can be re-downloaded, but without network access
   or an available repository the versions may not come back; the caches are system-wide.
-  Package metadata and installed packages are never touched.
+  Package metadata and installed packages are never touched. `--path` does not apply.
+- `--dry-run` reports the command without running it.
 
-### `developer-caches` — caution, no root
+### `developer-caches` — advanced, no root
 
 - Paths (each removed when it becomes empty, `deleteRoot: true`):
   - `$XDG_CACHE_HOME/pip`, `$XDG_CACHE_HOME/node-gyp`, `$XDG_CACHE_HOME/yarn`,
@@ -108,12 +114,14 @@ Selection flags:
   - `$HOME/.npm/_cacache`, `$HOME/.npm/_npx`, `$HOME/.npm/_logs`
   - `$HOME/.cargo/registry/cache`
   - `$HOME/.gradle/caches`, `$HOME/.gradle/daemon`
-  - `$HOME/.m2/repository`
   - `$HOME/go/pkg/mod/cache/download`
   - `$HOME/.nuget/packages`
-- Why caution: these are re-downloadable, but deleting them can force long downloads or
+- Why advanced: these are re-downloadable, but deleting them can force long downloads or
   break offline builds. Project sources, lock files and installed toolchains are never
-  touched.
+  touched. The Maven local repository (`$HOME/.m2/repository`) is no longer included because
+  it holds artifacts that may not be re-downloadable. Hard-linked files (for example pnpm
+  content-addressed files shared with `node_modules`) are skipped, so cleanup of a pnpm
+  store may be partial.
 
 ## Root-only items
 
@@ -126,8 +134,11 @@ run the command as root yourself, for example:
 sudo winscrub clean --yes --items package-cache --accept-risky
 ```
 
-Review the `--dry-run` output first — running as root with `--path` or `--items` limits the
-scope, but the deletions are permanent.
+Review the `--dry-run` output first — running as root with `--items` limits the scope, but
+the deletions are permanent. (`--path` does not apply to `package-cache` or
+`journal-vacuum`.) In root mode, WinScrub ignores `HOME`/`XDG_*`/`WINSCRUB_*_DIR` for its own
+storage and rejects `WINSCRUB_MANIFEST`; cleanup roots must be root-owned and not
+group/world-writable.
 
 ## Adding or changing items
 

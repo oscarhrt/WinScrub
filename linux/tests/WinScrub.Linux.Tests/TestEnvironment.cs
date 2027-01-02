@@ -16,6 +16,8 @@ internal sealed class FakeEnvironment : IRuntimeEnvironment
 
     public bool IsRoot { get; set; }
 
+    public string? RootHome { get; set; }
+
     public DateTimeOffset Now { get; set; } = new(2027, 1, 2, 12, 0, 0, TimeSpan.Zero);
 
     public string OsDescription => "test";
@@ -23,6 +25,10 @@ internal sealed class FakeEnvironment : IRuntimeEnvironment
     public string Architecture => "test";
 
     public ICommandRunner CommandRunner { get; set; } = new RecordingCommandRunner();
+
+    public Func<string, string?> ExecutableFinder { get; set; } = name => "/usr/bin/" + name;
+
+    public string? FindExecutable(string name) => ExecutableFinder(name);
 }
 
 /// <summary>Records external command invocations and returns a configurable result.</summary>
@@ -178,6 +184,25 @@ internal static class TestManifests
               "requiresAdmin": {{(requiresAdmin ? "true" : "false")}},
               "handler": "journal",
               "parameters": { "action": "vacuumTime", "value": "30d" }
+            }
+          ]
+        }
+        """;
+
+    public static string PackageManagerItem(string managersJson) =>
+        $$"""
+        {
+          "schemaVersion": 1,
+          "items": [
+            {
+              "id": "package-cache",
+              "titleKey": "Item.package-cache.Title",
+              "descriptionKey": "Item.package-cache.Description",
+              "risk": "caution",
+              "defaultSelected": false,
+              "requiresAdmin": true,
+              "handler": "packageManager",
+              "parameters": { "managers": {{managersJson}} }
             }
           ]
         }

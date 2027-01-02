@@ -58,7 +58,8 @@ checksums.
   version, and help.
 - Update check against GitHub Releases.
 - Optional anonymous telemetry, off by default.
-- A Linux CLI is in active development, adapted to Linux cleanup targets.
+- A Linux CLI with the same scan, review, and clean workflow, adapted to Linux cleanup
+  targets and released alongside Windows x64 and ARM64.
 
 ## Platform support
 
@@ -88,10 +89,12 @@ self-contained.
 
 ## Roadmap
 
-Windows remains the primary platform through the 1.0 release. The **Linux CLI** (`linux-v0.1.0`) has been released as tar.gz builds for x64 and ARM64. It reuses the
-same scan → review → clean workflow and risk-tier model, adapted to Linux cleanup targets
-(package manager caches, journal logs, thumbnail caches, trash, and similar).
-See the [Linux CLI README](linux/README.md) and the [roadmap](docs/roadmap.md) for the current plan.
+Windows remains the primary platform through the 1.0 release. The **Linux CLI** has been
+released as tar.gz builds for x64 and ARM64, starting with version 0.1.3 and attached to the
+same GitHub Release as the Windows builds. It reuses the same scan → review → clean workflow
+and risk-tier model, adapted to Linux cleanup targets (package manager caches, journal logs,
+thumbnail caches, trash, and similar). See the [Linux CLI README](linux/README.md) and the
+[roadmap](docs/roadmap.md) for the current plan.
 
 ## Installation
 
@@ -115,8 +118,11 @@ Start-Process ".\$($asset.name)"
 SHA256 checksums are published alongside each release in `SHA256SUMS-<arch>.txt`, and a
 CycloneDX SBOM is attached as `WinScrub-<version>-sbom.json`.
 
-A Linux CLI is in active development and has no downloadable release yet; see the
-[Linux CLI README](linux/README.md) and the [roadmap](docs/roadmap.md).
+Linux CLI assets are attached to the same release as
+`winscrub-<version>-linux-<x64|arm64>.tar.gz` (plus matching `.sha256` files and
+`SHA256SUMS-linux.txt`). Each archive contains the self-contained `winscrub` executable,
+`README.md`, and `LICENSE`; no .NET installation is required. See the
+[Linux CLI README](linux/README.md) for installation and cleanup details.
 
 ## Usage
 
@@ -151,11 +157,11 @@ winscrub update
 exits. Every command supports `--help`. The command reference lives in
 [docs/architecture.md](docs/architecture.md).
 
-### Linux CLI (in active development)
+### Linux CLI
 
-The Linux CLI follows the same scan → review → clean workflow and risk-tier model, with Linux
-cleanup targets (package manager caches, journal logs, thumbnail caches, trash, and
-similar). It has no downloadable release yet; see the [Linux CLI README](linux/README.md) the [roadmap](docs/roadmap.md).
+The Linux CLI follows the same scan → review → clean workflow and risk-tier model, with
+Linux cleanup targets (package manager caches, journal logs, thumbnail caches, trash, and
+similar). See the [Linux CLI README](linux/README.md) for installation and usage.
 
 ## Safety
 

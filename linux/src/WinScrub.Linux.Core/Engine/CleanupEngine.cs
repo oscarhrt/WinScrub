@@ -55,6 +55,13 @@ public sealed class CleanupEngine
     {
         try
         {
+            if (item.RequiresAdmin && !_environment.IsRoot)
+            {
+                return new ScanItemResult(item.Id, Resources.Strings.ItemTitle(item.Id), item.Risk, item.RequiresAdmin,
+                    0, 0, ItemStatuses.RequiresRoot,
+                    "requires root; run the CLI as root to clean this item (WinScrub never calls sudo)");
+            }
+
             if (item.Handler == HandlerKinds.Journal)
             {
                 return new ScanItemResult(item.Id, Resources.Strings.ItemTitle(item.Id), item.Risk, item.RequiresAdmin,
@@ -62,6 +69,15 @@ public sealed class CleanupEngine
                     extraPath is null
                         ? "Journal vacuum is performed during clean; nothing to scan."
                         : "Skipped: --path does not apply to journal vacuum.");
+            }
+
+            if (item.Handler == HandlerKinds.PackageManager)
+            {
+                return new ScanItemResult(item.Id, Resources.Strings.ItemTitle(item.Id), item.Risk, item.RequiresAdmin,
+                    0, 0, ItemStatuses.Ok,
+                    extraPath is null
+                        ? "Package manager caches are cleaned with the official package-manager commands; nothing to scan."
+                        : "Skipped: --path does not apply to package manager caches.");
             }
 
             if (item.Handler == HandlerKinds.Trash)
@@ -85,14 +101,8 @@ public sealed class CleanupEngine
                 }
             }
 
-            var status = item.RequiresAdmin && !_environment.IsRoot ? ItemStatuses.RequiresRoot : ItemStatuses.Ok;
-            if (status == ItemStatuses.RequiresRoot)
-            {
-                notes.Add("requires root; run the CLI as root to clean this item (WinScrub never calls sudo)");
-            }
-
             return new ScanItemResult(item.Id, Resources.Strings.ItemTitle(item.Id), item.Risk, item.RequiresAdmin,
-                bytes, paths.Count, status, notes.Count == 0 ? null : string.Join("; ", notes));
+                bytes, paths.Count, ItemStatuses.Ok, notes.Count == 0 ? null : string.Join("; ", notes));
         }
         catch (Exception ex) when (ex is SafetyException or IOException or UnauthorizedAccessException or CliUsageException)
         {
@@ -103,6 +113,13 @@ public sealed class CleanupEngine
 
     private ScanItemResult ScanTrash(CleanupItem item)
     {
+        if (item.RequiresAdmin && !_environment.IsRoot)
+        {
+            return new ScanItemResult(item.Id, Resources.Strings.ItemTitle(item.Id), item.Risk, item.RequiresAdmin,
+                0, 0, ItemStatuses.RequiresRoot,
+                "requires root; run the CLI as root to clean this item (WinScrub never calls sudo)");
+        }
+
         var entries = CollectTrash(item, _environment.Now, out var notes);
         long bytes = 0;
         foreach (var entry in entries)
@@ -113,14 +130,8 @@ public sealed class CleanupEngine
             }
         }
 
-        var status = item.RequiresAdmin && !_environment.IsRoot ? ItemStatuses.RequiresRoot : ItemStatuses.Ok;
-        if (status == ItemStatuses.RequiresRoot)
-        {
-            notes.Add("requires root; run the CLI as root to clean this item (WinScrub never calls sudo)");
-        }
-
         return new ScanItemResult(item.Id, Resources.Strings.ItemTitle(item.Id), item.Risk, item.RequiresAdmin,
-            bytes, entries.Count, status, notes.Count == 0 ? null : string.Join("; ", notes));
+            bytes, entries.Count, ItemStatuses.Ok, notes.Count == 0 ? null : string.Join("; ", notes));
     }
 
     // ------------------------------------------------------------------
@@ -166,6 +177,11 @@ public sealed class CleanupEngine
                 return CleanJournal(item, title, dryRun);
             }
 
+            if (item.Handler == HandlerKinds.PackageManager)
+            {
+                return CleanPackageManager(item, title, dryRun);
+            }
+
             if (item.Handler == HandlerKinds.Trash)
             {
                 return CleanTrash(item, title, dryRun);
@@ -197,7 +213,7 @@ public sealed class CleanupEngine
             }
 
             // deleteRoot locations are removed as a whole once every file inside was handled.
-            DeleteEmptyRoots(item, dryRun, files, new HashSet<string>(candidates, StringComparer.Ordinal));
+            DeleteEmptyRoots(item, dryRun, files, new HashSet<string>(candidates, StringComparer.Ordinal), extraPath);
 
             var deleted = files.Where(f => f.Status == FileStatuses.Deleted || f.Status == FileStatuses.WouldDelete).ToList();
             return new CleanItemResult(item.Id, title, item.Risk, item.RequiresAdmin,
@@ -496,7 +512,12 @@ public sealed class CleanupEngine
         return children;
     }
 
-    private void DeleteEmptyRoots(CleanupItem item, bool dryRun, List<FileResult> files, HashSet<string> candidates)
+    private void DeleteEmptyRoots(
+        CleanupItem item,
+        bool dryRun,
+        List<FileResult> files,
+        HashSet<string> candidates,
+        string? pathFilter)
     {
         if (item.Handler != HandlerKinds.Files)
         {
@@ -513,6 +534,13 @@ public sealed class CleanupEngine
                     root = _guard.ValidateRoot(rawRoot);
                 }
                 catch (SafetyException)
+                {
+                    continue;
+                }
+
+                // --path narrows the operation. Never delete a deleteRoot directory unless
+                // the filter covers the whole root (root == filter or filter contains root).
+                if (pathFilter is not null && !PathGuard.IsSameOrDescendant(root, pathFilter))
                 {
                     continue;
                 }
@@ -882,6 +910,138 @@ public sealed class CleanupEngine
     }
 
     // ------------------------------------------------------------------
+    // package manager handler
+    // ------------------------------------------------------------------
+
+    private static readonly HashSet<string> PackageManagerProcessNames = new(StringComparer.Ordinal)
+    {
+        "apt", "apt-get", "aptitude", "dpkg", "dpkg-deb", "dnf", "yum", "rpm", "pacman", "unattended-upgr",
+    };
+
+    private CleanItemResult CleanPackageManager(CleanupItem item, string title, bool dryRun)
+    {
+        var files = new List<FileResult>();
+        var notes = new List<string>();
+        if (PackageManagerTransactionRunning())
+        {
+            return new CleanItemResult(item.Id, title, item.Risk, item.RequiresAdmin, 0, 0, 0, 0,
+                ItemStatuses.Ok, "skipped: a package manager transaction is running", files);
+        }
+
+        var executed = 0;
+        var skipped = 0;
+        var failed = 0;
+        foreach (var manager in item.Parameters.Managers.Distinct(StringComparer.Ordinal))
+        {
+            var (program, arguments) = manager switch
+            {
+                "apt" => ("apt-get", new[] { "clean" }),
+                "dnf" => ("dnf", new[] { "clean", "packages" }),
+                "pacman" => ("pacman", new[] { "-Sc", "--noconfirm" }),
+                _ => (null, Array.Empty<string>()),
+            };
+            if (program is null)
+            {
+                failed++;
+                notes.Add($"unsupported package manager '{manager}'");
+                continue;
+            }
+
+            var executable = _environment.FindExecutable(program);
+            if (executable is null)
+            {
+                skipped++;
+                notes.Add($"skipped {manager}: '{program}' is not available at a fixed system path");
+                continue;
+            }
+
+            if (OperatingSystem.IsLinux() && _environment.IsRoot)
+            {
+                var info = FileSystemProbe.Probe(executable);
+                if (!info.IsRegular || info.Uid != 0 || info.IsGroupOrWorldWritable)
+                {
+                    failed++;
+                    notes.Add($"{program} at '{executable}' is not a safe root-owned executable");
+                    continue;
+                }
+            }
+
+            if (dryRun)
+            {
+                executed++;
+                notes.Add($"dry run: would run {executable} {string.Join(' ', arguments)}");
+                continue;
+            }
+
+            var result = _environment.CommandRunner.Run(executable, arguments);
+            if (!result.Started)
+            {
+                failed++;
+                notes.Add($"{program} could not be started: {result.StandardError.Trim()}");
+                continue;
+            }
+
+            if (result.ExitCode != 0)
+            {
+                failed++;
+                notes.Add($"{program} failed with exit code {result.ExitCode}: {result.StandardError.Trim()}");
+                continue;
+            }
+
+            executed++;
+            var output = result.StandardOutput.Trim();
+            notes.Add(output.Length == 0 ? $"{program} cache clean completed" : $"{program}: {output}");
+        }
+
+        if (executed == 0 && failed == 0)
+        {
+            return new CleanItemResult(item.Id, title, item.Risk, item.RequiresAdmin, 0, 0, skipped, 1,
+                ItemStatuses.Error, string.Join("; ", notes.Append("no supported package manager is available")), files);
+        }
+
+        return new CleanItemResult(item.Id, title, item.Risk, item.RequiresAdmin, 0, 0, skipped, failed,
+            failed > 0 ? ItemStatuses.Error : ItemStatuses.Ok, notes.Count == 0 ? null : string.Join("; ", notes), files);
+    }
+
+    /// <summary>Checks /proc for a running package-manager transaction (Linux only).</summary>
+    private static bool PackageManagerTransactionRunning()
+    {
+        if (!OperatingSystem.IsLinux() || !Directory.Exists("/proc"))
+        {
+            return false;
+        }
+
+        try
+        {
+            foreach (var directory in Directory.EnumerateDirectories("/proc"))
+            {
+                var name = Path.GetFileName(directory);
+                if (name.Length == 0 || !name.All(char.IsAsciiDigit))
+                {
+                    continue;
+                }
+
+                try
+                {
+                    var comm = File.ReadAllText(Path.Combine(directory, "comm")).Trim();
+                    if (PackageManagerProcessNames.Contains(comm))
+                    {
+                        return true;
+                    }
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                }
+            }
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+        }
+
+        return false;
+    }
+
+    // ------------------------------------------------------------------
     // journal handler
     // ------------------------------------------------------------------
 
@@ -892,7 +1052,7 @@ public sealed class CleanupEngine
         var value = item.Parameters.Value;
         if (action != "vacuumTime" || string.IsNullOrEmpty(value))
         {
-            return new CleanItemResult(item.Id, title, item.Risk, item.RequiresAdmin, 0, 0, 0, 0,
+            return new CleanItemResult(item.Id, title, item.Risk, item.RequiresAdmin, 0, 0, 0, 1,
                 ItemStatuses.Error, "invalid journal action", files);
         }
 
@@ -903,10 +1063,29 @@ public sealed class CleanupEngine
                 ItemStatuses.Ok, $"dry run: would run journalctl {string.Join(' ', arguments)}", files);
         }
 
-        var result = _environment.CommandRunner.Run("journalctl", arguments);
+        var executable = _environment.FindExecutable("journalctl");
+        if (executable is null)
+        {
+            return new CleanItemResult(item.Id, title, item.Risk, item.RequiresAdmin, 0, 0, 0, 1,
+                ItemStatuses.Error, "journalctl is not available at a fixed system path", files);
+        }
+
+        if (OperatingSystem.IsLinux() && _environment.IsRoot)
+        {
+            var info = FileSystemProbe.Probe(executable);
+            if (!info.IsRegular || info.Uid != 0 || info.IsGroupOrWorldWritable)
+            {
+                return new CleanItemResult(item.Id, title, item.Risk, item.RequiresAdmin, 0, 0, 0, 1,
+                    ItemStatuses.Error,
+                    $"journalctl at '{executable}' is not a root-owned executable without group/world write permission",
+                    files);
+            }
+        }
+
+        var result = _environment.CommandRunner.Run(executable, arguments);
         if (!result.Started)
         {
-            return new CleanItemResult(item.Id, title, item.Risk, item.RequiresAdmin, 0, 0, 1, 0,
+            return new CleanItemResult(item.Id, title, item.Risk, item.RequiresAdmin, 0, 0, 0, 1,
                 ItemStatuses.Error, $"journalctl is not available: {result.StandardError.Trim()}", files);
         }
 

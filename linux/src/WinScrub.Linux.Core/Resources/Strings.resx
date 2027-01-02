@@ -34,13 +34,13 @@
     <value>Trash</value>
   </data>
   <data name="Item.trash.Description" xml:space="preserve">
-    <value>Empties the freedesktop.org trash directories and removes trashed files. Deletion is permanent.</value>
+    <value>Empties files and directories in the home trash ($XDG_DATA_HOME/Trash). Other mounts are not touched. Deletion is permanent.</value>
   </data>
   <data name="Item.user-logs.Title" xml:space="preserve">
     <value>Old User Logs</value>
   </data>
   <data name="Item.user-logs.Description" xml:space="preserve">
-    <value>Log and rotated log files older than 30 days under $XDG_STATE_HOME. WinScrub's own logs are never touched.</value>
+    <value>*.log and rotated *.log.* files older than 30 days under $XDG_STATE_HOME. Other .old or .gz files are not matched. WinScrub's own logs are never touched.</value>
   </data>
   <data name="Item.system-logs.Title" xml:space="preserve">
     <value>Old System Logs</value>
@@ -52,18 +52,18 @@
     <value>Old systemd Journal</value>
   </data>
   <data name="Item.journal-vacuum.Description" xml:space="preserve">
-    <value>Runs journalctl --vacuum-time=30d to discard journal entries older than 30 days. Requires root; never invoked with sudo.</value>
+    <value>Runs journalctl --vacuum-time=30d to discard journal entries older than 30 days. This destroys system audit history permanently. Requires root; never invoked with sudo.</value>
   </data>
   <data name="Item.package-cache.Title" xml:space="preserve">
     <value>Package Manager Cache</value>
   </data>
   <data name="Item.package-cache.Description" xml:space="preserve">
-    <value>Downloaded packages older than 7 days in apt, dnf and pacman caches. Requires root; package metadata and installed packages are never touched.</value>
+    <value>Runs the official cache-clean command for each available package manager: apt-get clean, dnf clean packages, pacman -Sc --noconfirm. Skipped while a package-manager transaction is running. Requires root; never invoked with sudo.</value>
   </data>
   <data name="Item.developer-caches.Title" xml:space="preserve">
     <value>Developer Caches</value>
   </data>
   <data name="Item.developer-caches.Description" xml:space="preserve">
-    <value>Download and build caches for pip, npm, yarn, pnpm, node-gyp, cargo, Gradle, Maven, Go and NuGet. Re-downloaded on demand; project sources are never touched.</value>
+    <value>Download and build caches for pip, npm, yarn, pnpm, node-gyp, cargo, Gradle, Go and NuGet. The Maven local repository (~/.m2/repository) is excluded, but offline builds or local install artefacts may still be affected. Hard-linked files are skipped. Project sources are never touched.</value>
   </data>
 </root>
