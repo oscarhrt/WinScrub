@@ -240,12 +240,14 @@ public sealed class DriveScanInfo
     /// <param name="totalBytes">Total bytes, or 0 if unavailable.</param>
     /// <param name="freeBytes">Free bytes, or 0 if unavailable.</param>
     /// <param name="available">True when the drive exists and is ready.</param>
-    public DriveScanInfo(string letter, long totalBytes, long freeBytes, bool available)
+    /// <param name="volumeLabel">Volume label (e.g. "Windows"), or null when unknown.</param>
+    public DriveScanInfo(string letter, long totalBytes, long freeBytes, bool available, string? volumeLabel = null)
     {
         Letter = letter ?? throw new ArgumentNullException(nameof(letter));
         TotalBytes = totalBytes;
         FreeBytes = freeBytes;
         Available = available;
+        VolumeLabel = volumeLabel;
     }
 
     /// <summary>
@@ -267,4 +269,9 @@ public sealed class DriveScanInfo
     /// True when the drive exists and is ready.
     /// </summary>
     public bool Available { get; }
+
+    /// <summary>
+    /// Volume label (e.g. "Windows"), or null when unknown.
+    /// </summary>
+    public string? VolumeLabel { get; }
 }
