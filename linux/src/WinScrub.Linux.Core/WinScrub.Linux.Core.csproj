@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>WinScrub.Linux.Core</RootNamespace>
+    <AssemblyName>WinScrub.Linux.Core</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Manifest\cleanup-items.json" LogicalName="WinScrub.Linux.Core.Manifest.cleanup-items.json" />
+    <EmbeddedResource Update="Resources\Strings.resx" LogicalName="WinScrub.Linux.Core.Resources.Strings.resources" />
+  </ItemGroup>
+
+</Project>

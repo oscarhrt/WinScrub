@@ -80,7 +80,7 @@ Windows remains the primary platform through the 1.0 release. A **Linux version 
 active development** and its first release is expected today (2027-01-02). It reuses the
 same scan → review → clean workflow and risk-tier model, adapted to Linux cleanup targets
 (package manager caches, journal logs, thumbnail caches, trash, and similar).
-See the [roadmap](docs/roadmap.md) for the current plan.
+See the [Linux CLI README](linux/README.md) and the [roadmap](docs/roadmap.md) for the current plan.
 
 ## Installation
 
@@ -105,7 +105,7 @@ SHA256 checksums are published alongside each release in `SHA256SUMS-<arch>.txt`
 CycloneDX SBOM is attached as `WinScrub-<version>-sbom.json`.
 
 A Linux CLI is in active development and has no downloadable release yet; see the
-[roadmap](docs/roadmap.md).
+[Linux CLI README](linux/README.md) and the [roadmap](docs/roadmap.md).
 
 ## Usage
 
@@ -144,7 +144,7 @@ exits. Every command supports `--help`. The command reference lives in
 
 The Linux CLI follows the same scan → review → clean workflow and risk-tier model, with Linux
 cleanup targets (package manager caches, journal logs, thumbnail caches, trash, and
-similar). It has no downloadable release yet; see the [roadmap](docs/roadmap.md).
+similar). It has no downloadable release yet; see the [Linux CLI README](linux/README.md) the [roadmap](docs/roadmap.md).
 
 ## Safety
 
@@ -175,14 +175,16 @@ tests/
 installer/           Inno Setup script
 assets/              application icon and branding
 docs/                design documents
+linux/              Linux CLI project (own solution, src, tests and docs)
 ```
 
 The cleanup engine, CLI, WPF GUI, tests, installer script, and CI/release workflows are all
-in place; see the [roadmap](docs/roadmap.md) for status.
+in place, and the Linux CLI lives under `linux/`; see the [roadmap](docs/roadmap.md) for status.
 
 ## Documentation
 
 - [Architecture](docs/architecture.md)
+- [Linux CLI](linux/README.md)
 - [Decisions](docs/decisions.md)
 - [Roadmap](docs/roadmap.md)
 - [Cleanup items draft](docs/cleanup-items.md)

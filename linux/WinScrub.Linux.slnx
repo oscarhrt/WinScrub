@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WinScrub.Linux.Core/WinScrub.Linux.Core.csproj" />
+    <Project Path="src/WinScrub.Linux.Cli/WinScrub.Linux.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WinScrub.Linux.Tests/WinScrub.Linux.Tests.csproj" />
+  </Folder>
+</Solution>

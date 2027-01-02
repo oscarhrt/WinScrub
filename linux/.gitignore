@@ -1,0 +1,7 @@
+# Local build and test output for the Linux CLI project.
+bin/
+obj/
+dist/
+TestResults/
+*.tar.gz
+*.zip

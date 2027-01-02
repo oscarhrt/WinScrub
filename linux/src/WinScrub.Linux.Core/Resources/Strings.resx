@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Item.user-cache.Title" xml:space="preserve">
+    <value>User Cache</value>
+  </data>
+  <data name="Item.user-cache.Description" xml:space="preserve">
+    <value>Application caches under $XDG_CACHE_HOME (default ~/.cache). Rebuilt on demand. The WinScrub state directory is never touched.</value>
+  </data>
+  <data name="Item.user-thumbnails.Title" xml:space="preserve">
+    <value>Thumbnail Cache</value>
+  </data>
+  <data name="Item.user-thumbnails.Description" xml:space="preserve">
+    <value>Desktop thumbnail cache under $XDG_CACHE_HOME/thumbnails. Rebuilt by the file manager.</value>
+  </data>
+  <data name="Item.browser-cache.Title" xml:space="preserve">
+    <value>Browser Cache</value>
+  </data>
+  <data name="Item.browser-cache.Description" xml:space="preserve">
+    <value>Cache and Code Cache directories for Chrome, Chromium, Firefox, Brave, Edge, Vivaldi and Opera. Profiles and cookies are never touched.</value>
+  </data>
+  <data name="Item.trash.Title" xml:space="preserve">
+    <value>Trash</value>
+  </data>
+  <data name="Item.trash.Description" xml:space="preserve">
+    <value>Empties the freedesktop.org trash directories and removes trashed files. Deletion is permanent.</value>
+  </data>
+  <data name="Item.user-logs.Title" xml:space="preserve">
+    <value>Old User Logs</value>
+  </data>
+  <data name="Item.user-logs.Description" xml:space="preserve">
+    <value>Log and rotated log files older than 30 days under $XDG_STATE_HOME. WinScrub's own logs are never touched.</value>
+  </data>
+  <data name="Item.system-logs.Title" xml:space="preserve">
+    <value>Old System Logs</value>
+  </data>
+  <data name="Item.system-logs.Description" xml:space="preserve">
+    <value>Log and rotated log files older than 30 days under /var/log. Requires root; clearing system logs removes audit history and is an advanced item.</value>
+  </data>
+  <data name="Item.journal-vacuum.Title" xml:space="preserve">
+    <value>Old systemd Journal</value>
+  </data>
+  <data name="Item.journal-vacuum.Description" xml:space="preserve">
+    <value>Runs journalctl --vacuum-time=30d to discard journal entries older than 30 days. Requires root; never invoked with sudo.</value>
+  </data>
+  <data name="Item.package-cache.Title" xml:space="preserve">
+    <value>Package Manager Cache</value>
+  </data>
+  <data name="Item.package-cache.Description" xml:space="preserve">
+    <value>Downloaded packages older than 7 days in apt, dnf and pacman caches. Requires root; package metadata and installed packages are never touched.</value>
+  </data>
+  <data name="Item.developer-caches.Title" xml:space="preserve">
+    <value>Developer Caches</value>
+  </data>
+  <data name="Item.developer-caches.Description" xml:space="preserve">
+    <value>Download and build caches for pip, npm, yarn, pnpm, node-gyp, cargo, Gradle, Maven, Go and NuGet. Re-downloaded on demand; project sources are never touched.</value>
+  </data>
+</root>

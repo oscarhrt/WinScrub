@@ -1,0 +1,19 @@
+<Project>
+
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- Product metadata for the Linux CLI project only. The Windows projects keep
+         their own Directory.Build.props at the repository root. -->
+    <Product>WinScrub Linux CLI</Product>
+    <Company>OscarHRT</Company>
+    <Copyright>Copyright (c) 2027 OscarHRT</Copyright>
+    <Version>0.1.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+</Project>

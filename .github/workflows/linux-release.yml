@@ -1,0 +1,103 @@
+name: Linux CLI release
+
+on:
+  push:
+    tags:
+      - "linux-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Publish ${{ matrix.rid }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        rid: [linux-x64, linux-arm64]
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Compute version
+        id: version
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#linux-v}"
+          if ! printf '%s' "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-.+][0-9A-Za-z.-]+)?$'; then
+            echo "Tag '${GITHUB_REF_NAME}' is not of the form linux-v<semver>." >&2
+            exit 1
+          fi
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+
+      - name: Restore
+        run: dotnet restore linux/WinScrub.Linux.slnx
+
+      - name: Test
+        run: dotnet test linux/WinScrub.Linux.slnx -c Release --logger "console;verbosity=normal"
+
+      - name: Publish
+        run: |
+          set -euo pipefail
+          dotnet publish linux/src/WinScrub.Linux.Cli/WinScrub.Linux.Cli.csproj \
+            -c Release -r ${{ matrix.rid }} --self-contained true \
+            -p:PublishSingleFile=true \
+            -p:Version=${{ steps.version.outputs.version }} \
+            -o dist/${{ matrix.rid }}
+
+      - name: Package and checksum
+        run: |
+          set -euo pipefail
+          version="${{ steps.version.outputs.version }}"
+          rid="${{ matrix.rid }}"
+          name="winscrub-${version}-${rid}"
+          mkdir -p "dist/package/${name}"
+          install -m 0755 "dist/${rid}/winscrub" "dist/package/${name}/winscrub"
+          cp linux/README.md linux/LICENSE "dist/package/${name}/"
+          tar -C dist/package -czf "dist/${name}.tar.gz" "${name}"
+          (cd dist && sha256sum "${name}.tar.gz" > "${name}.tar.gz.sha256")
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.rid }}
+          path: |
+            dist/*.tar.gz
+            dist/*.sha256
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub release
+    needs: publish
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Combine checksums
+        run: |
+          set -euo pipefail
+          cd release
+          cat *.tar.gz.sha256 > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/*.tar.gz
+            release/*.sha256
+            release/SHA256SUMS
+          generate_release_notes: true

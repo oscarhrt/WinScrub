@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "user-cache",
+      "titleKey": "Item.user-cache.Title",
+      "descriptionKey": "Item.user-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          {
+            "path": "$XDG_CACHE_HOME",
+            "excludeChildren": [
+              "winscrub",
+              "winscrub-*",
+              "thumbnails",
+              "google-chrome",
+              "chromium",
+              "mozilla",
+              "BraveSoftware",
+              "microsoft-edge",
+              "vivaldi",
+              "opera",
+              "pip",
+              "node-gyp",
+              "yarn",
+              "pnpm"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "user-thumbnails",
+      "titleKey": "Item.user-thumbnails.Title",
+      "descriptionKey": "Item.user-thumbnails.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "$XDG_CACHE_HOME/thumbnails", "deleteRoot": true }
+        ]
+      }
+    },
+    {
+      "id": "browser-cache",
+      "titleKey": "Item.browser-cache.Title",
+      "descriptionKey": "Item.browser-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "$XDG_CACHE_HOME/google-chrome/*/Cache" },
+          { "path": "$XDG_CACHE_HOME/google-chrome/*/Code Cache" },
+          { "path": "$XDG_CACHE_HOME/chromium/*/Cache" },
+          { "path": "$XDG_CACHE_HOME/chromium/*/Code Cache" },
+          { "path": "$XDG_CACHE_HOME/mozilla/firefox/*/cache2" },
+          { "path": "$XDG_CACHE_HOME/BraveSoftware/Brave-Browser/*/Cache" },
+          { "path": "$XDG_CACHE_HOME/microsoft-edge/*/Cache" },
+          { "path": "$XDG_CACHE_HOME/vivaldi/*/Cache" },
+          { "path": "$XDG_CACHE_HOME/opera/*/Cache" }
+        ]
+      }
+    },
+    {
+      "id": "trash",
+      "titleKey": "Item.trash.Title",
+      "descriptionKey": "Item.trash.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": false,
+      "handler": "trash",
+      "parameters": {
+        "directories": ["$XDG_DATA_HOME/Trash"],
+        "minAgeDays": 0
+      }
+    },
+    {
+      "id": "user-logs",
+      "titleKey": "Item.user-logs.Title",
+      "descriptionKey": "Item.user-logs.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          {
+            "path": "$XDG_STATE_HOME",
+            "patterns": ["**/*.log", "**/*.log.*", "**/*.old", "**/*.gz"],
+            "minAgeDays": 30,
+            "excludeChildren": ["winscrub"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "system-logs",
+      "titleKey": "Item.system-logs.Title",
+      "descriptionKey": "Item.system-logs.Description",
+      "risk": "advanced",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          {
+            "path": "/var/log",
+            "patterns": ["**/*.log", "**/*.log.*", "**/*.old", "**/*.gz"],
+            "minAgeDays": 30,
+            "excludeChildren": ["winscrub"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "journal-vacuum",
+      "titleKey": "Item.journal-vacuum.Title",
+      "descriptionKey": "Item.journal-vacuum.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "journal",
+      "parameters": {
+        "action": "vacuumTime",
+        "value": "30d"
+      }
+    },
+    {
+      "id": "package-cache",
+      "titleKey": "Item.package-cache.Title",
+      "descriptionKey": "Item.package-cache.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          {
+            "path": "/var/cache/apt/archives",
+            "patterns": ["*.deb"],
+            "minAgeDays": 7,
+            "excludeChildren": ["partial", "lock"]
+          },
+          {
+            "path": "/var/cache/dnf",
+            "patterns": ["**/*.rpm"],
+            "minAgeDays": 7,
+            "excludeChildren": ["metadata_lock.pid"]
+          },
+          {
+            "path": "/var/cache/pacman/pkg",
+            "patterns": ["*.pkg.tar*"],
+            "minAgeDays": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "developer-caches",
+      "titleKey": "Item.developer-caches.Title",
+      "descriptionKey": "Item.developer-caches.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "$XDG_CACHE_HOME/pip", "deleteRoot": true },
+          { "path": "$XDG_CACHE_HOME/node-gyp", "deleteRoot": true },
+          { "path": "$XDG_CACHE_HOME/yarn", "deleteRoot": true },
+          { "path": "$XDG_CACHE_HOME/pnpm", "deleteRoot": true },
+          { "path": "$XDG_DATA_HOME/pnpm/store", "deleteRoot": true },
+          { "path": "$HOME/.npm/_cacache", "deleteRoot": true },
+          { "path": "$HOME/.npm/_npx", "deleteRoot": true },
+          { "path": "$HOME/.npm/_logs", "deleteRoot": true },
+          { "path": "$HOME/.cargo/registry/cache", "deleteRoot": true },
+          { "path": "$HOME/.gradle/caches", "deleteRoot": true },
+          { "path": "$HOME/.gradle/daemon", "deleteRoot": true },
+          { "path": "$HOME/.m2/repository", "deleteRoot": true },
+          { "path": "$HOME/go/pkg/mod/cache/download", "deleteRoot": true },
+          { "path": "$HOME/.nuget/packages", "deleteRoot": true }
+        ]
+      }
+    }
+  ]
+}
