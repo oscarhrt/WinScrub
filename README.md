@@ -19,10 +19,6 @@ On Windows, WinScrub has two front ends that share a single cleanup engine: a WP
 application and a command-line tool. A Linux CLI is in active development with the same
 scan, review, and clean workflow.
 
-<p align="center">
-  <img src="https://winscrub.pages.dev/screenshots/cleaner-categories.jpg" alt="WinScrub cleanup categories with Safe and Caution risk badges" width="820">
-</p>
-
 ## Screenshots
 
 <p align="center">
