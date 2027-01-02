@@ -147,7 +147,6 @@ Release: 1
 Summary: Disk cleanup utility for Linux
 License: MIT
 URL: https://github.com/oscarhrt/WinScrub
-BuildArch: $rpm_arch
 AutoReqProv: no
 Requires: glibc >= 2.34
 Requires: libstdc++
@@ -179,7 +178,7 @@ install -D -m 0644 "%{_winscrub_linux_dir}/LICENSE" "%{buildroot}/usr/share/doc/
 - Release $version
 EOF
 
-rpmbuild --quiet -bb \
+rpmbuild --quiet -bb --target "$rpm_arch" \
   --define "_topdir $rpm_top" \
   --define "_winscrub_binary $binary" \
   --define "_winscrub_linux_dir $linux_dir" \
