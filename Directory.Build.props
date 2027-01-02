@@ -9,13 +9,13 @@
     <Product>WinScrub</Product>
     <Company>OscarHRT</Company>
     <Copyright>Copyright © 2026 OscarHRT</Copyright>
-    <Version>0.1.1</Version>
-    <FileVersion>0.1.1</FileVersion>
+    <Version>0.1.2</Version>
+    <FileVersion>0.1.2</FileVersion>
     <!-- InformationalVersion without source-revision suffix for SignPath verification.
          The SDK appends "+<git sha>" to InformationalVersion (which becomes the PE
          ProductVersion) unless IncludeSourceRevisionInInformationalVersion is disabled;
          SignPath's product-version="${version}" is an exact match, so the suffix must not leak. -->
-    <InformationalVersion>0.1.1</InformationalVersion>
+    <InformationalVersion>0.1.2</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
 
