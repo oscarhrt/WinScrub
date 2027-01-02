@@ -5,7 +5,10 @@
 
 #define AppName "WinScrub"
 #define AppPublisher "OscarHRT"
-#define AppVersion "0.1.1"
+; Allow the release workflow to override the version with /DAppVersion=<version>.
+#ifndef AppVersion
+  #define AppVersion "0.1.2"
+#endif
 #define AppExeName "WinScrub.exe"
 #define CliExeName "cli.winscrub.exe"
 
@@ -45,6 +48,8 @@ Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"
 Name: "russian"; MessagesFile: "compiler:Languages\Russian.isl"
 Name: "italian"; MessagesFile: "compiler:Languages\Italian.isl"
 Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
+Name: "chinesesimplified"; MessagesFile: "Languages\ChineseSimplified.isl"
+Name: "chinesetraditional"; MessagesFile: "Languages\ChineseTraditional.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
@@ -68,8 +73,12 @@ Name: "{userappdata}\Microsoft\Internet Explorer\Quick Launch\{#AppName}"; Filen
 [Run]
 ; Install .NET Framework 4.8 if missing on legacy Windows
 Filename: "{tmp}\NDP48-x86-x64-AllOS-ENU.exe"; Parameters: "/q /norestart /ChainingPackage ""WinScrub Setup"""; StatusMsg: "Installing .NET Framework 4.8..."; Flags: waituntilterminated runascurrentuser; Check: NeedsDotNet48Bootstrap
-; Launch WinScrub after install (optional)
-Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
+; Launch WinScrub after install (optional).
+; postinstall entries default to the original (non-elevated) user token, but
+; WinScrub.exe requires administrator via its manifest; launching it that way
+; fails with CreateProcess error 740. runascurrentuser inherits Setup's
+; elevated token and shellexec lets Windows handle elevation if needed.
+Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(AppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent runascurrentuser shellexec
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"
