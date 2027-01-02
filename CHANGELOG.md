@@ -6,6 +6,8 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.1.2] - 2027-01-02
+
 ### Changed
 
 - UI refresh: bundled the Montserrat font (with tabular figures for aligned numbers),
@@ -13,6 +15,25 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
   all pages and dialogs, and limited each page to one primary-colour button.
 - Replaced the letter logo next to the WinScrub title (sidebar and About page)
   with a broom glyph.
+- Cleaner page: the drive check boxes now show the drive letter and volume label
+  (e.g. `C: (Windows)`) in addition to total and free space.
+- Installer: added Simplified Chinese and Traditional Chinese translations.
+
+### Fixed
+
+- Installer: the "Launch WinScrub" option on the finish page failed with
+  "CreateProcess failed; code 740" because the post-install launch used the
+  non-elevated user token. It now runs with the installer's elevated token,
+  so WinScrub starts after setup.
+- First launch: after answering the telemetry prompt the main window never opened and
+  the process exited. The app now waits for the main window instead of treating the
+  closing prompt as the last window.
+- Scan: `0 B` predictions on categories that list per-file results are fixed.
+
+### Added
+
+- Cleaner page: cancel button in the progress panel to abort an ongoing scan or clean
+  operation (including one-click mode clean phase).
 
 ## [0.1.1] - 2027-01-01
 
