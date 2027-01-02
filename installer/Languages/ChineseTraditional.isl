@@ -243,7 +243,7 @@ ArchiveUnsupportedFormat=不支援的壓縮檔格式。
 WizardPreparing=準備安裝程式
 PreparingDesc=安裝程式準備將 [name] 安裝到您的電腦上。
 PreviousInstallNotCompleted=先前的安裝/解除安裝尚未完成，您必須重新啟動電腦以完成該安裝。%n%n在重新啟動電腦之後，請再次執行安裝程式以完成 [name] 的安裝。
-CannotContinue=安裝程式無法繼續，請按一下 [取消] 離開。
+CannotContinue=安裝程式無法繼續。請按一下 [取消] 離開。
 ApplicationsFound=下面的應用程式正在使用安裝程式所需要更新的檔案。建議您允許安裝程式自動關閉這些應用程式。
 ApplicationsFound2=下面的應用程式正在使用安裝程式所需要更新的檔案。建議您允許安裝程式自動關閉這些應用程式。當安裝過程結束後，安裝程式將會嘗試重新啟動這些應用程式。
 CloseApplications=自動關閉應用程式(&A)
@@ -257,7 +257,7 @@ InstallingLabel=請稍候，安裝程式正在將 [name] 安裝到您的電腦�
 
 ; *** "Setup Completed" wizard page
 FinishedHeadingLabel=正在完成 [name] 安裝程式
-FinishedLabelNoIcons=安裝程式已經將 [name] 安裝在您的電腦中。
+FinishedLabelNoIcons=安裝程式已經將 [name] 安裝在您的電腦上。
 FinishedLabel=安裝程式已經將 [name] 安裝在您的電腦中，您可以選取程式的捷徑來執行該應用程式。
 ClickFinish=按一下 [完成] 以結束安裝程式。
 FinishedRestartLabel=要完成 [name] 的安裝，安裝程式必須重新啟動您的電腦。您想要現在重新啟動電腦嗎?
