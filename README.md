@@ -73,11 +73,11 @@ self-contained.
 
 ## Roadmap
 
-WinScrub is Windows-only today, and Windows remains the focus through the 1.0 release.
-A **Linux version is planned for later**, after the Windows feature set stabilises; it will
-reuse the same scan → review → clean workflow and risk-tier model, adapted to Linux cleanup
-targets (package manager caches, journal logs, thumbnail caches, trash, and similar).
-There is no release date yet. See the [roadmap](docs/roadmap.md) for the current plan.
+Windows remains the primary platform through the 1.0 release. A **Linux version is in
+active development** and its first release is expected today (2027-01-02). It reuses the
+same scan → review → clean workflow and risk-tier model, adapted to Linux cleanup targets
+(package manager caches, journal logs, thumbnail caches, trash, and similar).
+See the [roadmap](docs/roadmap.md) for the current plan.
 
 ## Installation
 
