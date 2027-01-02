@@ -59,7 +59,7 @@
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <CheckBox Content="{Binding CapacityText}" IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                            <CheckBox Content="{Binding DisplayText}" IsChecked="{Binding IsSelected, Mode=TwoWay}"
                                       Margin="0,0,16,8"/>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
@@ -115,6 +115,8 @@
                 Visibility="{Binding IsProgressVisible, Converter={StaticResource BoolToVisibility}}">
             <StackPanel>
                 <DockPanel Margin="0,0,0,8" LastChildFill="True">
+                    <Button DockPanel.Dock="Right" Content="{Binding CancelText}" Click="OnCancel" Style="{DynamicResource SecondaryButton}"
+                            Margin="12,0,0,0" Padding="8,0" MinWidth="80"/>
                     <TextBlock DockPanel.Dock="Right" Text="{Binding ProgressPercentText}" FontWeight="SemiBold"
                                Foreground="{DynamicResource AccentBrush}" Margin="12,0,0,0"/>
                     <TextBlock Text="{Binding ProgressText}" TextTrimming="CharacterEllipsis"/>
