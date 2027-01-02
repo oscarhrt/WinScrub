@@ -166,6 +166,7 @@ public sealed class DriveRow : ObservableObject
         TotalBytes = drive.TotalBytes;
         FreeBytes = drive.FreeBytes;
         Available = drive.Available;
+        VolumeLabel = drive.VolumeLabel ?? string.Empty;
         isSelected = drive.Available;
     }
 
@@ -177,6 +178,11 @@ public sealed class DriveRow : ObservableObject
 
     public bool Available { get; }
 
+    /// <summary>
+    /// Volume label (e.g. "Windows"), or empty when the drive has none.
+    /// </summary>
+    public string VolumeLabel { get; }
+
     public bool IsSelected
     {
         get => isSelected;
@@ -184,6 +190,18 @@ public sealed class DriveRow : ObservableObject
     }
 
     public string CapacityText => UiStrings.Format("Drive.Capacity", ByteFormat.Format(TotalBytes), ByteFormat.Format(FreeBytes));
+
+    /// <summary>
+    /// Drive letter plus volume label, e.g. "C:" or "D: (Data)".
+    /// </summary>
+    public string DriveName => string.IsNullOrWhiteSpace(VolumeLabel)
+        ? Letter + ":"
+        : Letter + ": (" + VolumeLabel + ")";
+
+    /// <summary>
+    /// Text shown in the drive check box: letter, volume label and capacity.
+    /// </summary>
+    public string DisplayText => DriveName + " — " + CapacityText;
 
     /// <summary>
     /// Public property-change raise for sibling view models.
