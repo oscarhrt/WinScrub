@@ -128,7 +128,7 @@ public partial class SettingsPage : UserControl
 
     private void ApplyTexts()
     {
-        PageTitleText.Text = UiStringsBridge.Get("Nav.Settings");
+        PageTitleText.Text = UiStringsBridge.Get("Settings.Title");
         SubtitleText.Text = UiStringsBridge.Get("Settings.Subtitle");
         GeneralHeader.Text = UiStringsBridge.Get("Settings.Section.General");
         LanguageLabel.Text = UiStringsBridge.Get("Settings.Language");
