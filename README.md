@@ -210,7 +210,7 @@ dotnet test WinScrub.sln
 
 WinScrub releases are not code-signed yet. Until signing is in place, Windows
 SmartScreen may show a warning when you first run the installer or executables; verify
-downloads against the SHA256 checksums published with each release. The SignPath Foundation application submitted on 2027-01-01 was declined on the same day because the project does not yet have enough public visibility; meetings stay unsigned until a later application is accepted or another signing route is chosen.
+downloads against the SHA256 checksums published with each release. The SignPath Foundation application submitted on 2027-01-01 was declined on the same day because the project does not yet have enough public visibility; releases stay unsigned until a later application is accepted or another signing route is chosen.
 
 The artifacts intended to be signed are the GUI executable (`WinScrub.exe`), the CLI
 executable (`cli.winscrub.exe`), and the per-architecture Inno Setup installers. Every
