@@ -43,7 +43,7 @@ public partial class AboutPage : UserControl
 
     private void ApplyTexts()
     {
-        PageTitleText.Text = UiStringsBridge.Get("Nav.About");
+        PageTitleText.Text = UiStringsBridge.Get("About.Title");
         SubtitleText.Text = UiStringsBridge.Get("About.Subtitle");
         VersionText.Text = viewModel.VersionText;
         CopyrightText.Text = UiStringsBridge.Get("About.Copyright");
