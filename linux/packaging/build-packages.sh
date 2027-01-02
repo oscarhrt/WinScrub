@@ -89,6 +89,9 @@ done
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 linux_dir="$(cd "$script_dir/.." && pwd)"
+# rpmbuild runs its %install script from a temporary build directory, so every
+# path embedded in the spec must be absolute.
+binary="$(cd "$(dirname "$binary")" && pwd)/$(basename "$binary")"
 mkdir -p "$out_dir"
 out_dir="$(cd "$out_dir" && pwd)"
 stage="$(mktemp -d)"
