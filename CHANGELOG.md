@@ -11,11 +11,11 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
 ### Added
 
 - Linux CLI (`winscrub`), an independent project under `linux/` with its own solution,
-  tests and CI, now part of the **0.1.3** release: x64 and ARM64 tar.gz builds are attached
-  to the same GitHub Release as the Windows installers and portable ZIPs. The Windows
-  solution is not modified. See `linux/README.md` and `linux/CHANGELOG.md` for the command
-  set, Linux cleanup items, safety model (no sudo, no restore point, permanent deletion)
-  and release process.
+  tests and CI, now part of the **0.1.3** release: x64 and ARM64 tar.gz builds and native
+  `.deb`/`.rpm` packages are attached to the same GitHub Release as the Windows installers
+  and portable ZIPs. The Windows solution is not modified. See `linux/README.md` and
+  `linux/CHANGELOG.md` for the command set, Linux cleanup items, safety model (no sudo, no
+  restore point, permanent deletion) and release process.
 - Linux support review `docs/linux-support.txt`: supported distributions, architectures,
   installation, cleanup differences, permissions and known limitations.
 

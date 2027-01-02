@@ -12,6 +12,11 @@ the Windows builds.
 
 ### Added
 
+- Native release packages for both targets: `winscrub_<version>_amd64.deb` /
+  `winscrub_<version>_arm64.deb` and `winscrub-<version>-1.x86_64.rpm` /
+  `winscrub-<version>-1.aarch64.rpm`, each with a `.sha256` file and included in
+  `SHA256SUMS-linux.txt`. Packages install `/usr/bin/winscrub` plus README, CHANGELOG and
+  LICENSE under `/usr/share/doc/winscrub`.
 - `packageManager` handler for the package-cache item: uses the official `apt-get clean`,
   `dnf clean packages` and `pacman -Sc --noconfirm` commands, refuses to run while another
   package-manager transaction is active, and never resolves commands through `PATH`.

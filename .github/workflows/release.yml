@@ -264,6 +264,11 @@ jobs:
             -p:Version="$version" \
             -o "dist/$rid"
 
+      - name: Install package tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends rpm
+
       - name: Package and checksum
         run: |
           set -euo pipefail
@@ -275,6 +280,9 @@ jobs:
           cp linux/README.md linux/LICENSE "dist/package/${name}/"
           tar -C dist/package -czf "dist/${name}.tar.gz" "${name}"
           (cd dist && sha256sum "${name}.tar.gz" > "${name}.tar.gz.sha256")
+          bash linux/packaging/build-packages.sh \
+            --rid "$rid" --version "$version" \
+            --binary "dist/${rid}/winscrub" --out-dir dist
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -282,7 +290,11 @@ jobs:
           name: release-linux-${{ matrix.rid }}
           path: |
             dist/*.tar.gz
-            dist/*.sha256
+            dist/*.tar.gz.sha256
+            dist/*.deb
+            dist/*.deb.sha256
+            dist/*.rpm
+            dist/*.rpm.sha256
           if-no-files-found: error
           retention-days: 30
 
@@ -346,7 +358,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          files=(./artifacts/*.tar.gz.sha256)
+          files=(./artifacts/*.tar.gz.sha256 ./artifacts/*.deb.sha256 ./artifacts/*.rpm.sha256)
           if [ ${#files[@]} -eq 0 ]; then
             echo "No Linux checksum files found." >&2
             exit 1
@@ -374,6 +386,10 @@ jobs:
             ./artifacts/WinScrub-*-portable.zip
             ./artifacts/winscrub-*.tar.gz
             ./artifacts/winscrub-*.tar.gz.sha256
+            ./artifacts/winscrub_*.deb
+            ./artifacts/winscrub_*.deb.sha256
+            ./artifacts/winscrub-*.rpm
+            ./artifacts/winscrub-*.rpm.sha256
             ./artifacts/SHA256SUMS-*.txt
             ./artifacts/WinScrub-*-sbom.json
           body: |
@@ -397,8 +413,16 @@ jobs:
             - `winscrub-${{ github.event.inputs.version }}-linux-x64.tar.gz` — Linux x64
             - `winscrub-${{ github.event.inputs.version }}-linux-arm64.tar.gz` — Linux ARM64
 
+            **Linux packages (deb/rpm):**
+            - `winscrub_${{ github.event.inputs.version }}_amd64.deb` — Debian/Ubuntu x64
+            - `winscrub_${{ github.event.inputs.version }}_arm64.deb` — Debian/Ubuntu ARM64
+            - `winscrub-${{ github.event.inputs.version }}-1.x86_64.rpm` — Fedora/RHEL x64
+            - `winscrub-${{ github.event.inputs.version }}-1.aarch64.rpm` — Fedora/RHEL ARM64
+
             Each archive contains the self-contained `winscrub` CLI, `README.md`, and `LICENSE`.
-            Extract it, then run `winscrub version` or install it as described in the Linux README.
+            Extract it and run `winscrub version`, or install a package with
+            `sudo apt install ./winscrub_*.deb` or `sudo dnf install ./winscrub-*.rpm`
+            (both install `/usr/bin/winscrub` and documentation under `/usr/share/doc/winscrub`).
 
             ### Verification
 

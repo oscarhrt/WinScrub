@@ -81,6 +81,11 @@ jobs:
             -p:Version="$version" \
             -o "dist/$rid"
 
+      - name: Install package tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends rpm
+
       - name: Package and checksum
         run: |
           set -euo pipefail
@@ -92,6 +97,9 @@ jobs:
           cp linux/README.md linux/LICENSE "dist/package/${name}/"
           tar -C dist/package -czf "dist/${name}.tar.gz" "${name}"
           (cd dist && sha256sum "${name}.tar.gz" > "${name}.tar.gz.sha256")
+          bash linux/packaging/build-packages.sh \
+            --rid "$rid" --version "$version" \
+            --binary "dist/${rid}/winscrub" --out-dir dist
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -99,7 +107,11 @@ jobs:
           name: release-${{ matrix.rid }}
           path: |
             dist/*.tar.gz
-            dist/*.sha256
+            dist/*.tar.gz.sha256
+            dist/*.deb
+            dist/*.deb.sha256
+            dist/*.rpm
+            dist/*.rpm.sha256
           if-no-files-found: error
 
   release:
@@ -120,7 +132,7 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
           cd release
-          files=(*.tar.gz.sha256)
+          files=(*.tar.gz.sha256 *.deb.sha256 *.rpm.sha256)
           if [ ${#files[@]} -eq 0 ]; then
             echo "No Linux checksum files found." >&2
             exit 1
@@ -137,6 +149,10 @@ jobs:
           gh release upload "$tag" \
             release/winscrub-*.tar.gz \
             release/winscrub-*.tar.gz.sha256 \
+            release/winscrub_*.deb \
+            release/winscrub_*.deb.sha256 \
+            release/winscrub-*.rpm \
+            release/winscrub-*.rpm.sha256 \
             release/SHA256SUMS-linux.txt \
             --clobber \
             --repo "${{ github.repository }}"

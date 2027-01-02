@@ -27,17 +27,25 @@ product at the repository root.
 
 Linux CLI assets are published in the same GitHub Release as WinScrub for Windows. Each
 release provides self-contained single-file executables (the .NET runtime is bundled; no
-.NET installation is required):
+.NET installation is required) and native packages:
 
 ```
 winscrub-<version>-linux-x64.tar.gz
 winscrub-<version>-linux-x64.tar.gz.sha256
 winscrub-<version>-linux-arm64.tar.gz
 winscrub-<version>-linux-arm64.tar.gz.sha256
+winscrub_<version>_amd64.deb
+winscrub_<version>_amd64.deb.sha256
+winscrub_<version>_arm64.deb
+winscrub_<version>_arm64.deb.sha256
+winscrub-<version>-1.x86_64.rpm
+winscrub-<version>-1.x86_64.rpm.sha256
+winscrub-<version>-1.aarch64.rpm
+winscrub-<version>-1.aarch64.rpm.sha256
 SHA256SUMS-linux.txt
 ```
 
-Verify and install:
+Verify and install a tarball:
 
 ```bash
 sha256sum -c SHA256SUMS-linux.txt
@@ -46,7 +54,18 @@ sudo install -m 0755 winscrub-0.1.3-linux-x64/winscrub /usr/local/bin/winscrub
 winscrub version
 ```
 
-Installing to `/usr/local/bin` needs `sudo`, but `winscrub` itself never calls `sudo`.
+Or install a native package (both install `/usr/bin/winscrub` and documentation under
+`/usr/share/doc/winscrub`):
+
+```bash
+sudo apt install ./winscrub_0.1.3_amd64.deb          # Debian/Ubuntu x64
+sudo apt install ./winscrub_0.1.3_arm64.deb          # Debian/Ubuntu ARM64
+sudo dnf install ./winscrub-0.1.3-1.x86_64.rpm       # Fedora/RHEL x64
+sudo dnf install ./winscrub-0.1.3-1.aarch64.rpm      # Fedora/RHEL ARM64
+winscrub version
+```
+
+Installing to a system directory needs `sudo`, but `winscrub` itself never calls `sudo`.
 
 ### Build from source
 
@@ -298,10 +317,13 @@ skipped.
 CI (`.github/workflows/linux-ci.yml`) builds and tests on Ubuntu and smoke-tests the
 published single-file binary in Ubuntu 22.04/24.04, Debian 12, Fedora and Arch Linux
 containers. The main `.github/workflows/release.yml` builds the Linux CLI for `linux-x64`
-and `linux-arm64` and attaches its tar.gz archives, `.sha256` files and
-`SHA256SUMS-linux.txt` to the same GitHub Release as the Windows installers and portable
-ZIPs. `.github/workflows/linux-release.yml` is a manual workflow for attaching Linux assets
-to an existing release. Neither workflow requires secrets.
+and `linux-arm64` and attaches its tar.gz archives, `.deb` and `.rpm` packages, `.sha256`
+files and `SHA256SUMS-linux.txt` to the same GitHub Release as the Windows installers and
+portable ZIPs. `.github/workflows/linux-release.yml` is a manual workflow for attaching
+Linux assets to an existing release. Neither workflow requires secrets. The `.deb`/`.rpm`
+packages are built by `linux/packaging/build-packages.sh` with `dpkg-deb` and `rpmbuild`
+(`rpm` is installed on the Ubuntu runner); the package version and architecture are taken
+from the workflow inputs and matrix.
 
 ### Releasing
 
@@ -316,7 +338,10 @@ The Linux CLI shares the WinScrub version number (`0.1.3` in
 
 Each archive is named `winscrub-<version>-<rid>.tar.gz` (for example
 `winscrub-0.1.3-linux-x64.tar.gz`), contains `winscrub`, `README.md` and `LICENSE`, and has
-a matching `.sha256` file.
+a matching `.sha256` file. Each run also produces
+`winscrub_<version>_{amd64,arm64}.deb` and
+`winscrub-<version>-1.{x86_64,aarch64}.rpm` packages with matching `.sha256` files and a
+combined `SHA256SUMS-linux.txt`.
 
 ## Project layout
 
@@ -326,6 +351,7 @@ linux/
 ├── Directory.Build.props               build settings, version, product metadata
 ├── README.md / CHANGELOG.md / LICENSE
 ├── docs/                               architecture, decisions, cleanup items
+├── packaging/build-packages.sh         builds .deb/.rpm release packages
 ├── src/WinScrub.Linux.Core/            manifest, engine, safety, storage, CLI support
 │   ├── Manifest/cleanup-items.json     embedded cleanup manifest
 │   └── Resources/Strings.resx          item titles and descriptions
