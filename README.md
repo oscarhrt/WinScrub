@@ -10,6 +10,8 @@ files, logs, dumps, and other obsolete data. It scans the drives you select, sho
 cleanup category with its reclaimable size and risk level, and removes only the categories
 you choose.
 
+Website: https://winscrub.pages.dev
+
 WinScrub has two front ends that share a single cleanup engine: a WPF desktop application
 and a command-line tool.
 
