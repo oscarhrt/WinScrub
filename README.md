@@ -2,11 +2,11 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/release-v0.1.2-brightgreen.svg)](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.2)
-[![Platform: Windows](https://img.shields.io/badge/platform-Windows%207%20%7C%208.1%20%7C%2010%20%7C%2011-blue.svg)](#platform-support)
+[![Platform: Windows and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue.svg)](#platform-support)
 [![Sponsor](https://img.shields.io/badge/%E2%9D%A4-Sponsor-ff69b4.svg)](#support)
 
-WinScrub is a Windows disk cleanup utility for reclaiming space from caches, temporary
-files, logs, dumps, and other obsolete data. It scans the drives you select, shows every
+WinScrub is a disk cleanup utility for Windows and Linux, reclaiming space from caches,
+temporary files, logs, dumps, and other obsolete data. It scans the drives you select, shows every
 cleanup category with its reclaimable size and risk level, and removes only the categories
 you choose.
 
