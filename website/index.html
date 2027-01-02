@@ -126,6 +126,14 @@
   .faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-bottom:12px}
   .faq summary{cursor:pointer;font-weight:600;font-size:16px}
   .faq p{color:var(--muted);font-size:15px;margin-top:10px}
+
+  .shot{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);background:var(--card)}
+  .shot img{display:block;width:100%;height:auto}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:840px){.gallery{grid-template-columns:1fr}}
+  .gallery figure{margin:0}
+  .gallery figcaption{color:var(--muted);font-size:14px;margin-top:10px}
+  .gallery .shot{box-shadow:none}
 </style>
 </head>
 <body>
@@ -133,6 +141,7 @@
   <nav>
     <a class="logo" href="#"><span class="mark">W</span>WinScrub</a>
     <div class="navlinks">
+      <a href="#screenshots">Screenshots</a>
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#categories">What it cleans</a>
@@ -155,19 +164,7 @@
       <p class="meta">Windows 7 SP1 / 8.1 / 10 / 11 · x64, x86 &amp; ARM64 · GUI + CLI · 11 languages</p>
     </div>
 
-    <div class="mock" aria-hidden="true">
-      <div class="bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>&nbsp;WinScrub — Scan results</div>
-      <div class="body">
-        <div class="drive"><b>Local Disk (C:)</b><span>37.2 GB free of 237 GB</span></div>
-        <div class="meter"><i></i></div>
-        <div class="row on"><span class="cb"></span><div class="name">Temporary files<small>Windows Temp, app caches</small></div><span class="pill safe">SAFE</span><span class="size">4.21 GB</span></div>
-        <div class="row on"><span class="cb"></span><div class="name">Windows Update cache<small>Downloaded update packages</small></div><span class="pill safe">SAFE</span><span class="size">2.87 GB</span></div>
-        <div class="row on"><span class="cb"></span><div class="name">Browser caches<small>Chrome, Edge, Firefox</small></div><span class="pill careful">CAUTION</span><span class="size">1.54 GB</span></div>
-        <div class="row"><span class="cb"></span><div class="name">Recycle Bin<small>Check before emptying</small></div><span class="pill careful">CAUTION</span><span class="size">906 MB</span></div>
-        <div class="row"><span class="cb"></span><div class="name">Old Windows installation<small>Windows.old — rollback goes away</small></div><span class="pill risky">ADVANCED</span><span class="size">12.6 GB</span></div>
-      </div>
-      <div class="foot"><span class="total">Selected: <b>8.62 GB</b> to reclaim</span><button class="clean" type="button">Clean now</button></div>
-    </div>
+    <div class="shot"><img src="screenshots/cleaning-progress.jpg" alt="WinScrub cleaning in progress, showing cleanup categories with risk tiers and reclaimable sizes" width="1000" height="672"></div>
   </header>
 
 
@@ -178,6 +175,20 @@
     <div class="stat"><b>3</b><span>architectures</span></div>
     <div class="stat"><b>$0</b><span>free, MIT licensed</span></div>
   </div>
+
+
+  <section id="screenshots">
+    <h2>Screenshots</h2>
+    <p class="lead">The real app, version 0.1.2 — no mockups. Every category shows what it is, its risk tier, and how much space it holds before you delete anything.</p>
+    <div class="gallery">
+      <figure><div class="shot"><img src="screenshots/cleaner-categories.jpg" alt="WinScrub cleanup categories with Safe and Caution risk badges" loading="lazy" width="1000" height="719"></div>
+      <figcaption>45 categories, each labelled Safe, Caution or Advanced. Only Safe items are ticked by default.</figcaption></figure>
+      <figure><div class="shot"><img src="screenshots/cleaning-progress.jpg" alt="WinScrub cleaning progress bar with per-category sizes" loading="lazy" width="1000" height="672"></div>
+      <figcaption>Cleaning in progress: reclaimable total up front, per-category sizes, cancel any time.</figcaption></figure>
+      <figure><div class="shot"><img src="screenshots/cleaner-start.jpg" alt="WinScrub main window before scanning" loading="lazy" width="946" height="633"></div>
+      <figcaption>Pick your drives, scan, review, clean — plus a one-click mode for Safe items only.</figcaption></figure>
+    </div>
+  </section>
 
   <section id="features">
     <h2>Cleanup you can actually trust</h2>

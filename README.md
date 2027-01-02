@@ -15,6 +15,15 @@ Website: https://winscrub.pages.dev
 WinScrub has two front ends that share a single cleanup engine: a WPF desktop application
 and a command-line tool.
 
+## Screenshots
+
+<p align="center">
+  <img src="https://winscrub.pages.dev/screenshots/cleaner-categories.jpg" alt="WinScrub cleanup categories with Safe and Caution risk badges" width="820">
+</p>
+<p align="center">
+  <img src="https://winscrub.pages.dev/screenshots/cleaning-progress.jpg" alt="WinScrub cleaning in progress with per-category sizes" width="820">
+</p>
+
 ## Status
 
 WinScrub [v0.1.2](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.2) is the latest
