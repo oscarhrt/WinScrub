@@ -108,7 +108,7 @@ public sealed class WindowsPlatform : IPlatform
                 return null;
             }
 
-            return new DriveSpace(letter, driveInfo.TotalSize, driveInfo.AvailableFreeSpace);
+            return new DriveSpace(letter, driveInfo.TotalSize, driveInfo.AvailableFreeSpace, driveInfo.VolumeLabel);
         }
         catch (Exception ex) when (ex is ArgumentException
                                        || ex is IOException
