@@ -1,20 +1,27 @@
 # WinScrub
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v0.1.2-brightgreen.svg)](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.2)
+[![Latest release](https://img.shields.io/github/v/release/oscarhrt/WinScrub?color=brightgreen)](https://github.com/oscarhrt/WinScrub/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/oscarhrt/WinScrub/total?color=blue)](https://github.com/oscarhrt/WinScrub/releases)
+[![Stars](https://img.shields.io/github/stars/oscarhrt/WinScrub?style=flat&color=yellow)](https://github.com/oscarhrt/WinScrub/stargazers)
 [![Platform: Windows and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue.svg)](#platform-support)
 [![Sponsor](https://img.shields.io/badge/%E2%9D%A4-Sponsor-ff69b4.svg)](#support)
 
 WinScrub is a disk cleanup utility for Windows and Linux, reclaiming space from caches,
 temporary files, logs, dumps, and other obsolete data. It scans the drives you select, shows every
 cleanup category with its reclaimable size and risk level, and removes only the categories
-you choose.
+you choose. No scareware, no "1,248 problems found", no upsells — every category shows
+what it is, how much space it holds, and how risky it is before you delete anything.
 
 Website: https://winscrub.pages.dev
 
 On Windows, WinScrub has two front ends that share a single cleanup engine: a WPF desktop
 application and a command-line tool. A Linux CLI is in active development with the same
 scan, review, and clean workflow.
+
+<p align="center">
+  <img src="https://winscrub.pages.dev/screenshots/cleaner-categories.jpg" alt="WinScrub cleanup categories with Safe and Caution risk badges" width="820">
+</p>
 
 ## Screenshots
 
