@@ -77,7 +77,7 @@ public sealed class CleanupScanner
             var driveSpace = _platform.GetDrive(drive);
             if (driveSpace is not null)
             {
-                driveInfos.Add(new DriveScanInfo(driveSpace.Letter, driveSpace.TotalBytes, driveSpace.FreeBytes, true));
+                driveInfos.Add(new DriveScanInfo(driveSpace.Letter, driveSpace.TotalBytes, driveSpace.FreeBytes, true, driveSpace.VolumeLabel));
             }
             else
             {
