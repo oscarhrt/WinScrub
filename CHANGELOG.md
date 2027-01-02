@@ -6,6 +6,11 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- Replaced the letter logo next to the WinScrub title (sidebar and About page)
+  with a broom glyph.
+
 ## [0.1.1] - 2027-01-01
 
 ### Fixed
