@@ -241,4 +241,46 @@
   <data name="Item.windows-store-cache.Description" xml:space="preserve">
     <value>Локальный кэш и временное состояние приложения Microsoft Store для текущего пользователя.</value>
   </data>
+  <data name="Item.gpu-shader-cache.Title" xml:space="preserve">
+    <value>Кэши шейдеров GPU</value>
+  </data>
+  <data name="Item.gpu-shader-cache.Description" xml:space="preserve">
+    <value>Кэши шейдеров, созданные графическими драйверами NVIDIA, AMD и Intel для текущего пользователя. Игры и приложения пересоздают их при следующем запуске.</value>
+  </data>
+  <data name="Item.driver-installer-cache.Title" xml:space="preserve">
+    <value>Кэш установщиков драйверов</value>
+  </data>
+  <data name="Item.driver-installer-cache.Description" xml:space="preserve">
+    <value>Кэши загрузки и извлечения, оставленные установщиками драйверов NVIDIA, AMD и Intel. Установленные драйверы не затрагиваются.</value>
+  </data>
+  <data name="Item.unimportant-system-log.Title" xml:space="preserve">
+    <value>Неважные системные журналы</value>
+  </data>
+  <data name="Item.unimportant-system-log.Description" xml:space="preserve">
+    <value>Журналы обслуживания компонентов (CBS), DISM и установки, которые можно безопасно удалить. Важная история событий и ошибок сохраняется.</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Title" xml:space="preserve">
+    <value>Кэш исправлений Windows Installer</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Description" xml:space="preserve">
+    <value>Кэшированные исправления установщика в папке Windows Installer и загруженные установочные пакеты. Установленные приложения не затрагиваются.</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Title" xml:space="preserve">
+    <value>Кэш синхронизации OneDrive</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Description" xml:space="preserve">
+    <value>Журналы механизма синхронизации OneDrive для текущего пользователя. Синхронизированные файлы, база данных синхронизации и облачные файлы не затрагиваются.</value>
+  </data>
+  <data name="Item.phone-connect-cache.Title" xml:space="preserve">
+    <value>Кэш подключения телефона</value>
+  </data>
+  <data name="Item.phone-connect-cache.Description" xml:space="preserve">
+    <value>Локальный кэш и временное состояние приложения Phone Link (Ваш телефон) для текущего пользователя.</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Title" xml:space="preserve">
+    <value>Кэш подсистем Windows</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Description" xml:space="preserve">
+    <value>Кэш и временное состояние приложения Windows Subsystem for Linux. Виртуальные диски (VHDX) и установленные дистрибутивы не удаляются.</value>
+  </data>
 </root>

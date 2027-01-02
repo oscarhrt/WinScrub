@@ -334,7 +334,7 @@ public sealed class StorageTests
     private static void AssertDefaults(AppSettings settings)
     {
         Assert.AreEqual("system", settings.UiLanguage);
-        Assert.AreEqual("system", settings.Theme);
+        Assert.AreEqual("light", settings.Theme);
         Assert.AreEqual("standard", settings.DefaultCleaningMode);
         Assert.AreEqual(LogLevel.Info, settings.LogLevel);
         Assert.AreEqual("", settings.LogDirectory);

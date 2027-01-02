@@ -387,5 +387,75 @@ namespace WinScrub.Core.Resources
         /// </summary>
         public static string Item_windows_store_cache_Description => Get("Item.windows-store-cache.Description");
 
+        /// <summary>
+        /// Looks up 'Item.gpu-shader-cache.Title'.
+        /// </summary>
+        public static string Item_gpu_shader_cache_Title => Get("Item.gpu-shader-cache.Title");
+
+        /// <summary>
+        /// Looks up 'Item.gpu-shader-cache.Description'.
+        /// </summary>
+        public static string Item_gpu_shader_cache_Description => Get("Item.gpu-shader-cache.Description");
+
+        /// <summary>
+        /// Looks up 'Item.driver-installer-cache.Title'.
+        /// </summary>
+        public static string Item_driver_installer_cache_Title => Get("Item.driver-installer-cache.Title");
+
+        /// <summary>
+        /// Looks up 'Item.driver-installer-cache.Description'.
+        /// </summary>
+        public static string Item_driver_installer_cache_Description => Get("Item.driver-installer-cache.Description");
+
+        /// <summary>
+        /// Looks up 'Item.unimportant-system-log.Title'.
+        /// </summary>
+        public static string Item_unimportant_system_log_Title => Get("Item.unimportant-system-log.Title");
+
+        /// <summary>
+        /// Looks up 'Item.unimportant-system-log.Description'.
+        /// </summary>
+        public static string Item_unimportant_system_log_Description => Get("Item.unimportant-system-log.Description");
+
+        /// <summary>
+        /// Looks up 'Item.windows-installer-patch-cache.Title'.
+        /// </summary>
+        public static string Item_windows_installer_patch_cache_Title => Get("Item.windows-installer-patch-cache.Title");
+
+        /// <summary>
+        /// Looks up 'Item.windows-installer-patch-cache.Description'.
+        /// </summary>
+        public static string Item_windows_installer_patch_cache_Description => Get("Item.windows-installer-patch-cache.Description");
+
+        /// <summary>
+        /// Looks up 'Item.onedrive-sync-cache.Title'.
+        /// </summary>
+        public static string Item_onedrive_sync_cache_Title => Get("Item.onedrive-sync-cache.Title");
+
+        /// <summary>
+        /// Looks up 'Item.onedrive-sync-cache.Description'.
+        /// </summary>
+        public static string Item_onedrive_sync_cache_Description => Get("Item.onedrive-sync-cache.Description");
+
+        /// <summary>
+        /// Looks up 'Item.phone-connect-cache.Title'.
+        /// </summary>
+        public static string Item_phone_connect_cache_Title => Get("Item.phone-connect-cache.Title");
+
+        /// <summary>
+        /// Looks up 'Item.phone-connect-cache.Description'.
+        /// </summary>
+        public static string Item_phone_connect_cache_Description => Get("Item.phone-connect-cache.Description");
+
+        /// <summary>
+        /// Looks up 'Item.windows-subsystems-cache.Title'.
+        /// </summary>
+        public static string Item_windows_subsystems_cache_Title => Get("Item.windows-subsystems-cache.Title");
+
+        /// <summary>
+        /// Looks up 'Item.windows-subsystems-cache.Description'.
+        /// </summary>
+        public static string Item_windows_subsystems_cache_Description => Get("Item.windows-subsystems-cache.Description");
+
     }
 }

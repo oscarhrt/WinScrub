@@ -241,4 +241,46 @@
   <data name="Item.windows-store-cache.Description" xml:space="preserve">
     <value>目前使用者的 Microsoft Store 應用程式本機快取與暫存狀態。</value>
   </data>
+  <data name="Item.gpu-shader-cache.Title" xml:space="preserve">
+    <value>GPU 著色器快取</value>
+  </data>
+  <data name="Item.gpu-shader-cache.Description" xml:space="preserve">
+    <value>NVIDIA、AMD 與 Intel 顯示卡驅動程式為目前使用者建立的著色器快取。遊戲和應用程式會在下次啟動時重新建立。</value>
+  </data>
+  <data name="Item.driver-installer-cache.Title" xml:space="preserve">
+    <value>驅動程式安裝程式快取</value>
+  </data>
+  <data name="Item.driver-installer-cache.Description" xml:space="preserve">
+    <value>NVIDIA、AMD 與 Intel 驅動程式安裝程式留下的下載與解壓縮快取。已安裝的驅動程式絕不會被觸碰。</value>
+  </data>
+  <data name="Item.unimportant-system-log.Title" xml:space="preserve">
+    <value>非重要系統記錄</value>
+  </data>
+  <data name="Item.unimportant-system-log.Description" xml:space="preserve">
+    <value>元件服務（CBS）、DISM 與安裝程式記錄，可以安全清除。重要的事件與錯誤記錄會保留。</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Title" xml:space="preserve">
+    <value>Windows Installer 修補程式快取</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Description" xml:space="preserve">
+    <value>Windows Installer 資料夾下快取的安裝程式修補檔，以及已下載的安裝套件。已安裝的應用程式絕不會被觸碰。</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Title" xml:space="preserve">
+    <value>OneDrive 同步快取</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Description" xml:space="preserve">
+    <value>目前使用者的 OneDrive 同步引擎記錄。已同步的檔案、同步資料庫與雲端檔案絕不會被觸碰。</value>
+  </data>
+  <data name="Item.phone-connect-cache.Title" xml:space="preserve">
+    <value>手機連線快取</value>
+  </data>
+  <data name="Item.phone-connect-cache.Description" xml:space="preserve">
+    <value>目前使用者的 Phone Link（您的手機）應用程式本機快取與暫存狀態。</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Title" xml:space="preserve">
+    <value>Windows 子系統快取</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Description" xml:space="preserve">
+    <value>Windows Subsystem for Linux 應用程式的快取與暫存狀態。虛擬磁碟（VHDX）與已安裝的發行版絕不會被刪除。</value>
+  </data>
 </root>

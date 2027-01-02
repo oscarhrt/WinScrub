@@ -85,7 +85,7 @@ public sealed class AppSettings
     /// <summary>
     /// Theme: <c>system</c>, <c>light</c> or <c>dark</c>.
     /// </summary>
-    public string Theme { get; set; } = "system";
+    public string Theme { get; set; } = "light";
 
     /// <summary>
     /// Default cleaning mode: <c>standard</c> or <c>oneClick</c>.

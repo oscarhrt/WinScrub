@@ -241,4 +241,46 @@
   <data name="Item.windows-store-cache.Description" xml:space="preserve">
     <value>現在のユーザーの Microsoft Store アプリのローカル キャッシュと一時的な状態です。</value>
   </data>
+  <data name="Item.gpu-shader-cache.Title" xml:space="preserve">
+    <value>GPU シェーダー キャッシュ</value>
+  </data>
+  <data name="Item.gpu-shader-cache.Description" xml:space="preserve">
+    <value>NVIDIA、AMD、Intel のグラフィックス ドライバーが現在のユーザー向けに作成したシェーダー キャッシュ。ゲームやアプリケーションは次回の起動時に再構築します。</value>
+  </data>
+  <data name="Item.driver-installer-cache.Title" xml:space="preserve">
+    <value>ドライバー インストーラーのキャッシュ</value>
+  </data>
+  <data name="Item.driver-installer-cache.Description" xml:space="preserve">
+    <value>NVIDIA、AMD、Intel のドライバー インストーラーが残したダウンロードと展開のキャッシュ。インストール済みのドライバーには一切触れません。</value>
+  </data>
+  <data name="Item.unimportant-system-log.Title" xml:space="preserve">
+    <value>重要でないシステム ログ</value>
+  </data>
+  <data name="Item.unimportant-system-log.Description" xml:space="preserve">
+    <value>コンポーネント サービス（CBS）、DISM、セットアップのログで、安全に消去できます。重要なイベントやエラーの履歴は保持されます。</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Title" xml:space="preserve">
+    <value>Windows インストーラー パッチ キャッシュ</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Description" xml:space="preserve">
+    <value>Windows インストーラー フォルダー内にキャッシュされたインストーラー パッチと、ダウンロードされたインストール パッケージ。インストール済みのアプリケーションには一切触れません。</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Title" xml:space="preserve">
+    <value>OneDrive 同期キャッシュ</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Description" xml:space="preserve">
+    <value>現在のユーザーの OneDrive 同期エンジンのログ。同期済みファイル、同期データベース、クラウド ファイルには一切触れません。</value>
+  </data>
+  <data name="Item.phone-connect-cache.Title" xml:space="preserve">
+    <value>スマートフォン連携キャッシュ</value>
+  </data>
+  <data name="Item.phone-connect-cache.Description" xml:space="preserve">
+    <value>現在のユーザーの Phone Link（スマホ連携）アプリのローカル キャッシュと一時的な状態。</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Title" xml:space="preserve">
+    <value>Windows サブシステム キャッシュ</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Description" xml:space="preserve">
+    <value>Windows Subsystem for Linux アプリのキャッシュと一時的な状態。仮想ディスク（VHDX）とインストール済みのディストリビューションは削除されません。</value>
+  </data>
 </root>

@@ -241,4 +241,46 @@
   <data name="Item.windows-store-cache.Description" xml:space="preserve">
     <value>Lokaler Cache und temporärer Zustand der Microsoft Store-App für den aktuellen Benutzer.</value>
   </data>
+  <data name="Item.gpu-shader-cache.Title" xml:space="preserve">
+    <value>GPU-Shader-Cache</value>
+  </data>
+  <data name="Item.gpu-shader-cache.Description" xml:space="preserve">
+    <value>Shader-Caches, die NVIDIA-, AMD- und Intel-Grafiktreiber für den aktuellen Benutzer erstellt haben. Spiele und Anwendungen erstellen sie beim nächsten Start neu.</value>
+  </data>
+  <data name="Item.driver-installer-cache.Title" xml:space="preserve">
+    <value>Treiberinstallations-Cache</value>
+  </data>
+  <data name="Item.driver-installer-cache.Description" xml:space="preserve">
+    <value>Download- und Extraktions-Caches, die von NVIDIA-, AMD- und Intel-Treiberinstallationsprogrammen hinterlassen wurden. Installierte Treiber werden nicht berührt.</value>
+  </data>
+  <data name="Item.unimportant-system-log.Title" xml:space="preserve">
+    <value>Unwichtige Systemprotokolle</value>
+  </data>
+  <data name="Item.unimportant-system-log.Description" xml:space="preserve">
+    <value>Komponentenwartungs- (CBS), DISM- und Setupprotokolle, die sicher gelöscht werden können. Wichtige Ereignis- und Fehlerprotokolle bleiben erhalten.</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Title" xml:space="preserve">
+    <value>Windows Installer-Patchcache</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Description" xml:space="preserve">
+    <value>Zwischengespeicherte Installer-Patches im Windows Installer-Ordner und heruntergeladene Installationspakete. Installierte Anwendungen werden nicht berührt.</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Title" xml:space="preserve">
+    <value>OneDrive-Synchronisierungs-Cache</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Description" xml:space="preserve">
+    <value>Protokolle des OneDrive-Synchronisierungsmoduls für den aktuellen Benutzer. Synchronisierte Dateien, die Synchronisierungsdatenbank und Clouddateien werden nicht berührt.</value>
+  </data>
+  <data name="Item.phone-connect-cache.Title" xml:space="preserve">
+    <value>Telefonverbindungs-Cache</value>
+  </data>
+  <data name="Item.phone-connect-cache.Description" xml:space="preserve">
+    <value>Lokaler Cache und temporärer Zustand der Phone Link-App (Ihr Smartphone) für den aktuellen Benutzer.</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Title" xml:space="preserve">
+    <value>Windows-Subsystem-Cache</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Description" xml:space="preserve">
+    <value>Cache und temporärer Zustand der Windows Subsystem for Linux-App. Virtuelle Datenträger (VHDX) und installierte Distributionen werden nicht gelöscht.</value>
+  </data>
 </root>

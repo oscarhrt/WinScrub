@@ -561,6 +561,118 @@
           { "path": "%LOCALAPPDATA%\\Packages\\Microsoft.WindowsStore_8wekyb3d8bbwe\\TempState" }
         ]
       }
+    },
+    {
+      "id": "gpu-shader-cache",
+      "titleKey": "Item.gpu-shader-cache.Title",
+      "descriptionKey": "Item.gpu-shader-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\NVIDIA\\DXCache" },
+          { "path": "%LOCALAPPDATA%\\NVIDIA\\GLCache" },
+          { "path": "%LOCALAPPDATA%\\AMD\\DxCache" },
+          { "path": "%LOCALAPPDATA%\\AMD\\GLCache" },
+          { "path": "%LOCALAPPDATA%\\Intel\\ShaderCache" }
+        ]
+      }
+    },
+    {
+      "id": "driver-installer-cache",
+      "titleKey": "Item.driver-installer-cache.Title",
+      "descriptionKey": "Item.driver-installer-cache.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%PROGRAMDATA%\\NVIDIA Corporation\\Downloader" },
+          { "path": "%PROGRAMDATA%\\AMD" },
+          { "path": "%SYSTEMDRIVE%\\AMD" },
+          { "path": "%SYSTEMDRIVE%\\NVIDIA" }
+        ]
+      }
+    },
+    {
+      "id": "unimportant-system-log",
+      "titleKey": "Item.unimportant-system-log.Title",
+      "descriptionKey": "Item.unimportant-system-log.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "files",
+      "exclusiveGroup": "logs",
+      "parameters": {
+        "locations": [
+          { "path": "%WINDIR%\\Logs\\CBS" },
+          { "path": "%WINDIR%\\Logs\\DISM" },
+          { "path": "%WINDIR%\\Panther" }
+        ]
+      }
+    },
+    {
+      "id": "windows-installer-patch-cache",
+      "titleKey": "Item.windows-installer-patch-cache.Title",
+      "descriptionKey": "Item.windows-installer-patch-cache.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": true,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%WINDIR%\\Installer\\$PatchCache$" },
+          { "path": "%LOCALAPPDATA%\\Downloaded Installations" }
+        ]
+      }
+    },
+    {
+      "id": "onedrive-sync-cache",
+      "titleKey": "Item.onedrive-sync-cache.Title",
+      "descriptionKey": "Item.onedrive-sync-cache.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": false,
+      "handler": "files",
+      "exclusiveGroup": "onedrive",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\Microsoft\\OneDrive\\logs" }
+        ]
+      }
+    },
+    {
+      "id": "phone-connect-cache",
+      "titleKey": "Item.phone-connect-cache.Title",
+      "descriptionKey": "Item.phone-connect-cache.Description",
+      "risk": "safe",
+      "defaultSelected": true,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\Packages\\Microsoft.YourPhone_8wekyb3d8bbwe\\LocalCache" },
+          { "path": "%LOCALAPPDATA%\\Packages\\Microsoft.YourPhone_8wekyb3d8bbwe\\TempState" }
+        ]
+      }
+    },
+    {
+      "id": "windows-subsystems-cache",
+      "titleKey": "Item.windows-subsystems-cache.Title",
+      "descriptionKey": "Item.windows-subsystems-cache.Description",
+      "risk": "caution",
+      "defaultSelected": false,
+      "requiresAdmin": false,
+      "handler": "files",
+      "parameters": {
+        "locations": [
+          { "path": "%LOCALAPPDATA%\\Packages\\MicrosoftCorporationII.WindowsSubsystemForLinux_8wekyb3d8bbwe\\LocalCache" },
+          { "path": "%LOCALAPPDATA%\\Packages\\MicrosoftCorporationII.WindowsSubsystemForLinux_8wekyb3d8bbwe\\TempState" }
+        ]
+      }
     }
   ]
 }

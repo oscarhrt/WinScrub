@@ -21,7 +21,7 @@ public sealed class LocalizationTests
     {
         var english = ReadResxValues(CoreResourcePath("Strings.resx"));
 
-        Assert.AreEqual(76, english.Count, "The Core English resource is expected to hold 76 keys (2 per manifest item).");
+        Assert.AreEqual(90, english.Count, "The Core English resource is expected to hold 90 keys (2 per manifest item).");
 
         foreach (var culture in Cultures)
         {
@@ -38,7 +38,7 @@ public sealed class LocalizationTests
         {
             var values = ReadResxValues(CoreResourcePath($"Strings.{culture}.resx"));
 
-            Assert.AreEqual(76, values.Count, $"Core Strings.{culture}.resx key count.");
+            Assert.AreEqual(90, values.Count, $"Core Strings.{culture}.resx key count.");
 
             foreach (var pair in values)
             {

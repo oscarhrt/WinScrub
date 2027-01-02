@@ -241,4 +241,46 @@
   <data name="Item.windows-store-cache.Description" xml:space="preserve">
     <value>当前用户的 Microsoft Store 应用的本地缓存和临时状态。</value>
   </data>
+  <data name="Item.gpu-shader-cache.Title" xml:space="preserve">
+    <value>GPU 着色器缓存</value>
+  </data>
+  <data name="Item.gpu-shader-cache.Description" xml:space="preserve">
+    <value>NVIDIA、AMD 和 Intel 显卡驱动为当前用户创建的着色器缓存。游戏和应用会在下次启动时重新生成。</value>
+  </data>
+  <data name="Item.driver-installer-cache.Title" xml:space="preserve">
+    <value>驱动程序安装器缓存</value>
+  </data>
+  <data name="Item.driver-installer-cache.Description" xml:space="preserve">
+    <value>NVIDIA、AMD 和 Intel 驱动安装器留下的下载和解压缓存。已安装的驱动程序不会被触碰。</value>
+  </data>
+  <data name="Item.unimportant-system-log.Title" xml:space="preserve">
+    <value>非重要系统日志</value>
+  </data>
+  <data name="Item.unimportant-system-log.Description" xml:space="preserve">
+    <value>组件服务（CBS）、DISM 和安装日志，可以安全清理。重要的事件和错误历史会保留。</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Title" xml:space="preserve">
+    <value>Windows 安装程序补丁缓存</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Description" xml:space="preserve">
+    <value>Windows Installer 文件夹下缓存的安装程序补丁以及下载的安装包。已安装的应用程序不会被触碰。</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Title" xml:space="preserve">
+    <value>OneDrive 同步缓存</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Description" xml:space="preserve">
+    <value>当前用户的 OneDrive 同步引擎日志。已同步的文件、同步数据库和云端文件不会被触碰。</value>
+  </data>
+  <data name="Item.phone-connect-cache.Title" xml:space="preserve">
+    <value>手机连接缓存</value>
+  </data>
+  <data name="Item.phone-connect-cache.Description" xml:space="preserve">
+    <value>当前用户的 Phone Link（你的手机）应用的本地缓存和临时状态。</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Title" xml:space="preserve">
+    <value>Windows 子系统缓存</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Description" xml:space="preserve">
+    <value>适用于 Linux 的 Windows 子系统应用的缓存和临时状态。虚拟磁盘（VHDX）和已安装的发行版不会被删除。</value>
+  </data>
 </root>

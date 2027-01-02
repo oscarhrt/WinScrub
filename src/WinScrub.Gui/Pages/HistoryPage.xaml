@@ -13,17 +13,17 @@
         </Grid.RowDefinitions>
 
         <DockPanel Grid.Row="0" LastChildFill="True">
-            <Button DockPanel.Dock="Right" x:Name="ExportJsonButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" MinWidth="110" Click="OnExportJson"/>
-            <Button DockPanel.Dock="Right" x:Name="ExportCsvButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" MinWidth="110" Click="OnExportCsv"/>
+            <Button DockPanel.Dock="Right" x:Name="ExportJsonButton" Style="{DynamicResource SecondaryButton}" Margin="0,0,0,8" Click="OnExportJson"/>
+            <Button DockPanel.Dock="Right" x:Name="ExportCsvButton" Style="{DynamicResource PrimaryButton}" Margin="8,0,0,8" Click="OnExportCsv"/>
             <StackPanel>
                 <TextBlock x:Name="PageTitleText" Style="{DynamicResource PageTitle}"/>
                 <TextBlock x:Name="SubtitleText" Style="{DynamicResource SubtitleText}" TextWrapping="Wrap" Margin="0,2,0,0"/>
             </StackPanel>
         </DockPanel>
 
-        <DockPanel Grid.Row="1" Margin="0,8,0,8" LastChildFill="True">
+        <DockPanel Grid.Row="1" Margin="0,16,0,16" LastChildFill="True">
             <TextBlock DockPanel.Dock="Left" x:Name="SearchLabel" VerticalAlignment="Center" Margin="0,0,8,0"/>
-            <TextBox x:Name="SearchBox" Height="26" VerticalContentAlignment="Center" TextChanged="OnSearchChanged"/>
+            <TextBox x:Name="SearchBox" Height="32" VerticalContentAlignment="Center" TextChanged="OnSearchChanged"/>
         </DockPanel>
 
         <Grid Grid.Row="2">
@@ -32,7 +32,7 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Style="{DynamicResource Card}" Padding="4" Margin="0,0,12,0">
+            <Border Grid.Column="0" Style="{DynamicResource Card}" Margin="0,0,16,0">
                 <ListBox x:Name="RunsList" Margin="0"
                          Background="Transparent" BorderThickness="0"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
@@ -45,12 +45,12 @@
                 </ListBox>
             </Border>
 
-            <Border Grid.Column="1" Style="{DynamicResource Card}" Padding="14,10">
+            <Border Grid.Column="1" Style="{DynamicResource Card}">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel>
                         <TextBlock x:Name="DetailHeadingText" Style="{DynamicResource SubtitleText}" TextWrapping="Wrap"/>
-                        <TextBlock x:Name="DetailTotalsText" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" Margin="0,4,0,8"/>
-                        <TextBlock x:Name="ItemsHeader" Style="{DynamicResource SectionHeader}" Margin="0,0,0,4"/>
+                        <TextBlock x:Name="DetailTotalsText" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" Margin="0,8,0,16"/>
+                        <TextBlock x:Name="ItemsHeader" Style="{DynamicResource SectionHeader}" Margin="0,0,0,8"/>
                         <ItemsControl x:Name="ItemsList" FontSize="12">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
@@ -58,7 +58,7 @@
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                        <TextBlock x:Name="FilesHeader" Style="{DynamicResource SectionHeader}" Margin="0,12,0,4"/>
+                        <TextBlock x:Name="FilesHeader" Style="{DynamicResource SectionHeader}" Margin="0,16,0,8"/>
                         <DataGrid x:Name="FilesGrid" AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
                                   HeadersVisibility="Column" FontSize="12" MaxHeight="240">
                             <DataGrid.Columns>

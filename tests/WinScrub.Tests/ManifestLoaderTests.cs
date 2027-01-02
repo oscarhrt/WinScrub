@@ -17,7 +17,7 @@ public sealed class ManifestLoaderTests
         var manifest = LoadDefault();
 
         Assert.AreEqual(1, manifest.SchemaVersion);
-        Assert.AreEqual(38, manifest.Items.Count);
+        Assert.AreEqual(45, manifest.Items.Count);
     }
 
     [TestMethod]

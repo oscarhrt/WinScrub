@@ -4,13 +4,13 @@
         Title="WinScrub" Width="520" SizeToContent="Height"
         WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
         ShowInTaskbar="False" Background="{DynamicResource WindowBackground}">
-    <StackPanel Margin="20">
+    <StackPanel Margin="24">
         <TextBlock x:Name="HeadingText" Style="{DynamicResource SubtitleText}" TextWrapping="Wrap" Margin="0,0,0,8"/>
         <TextBlock x:Name="BodyText" TextWrapping="Wrap" Margin="0,0,0,12"/>
         <CheckBox x:Name="EnableCheck" Margin="0,0,0,16"/>
         <DockPanel LastChildFill="False">
-            <Button x:Name="EnableButton" DockPanel.Dock="Right" Style="{DynamicResource PrimaryButton}" MinWidth="120" Margin="8,0,0,0" Click="OnEnable"/>
-            <Button x:Name="NoThanksButton" DockPanel.Dock="Right" Style="{DynamicResource SecondaryButton}" MinWidth="120" Click="OnNoThanks"/>
+            <Button x:Name="EnableButton" DockPanel.Dock="Right" Style="{DynamicResource PrimaryButton}" Margin="8,0,0,0" Click="OnEnable"/>
+            <Button x:Name="NoThanksButton" DockPanel.Dock="Right" Style="{DynamicResource SecondaryButton}" Click="OnNoThanks"/>
         </DockPanel>
     </StackPanel>
 </Window>

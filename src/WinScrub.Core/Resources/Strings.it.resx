@@ -241,4 +241,46 @@
   <data name="Item.windows-store-cache.Description" xml:space="preserve">
     <value>Cache locale e stato temporaneo dell'app Microsoft Store per l'utente corrente.</value>
   </data>
+  <data name="Item.gpu-shader-cache.Title" xml:space="preserve">
+    <value>Cache degli shader della GPU</value>
+  </data>
+  <data name="Item.gpu-shader-cache.Description" xml:space="preserve">
+    <value>Cache degli shader create dai driver grafici NVIDIA, AMD e Intel per l'utente corrente. Giochi e applicazioni le ricostruiscono al prossimo avvio.</value>
+  </data>
+  <data name="Item.driver-installer-cache.Title" xml:space="preserve">
+    <value>Cache del programma di installazione dei driver</value>
+  </data>
+  <data name="Item.driver-installer-cache.Description" xml:space="preserve">
+    <value>Cache di download ed estrazione lasciate dai programmi di installazione dei driver NVIDIA, AMD e Intel. I driver installati non vengono toccati.</value>
+  </data>
+  <data name="Item.unimportant-system-log.Title" xml:space="preserve">
+    <value>Log di sistema non importanti</value>
+  </data>
+  <data name="Item.unimportant-system-log.Description" xml:space="preserve">
+    <value>Log di manutenzione dei componenti (CBS), DISM e di installazione che possono essere eliminati in sicurezza. La cronologia importante di eventi ed errori viene conservata.</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Title" xml:space="preserve">
+    <value>Cache delle patch di Windows Installer</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Description" xml:space="preserve">
+    <value>Patch del programma di installazione memorizzate nella cache nella cartella Windows Installer e pacchetti di installazione scaricati. Le applicazioni installate non vengono toccate.</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Title" xml:space="preserve">
+    <value>Cache di sincronizzazione di OneDrive</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Description" xml:space="preserve">
+    <value>Log del motore di sincronizzazione di OneDrive per l'utente corrente. I file sincronizzati, il database di sincronizzazione e i file cloud non vengono toccati.</value>
+  </data>
+  <data name="Item.phone-connect-cache.Title" xml:space="preserve">
+    <value>Cache di connessione del telefono</value>
+  </data>
+  <data name="Item.phone-connect-cache.Description" xml:space="preserve">
+    <value>Cache locale e stato temporaneo dell'app Phone Link (Il tuo telefono) per l'utente corrente.</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Title" xml:space="preserve">
+    <value>Cache dei sottosistemi Windows</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Description" xml:space="preserve">
+    <value>Cache e stato temporaneo dell'app Windows Subsystem for Linux. I dischi virtuali (VHDX) e le distribuzioni installate non vengono eliminati.</value>
+  </data>
 </root>

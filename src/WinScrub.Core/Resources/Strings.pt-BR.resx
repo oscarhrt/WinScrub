@@ -241,4 +241,46 @@
   <data name="Item.windows-store-cache.Description" xml:space="preserve">
     <value>Cache local e estado temporário do aplicativo Microsoft Store para o usuário atual.</value>
   </data>
+  <data name="Item.gpu-shader-cache.Title" xml:space="preserve">
+    <value>Caches de sombreadores da GPU</value>
+  </data>
+  <data name="Item.gpu-shader-cache.Description" xml:space="preserve">
+    <value>Caches de sombreadores criados pelos drivers gráficos da NVIDIA, AMD e Intel para o usuário atual. Jogos e aplicativos os reconstroem no próximo lançamento.</value>
+  </data>
+  <data name="Item.driver-installer-cache.Title" xml:space="preserve">
+    <value>Cache do instalador de drivers</value>
+  </data>
+  <data name="Item.driver-installer-cache.Description" xml:space="preserve">
+    <value>Caches de download e extração deixados pelos instaladores de drivers da NVIDIA, AMD e Intel. Drivers instalados nunca são tocados.</value>
+  </data>
+  <data name="Item.unimportant-system-log.Title" xml:space="preserve">
+    <value>Logs de sistema não importantes</value>
+  </data>
+  <data name="Item.unimportant-system-log.Description" xml:space="preserve">
+    <value>Logs de manutenção de componentes (CBS), DISM e de instalação que podem ser apagados com segurança. O histórico importante de eventos e erros é mantido.</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Title" xml:space="preserve">
+    <value>Cache de patches do Windows Installer</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Description" xml:space="preserve">
+    <value>Patches do instalador armazenados em cache na pasta Windows Installer e pacotes de instalação baixados. Aplicativos instalados nunca são tocados.</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Title" xml:space="preserve">
+    <value>Cache de sincronização do OneDrive</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Description" xml:space="preserve">
+    <value>Logs do mecanismo de sincronização do OneDrive para o usuário atual. Arquivos sincronizados, o banco de dados de sincronização e arquivos na nuvem nunca são tocados.</value>
+  </data>
+  <data name="Item.phone-connect-cache.Title" xml:space="preserve">
+    <value>Cache de conexão do telefone</value>
+  </data>
+  <data name="Item.phone-connect-cache.Description" xml:space="preserve">
+    <value>Cache local e estado temporário do app Phone Link (Seu Smartphone) para o usuário atual.</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Title" xml:space="preserve">
+    <value>Cache de subsistemas do Windows</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Description" xml:space="preserve">
+    <value>Cache e estado temporário do app Windows Subsystem for Linux. Discos virtuais (VHDX) e distribuições instaladas nunca são excluídos.</value>
+  </data>
 </root>

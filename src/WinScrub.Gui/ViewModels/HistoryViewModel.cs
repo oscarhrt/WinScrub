@@ -48,7 +48,7 @@ public sealed class HistoryRunRow : ObservableObject
     {
         if (DateTimeOffset.TryParse(timestampUtc, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out var value))
         {
-            return value.LocalDateTime.ToString("g", CultureInfo.CurrentCulture);
+            return value.LocalDateTime.ToString("yyyy/MM/dd HH:mm", CultureInfo.InvariantCulture);
         }
 
         return timestampUtc;

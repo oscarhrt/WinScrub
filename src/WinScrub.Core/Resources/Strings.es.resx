@@ -241,4 +241,46 @@
   <data name="Item.windows-store-cache.Description" xml:space="preserve">
     <value>Caché local y estado temporal de la aplicación Microsoft Store para el usuario actual.</value>
   </data>
+  <data name="Item.gpu-shader-cache.Title" xml:space="preserve">
+    <value>Cachés de sombreadores de GPU</value>
+  </data>
+  <data name="Item.gpu-shader-cache.Description" xml:space="preserve">
+    <value>Cachés de sombreadores creados por los controladores gráficos de NVIDIA, AMD e Intel para el usuario actual. Los juegos y aplicaciones los reconstruyen en el próximo inicio.</value>
+  </data>
+  <data name="Item.driver-installer-cache.Title" xml:space="preserve">
+    <value>Caché del instalador de controladores</value>
+  </data>
+  <data name="Item.driver-installer-cache.Description" xml:space="preserve">
+    <value>Cachés de descarga y extracción que dejan los instaladores de controladores de NVIDIA, AMD e Intel. Los controladores instalados no se tocan.</value>
+  </data>
+  <data name="Item.unimportant-system-log.Title" xml:space="preserve">
+    <value>Registros del sistema no importantes</value>
+  </data>
+  <data name="Item.unimportant-system-log.Description" xml:space="preserve">
+    <value>Registros de mantenimiento de componentes (CBS), DISM e instalación que se pueden borrar de forma segura. Se conserva el historial importante de eventos y errores.</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Title" xml:space="preserve">
+    <value>Caché de parches de Windows Installer</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Description" xml:space="preserve">
+    <value>Parches del instalador almacenados en caché en la carpeta Windows Installer y paquetes de instalación descargados. Las aplicaciones instaladas no se tocan.</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Title" xml:space="preserve">
+    <value>Caché de sincronización de OneDrive</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Description" xml:space="preserve">
+    <value>Registros del motor de sincronización de OneDrive para el usuario actual. Los archivos sincronizados, la base de datos de sincronización y los archivos en la nube no se tocan.</value>
+  </data>
+  <data name="Item.phone-connect-cache.Title" xml:space="preserve">
+    <value>Caché de conexión del teléfono</value>
+  </data>
+  <data name="Item.phone-connect-cache.Description" xml:space="preserve">
+    <value>Caché local y estado temporal de la aplicación Phone Link (Tu teléfono) para el usuario actual.</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Title" xml:space="preserve">
+    <value>Caché de subsistemas de Windows</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Description" xml:space="preserve">
+    <value>Caché y estado temporal de la aplicación Windows Subsystem for Linux. Los discos virtuales (VHDX) y las distribuciones instaladas no se eliminan.</value>
+  </data>
 </root>

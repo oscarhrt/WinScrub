@@ -12,7 +12,7 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
             <TextBlock x:Name="PageTitleText" Style="{DynamicResource PageTitle}"/>
             <TextBlock x:Name="SubtitleText" Style="{DynamicResource SubtitleText}" TextWrapping="Wrap" Margin="0,2,0,0"/>
         </StackPanel>
@@ -20,9 +20,9 @@
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
             <StackPanel>
                 <!-- General -->
-                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,16">
                     <StackPanel>
-                        <TextBlock x:Name="GeneralHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="GeneralHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,12"/>
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="220"/>
@@ -44,9 +44,9 @@
                 </Border>
 
                 <!-- Logging -->
-                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,16">
                     <StackPanel>
-                        <TextBlock x:Name="LoggingHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="LoggingHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,12"/>
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="220"/>
@@ -61,60 +61,60 @@
                             <TextBlock x:Name="LogDirectoryLabel" Grid.Row="1" VerticalAlignment="Center" Margin="0,0,12,8"/>
                             <DockPanel Grid.Row="1" Grid.Column="1" LastChildFill="True" Margin="0,0,0,8">
                                 <Button DockPanel.Dock="Right" x:Name="LogPickButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" Click="OnPickLogDirectory"/>
-                                <TextBox x:Name="LogDirectoryBox" Height="26" VerticalContentAlignment="Center"/>
+                                <TextBox x:Name="LogDirectoryBox" Height="32" VerticalContentAlignment="Center"/>
                             </DockPanel>
                         </Grid>
                     </StackPanel>
                 </Border>
 
                 <!-- Log viewer -->
-                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,16">
                     <StackPanel>
-                        <TextBlock x:Name="LogsHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="LogsHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,12"/>
                         <DockPanel LastChildFill="True" Margin="0,0,0,8">
                             <Button DockPanel.Dock="Right" x:Name="LogRefreshButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" Click="OnRefreshLog"/>
                             <Button DockPanel.Dock="Right" x:Name="LogOpenFolderButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" Click="OnOpenLogFolder"/>
                             <ComboBox x:Name="LogLevelFilterBox" Width="160" HorizontalAlignment="Left"/>
-                            <TextBlock x:Name="LogFilePathText" VerticalAlignment="Center" Margin="12,0,0,0" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextMutedBrush}"/>
                         </DockPanel>
-                        <TextBox x:Name="LogTextBox" IsReadOnly="True" Height="150" FontFamily="Consolas" FontSize="11"
+                        <TextBlock x:Name="LogFilePathText" Margin="0,0,0,8" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextMutedBrush}"/>
+                        <TextBox x:Name="LogTextBox" IsReadOnly="True" Height="160" FontSize="12"
                                  VerticalScrollBarVisibility="Auto" TextWrapping="NoWrap"/>
                     </StackPanel>
                 </Border>
 
                 <!-- Updates -->
-                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,16">
                     <StackPanel>
-                        <TextBlock x:Name="UpdatesHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="UpdatesHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,12"/>
                         <CheckBox x:Name="UpdateCheckBox" Margin="0,0,0,8"/>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock x:Name="UpdateFrequencyLabel" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                            <TextBox x:Name="UpdateFrequencyBox" Width="90" Height="26" VerticalContentAlignment="Center"/>
+                            <TextBox x:Name="UpdateFrequencyBox" Width="90" Height="32" VerticalContentAlignment="Center"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>
 
                 <!-- History -->
-                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,16">
                     <StackPanel>
-                        <TextBlock x:Name="HistoryHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="HistoryHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,12"/>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock x:Name="RetentionLabel" VerticalAlignment="Center" Margin="0,0,12,0"/>
-                            <TextBox x:Name="RetentionBox" Width="90" Height="26" VerticalContentAlignment="Center"/>
+                            <TextBox x:Name="RetentionBox" Width="90" Height="32" VerticalContentAlignment="Center"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>
 
                 <!-- Custom folders -->
-                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,16">
                     <StackPanel>
-                        <TextBlock x:Name="FoldersHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,8"/>
+                        <TextBlock x:Name="FoldersHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,12"/>
                         <TextBlock x:Name="FoldersDescription" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" Margin="0,0,0,8"/>
                         <ItemsControl x:Name="FoldersList" Margin="0,0,0,8">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <DockPanel Margin="0,2">
-                                        <Button DockPanel.Dock="Right" Style="{DynamicResource DangerButton}" MinWidth="70" Margin="8,0,0,0" Click="OnRemoveFolder" Tag="{Binding}"/>
+                                        <Button DockPanel.Dock="Right" Style="{DynamicResource DangerButton}" Margin="8,0,0,0" Click="OnRemoveFolder" Tag="{Binding}"/>
                                         <TextBlock Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                     </DockPanel>
                                 </DataTemplate>
@@ -122,27 +122,29 @@
                         </ItemsControl>
                         <DockPanel LastChildFill="True">
                             <Button DockPanel.Dock="Right" x:Name="FolderPickButton" Style="{DynamicResource SecondaryButton}" Margin="8,0,0,0" Click="OnPickFolder"/>
-                            <TextBox x:Name="NewFolderBox" Height="26" VerticalContentAlignment="Center"/>
+                            <TextBox x:Name="NewFolderBox" Height="32" VerticalContentAlignment="Center"/>
                         </DockPanel>
                     </StackPanel>
                 </Border>
 
                 <!-- Telemetry -->
-                <Border Style="{DynamicResource Card}" Margin="0,0,0,10">
+                <Border Style="{DynamicResource Card}" Margin="0,0,0,16">
                     <StackPanel>
-                        <TextBlock x:Name="TelemetryHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="TelemetryHeader" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,12"/>
                         <CheckBox x:Name="TelemetryCheckBox"/>
                     </StackPanel>
                 </Border>
 
-                <TextBlock x:Name="WarningsText" TextWrapping="Wrap" Foreground="{DynamicResource WarningBrush}"/>
-                <TextBlock x:Name="RestartText" TextWrapping="Wrap" Foreground="{DynamicResource WarningBrush}" Visibility="Collapsed"/>
             </StackPanel>
         </ScrollViewer>
 
-        <DockPanel Grid.Row="2" LastChildFill="False" Margin="0,12,0,0">
-            <Button x:Name="ResetButton" DockPanel.Dock="Right" Style="{DynamicResource DangerButton}" MinWidth="110" Margin="8,0,0,0" Click="OnReset"/>
-            <Button x:Name="SaveButton" DockPanel.Dock="Right" Style="{DynamicResource PrimaryButton}" MinWidth="110" Margin="8,0,0,0" Click="OnSave"/>
+        <DockPanel Grid.Row="2" LastChildFill="True" Margin="0,16,0,0">
+            <Button x:Name="ResetButton" DockPanel.Dock="Right" Style="{DynamicResource DangerButton}" Margin="8,0,0,0" Click="OnReset"/>
+            <Button x:Name="SaveButton" DockPanel.Dock="Right" Style="{DynamicResource PrimaryButton}" Margin="8,0,0,0" Click="OnSave"/>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                <TextBlock x:Name="WarningsText" TextWrapping="Wrap" Foreground="{DynamicResource WarningBrush}"/>
+                <TextBlock x:Name="RestartText" TextWrapping="Wrap" Foreground="{DynamicResource WarningBrush}" Visibility="Collapsed"/>
+            </StackPanel>
         </DockPanel>
     </Grid>
 </UserControl>

@@ -8,6 +8,9 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
 
 ### Changed
 
+- UI refresh: bundled the Montserrat font (with tabular figures for aligned numbers),
+  switched the default theme to light, unified spacing and button sizes (160x36) across
+  all pages and dialogs, and limited each page to one primary-colour button.
 - Replaced the letter logo next to the WinScrub title (sidebar and About page)
   with a broom glyph.
 

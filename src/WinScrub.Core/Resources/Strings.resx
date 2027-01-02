@@ -240,4 +240,46 @@
   <data name="Item.windows-store-cache.Description" xml:space="preserve">
     <value>Local cache and temporary state of the Microsoft Store app for the current user.</value>
   </data>
+  <data name="Item.gpu-shader-cache.Title" xml:space="preserve">
+    <value>GPU Shader Caches</value>
+  </data>
+  <data name="Item.gpu-shader-cache.Description" xml:space="preserve">
+    <value>Shader caches created by NVIDIA, AMD and Intel graphics drivers for the current user. Games and applications rebuild them on the next launch.</value>
+  </data>
+  <data name="Item.driver-installer-cache.Title" xml:space="preserve">
+    <value>Driver Installer Cache</value>
+  </data>
+  <data name="Item.driver-installer-cache.Description" xml:space="preserve">
+    <value>Download and extraction caches left by NVIDIA, AMD and Intel driver installers. Installed drivers are never touched.</value>
+  </data>
+  <data name="Item.unimportant-system-log.Title" xml:space="preserve">
+    <value>Unimportant System Log</value>
+  </data>
+  <data name="Item.unimportant-system-log.Description" xml:space="preserve">
+    <value>Component servicing (CBS), DISM and setup logs that are safe to clear. Important event and error history is kept.</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Title" xml:space="preserve">
+    <value>Windows Installer Patch Cache</value>
+  </data>
+  <data name="Item.windows-installer-patch-cache.Description" xml:space="preserve">
+    <value>Cached installer patches under the Windows Installer folder and downloaded installation packages. Installed applications are never touched.</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Title" xml:space="preserve">
+    <value>OneDrive Syncing Cache</value>
+  </data>
+  <data name="Item.onedrive-sync-cache.Description" xml:space="preserve">
+    <value>OneDrive sync engine logs for the current user. Synced files, the sync database and cloud files are never touched.</value>
+  </data>
+  <data name="Item.phone-connect-cache.Title" xml:space="preserve">
+    <value>Phone Connect Cache</value>
+  </data>
+  <data name="Item.phone-connect-cache.Description" xml:space="preserve">
+    <value>Local cache and temporary state of the Phone Link (Your Phone) app for the current user.</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Title" xml:space="preserve">
+    <value>Windows Subsystems Cache</value>
+  </data>
+  <data name="Item.windows-subsystems-cache.Description" xml:space="preserve">
+    <value>Cache and temporary state of the Windows Subsystem for Linux app. Virtual disks (VHDX) and installed distributions are never deleted.</value>
+  </data>
 </root>

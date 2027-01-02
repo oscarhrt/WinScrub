@@ -11,14 +11,14 @@
         </Grid.ColumnDefinitions>
 
         <Border Grid.Column="0" Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0">
-            <Grid Margin="12,18,12,16">
+            <Grid Margin="16,20,16,16">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="8,0,0,22">
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="4,0,0,24">
                     <Border Width="32" Height="32" CornerRadius="8" Background="{DynamicResource AccentBrush}">
                         <Viewbox Margin="5" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
                             <Canvas Width="24" Height="24">
@@ -33,11 +33,11 @@
                 </StackPanel>
                 <StackPanel Grid.Row="1">
                     <RadioButton x:Name="NavCleaner" Style="{DynamicResource NavButton}" GroupName="Nav" IsChecked="True" Checked="OnNavChanged"/>
-                    <RadioButton x:Name="NavHistory" Style="{DynamicResource NavButton}" GroupName="Nav" Margin="4,4,4,0" Checked="OnNavChanged"/>
-                    <RadioButton x:Name="NavSettings" Style="{DynamicResource NavButton}" GroupName="Nav" Margin="4,4,4,0" Checked="OnNavChanged"/>
-                    <RadioButton x:Name="NavAbout" Style="{DynamicResource NavButton}" GroupName="Nav" Margin="4,4,4,0" Checked="OnNavChanged"/>
+                    <RadioButton x:Name="NavHistory" Style="{DynamicResource NavButton}" GroupName="Nav" Checked="OnNavChanged"/>
+                    <RadioButton x:Name="NavSettings" Style="{DynamicResource NavButton}" GroupName="Nav" Checked="OnNavChanged"/>
+                    <RadioButton x:Name="NavAbout" Style="{DynamicResource NavButton}" GroupName="Nav" Checked="OnNavChanged"/>
                 </StackPanel>
-                <TextBlock Grid.Row="3" Text="WinScrub 0.1.1" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="8,0,0,0"/>
+                <TextBlock Grid.Row="3" Text="WinScrub 0.1.1" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="4,0,0,0"/>
             </Grid>
         </Border>
 
