@@ -6,6 +6,8 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.1.3] - 2027-01-02
+
 ### Added
 
 - Linux CLI (`winscrub`), an independent project under `linux/` with its own solution,
@@ -19,6 +21,8 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
 
 - Replaced the drawn broom logo next to the WinScrub title (sidebar and About page)
   with the broom-and-disc application icon.
+- Documented that the SignPath Foundation code signing application was declined
+  and that releases remain unsigned.
 
 ## [0.1.2] - 2027-01-02
 

@@ -35,7 +35,7 @@ supported).
 
 ### SignPath Foundation note
 
-Voluntary donations are allowed alongside the free SignPath Foundation signing programme,
+If a later SignPath Foundation application is accepted, voluntary donations are allowed alongside the free signing programme,
 because the project stays MIT-licensed with no commercial dual licensing, no paid-only
 features, and no proprietary components. Do not add paid tiers with exclusive content or
 turn funding into a paid product without re-checking the SignPath terms.

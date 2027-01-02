@@ -7,7 +7,7 @@
 #define AppPublisher "OscarHRT"
 ; Allow the release workflow to override the version with /DAppVersion=<version>.
 #ifndef AppVersion
-  #define AppVersion "0.1.2"
+  #define AppVersion "0.1.3"
 #endif
 #define AppExeName "WinScrub.exe"
 #define CliExeName "cli.winscrub.exe"

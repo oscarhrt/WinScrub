@@ -35,10 +35,17 @@ on the form.
 
 ## Submission status
 
-Submitted 2027-01-01 through the form at <https://signpath.org/apply>. The form confirmed:
-"Form submitted — Thank you, we'll be in touch soon." Awaiting the SignPath Foundation
-review; no portal action is possible until the application is accepted.
+Submitted 2027-01-01 through the form at <https://signpath.org/apply> (the form confirmed
+"Form submitted - Thank you, we'll be in touch soon.").
 
+Declined 2027-01-01 by the SignPath Foundation team (Phillip Deng, oss-support@signpath.org).
+The Foundation program is aimed at projects with an established level of public trust and
+visibility - community adoption (GitHub stars, forks, contributors), external articles,
+independent references or discussions, institutional backing, and evidence of sustained
+activity. The application did not yet show enough of those signals. SignPath encouraged
+reapplying once the project has broader recognition, or using a paid SignPath subscription
+(<https://docs.signpath.io/change-subscription>). No SignPath portal action was possible or
+performed.
 ## Before submitting
 
 - The repository must be public and the first unsigned release must exist; Download URL and

@@ -39,9 +39,7 @@ portable packages.
   action are in place. Local staging produced `WinScrub-0.1.0-x64-setup.exe` and portable
   payloads. Install → clean → uninstall verification in VMs (Win7 SP1, Win8.1, Win10,
   Win11 x64) passed on 2027-01-01 (runbook: `docs/vm-test-matrix.md`). The first tagged
-  release, v0.1.0 (unsigned), was published on 2027-01-01 by the release workflow. The
-  SignPath Foundation application was submitted the same day; the SignPath portal setup
-  and the signing dry run wait for approval, and signing starts with the next release.
+  release, v0.1.0 (unsigned), was published on 2027-01-01 by the release workflow. The SignPath Foundation application was submitted the same day and declined on 2027-01-01 for insufficient public visibility; releases remain unsigned and signing is deferred until a later reapplication or a paid certificate.
 
 ## Definition of done for 1.0
 
@@ -52,8 +50,7 @@ portable packages.
 - Windows 7 SP1, 8.1, 10 and 11 verified in VMs for GUI and CLI (one architecture minimum,
   with x64 the primary target).
 - Installer and portable ZIP available for x64, x86, ARM64.
-- Code signing step wired and documented (SignPath application filed — the repository is
-  already public).
+- Code signing step wired and documented (SignPath Foundation application declined; releases remain unsigned until a later reapplication or a paid certificate).
 - No telemetry unless the user opts in.
 
 ## Development order
@@ -68,8 +65,7 @@ portable packages.
 - SemVer. Tags `vX.Y.Z`; release notes list changes.
 - GitHub Releases host installers, portable ZIPs and the changelog.
 - The repository is public. The first public release, v0.1.0 (2027-01-01), is unsigned;
-  the SignPath Foundation code signing application was submitted on 2027-01-01 and signing
-  starts with a release after acceptance. Preparation (artifact configurations, the
+  the SignPath Foundation code signing application was submitted on 2027-01-01 and declined on the same day for insufficient public visibility; releases remain unsigned until a later reapplication is accepted or another signing route is chosen. Preparation (artifact configurations, the
   signing composite action and `docs/signing.md`) has been in the repository from M0.
 - Update check reads GitHub Releases at startup at most once per 24 hours, and on demand.
 
@@ -83,8 +79,6 @@ portable packages.
   Windows 7 SP1, 8.1, 10 and 11 all passed install → clean → uninstall.
 - Done 2027-01-01: v0.1.0 published unsigned (installers and portable ZIPs for x64, x86 and
   ARM64; SHA256SUMS; SBOM).
-- Submitted 2027-01-01: SignPath Foundation application; awaiting review. After approval:
-  SignPath portal project/policy/artifact configurations, GitHub variables and
-  `SIGNPATH_API_TOKEN` secret, then a signed release.
+- Declined 2027-01-01: SignPath Foundation application (insufficient public visibility). Reapply once the project has broader recognition, or use a paid SignPath subscription. Pending: SignPath portal project/policy/artifact configurations, GitHub variables and `SIGNPATH_API_TOKEN` secret, then a signed release.
 - Review placeholder translations with native speakers.
 - Replace the placeholder icon when final artwork is supplied.

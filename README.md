@@ -30,7 +30,7 @@ scan, review, and clean workflow.
 
 ## Status
 
-WinScrub [v0.1.2](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.2) is the latest
+WinScrub [v0.1.3](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.3) is the latest
 release. See the [latest release](https://github.com/oscarhrt/WinScrub/releases/latest) for
 downloads and the [roadmap](docs/roadmap.md) for what comes next. Safe cleanup items ship as
 0.x releases and the full feature set as 1.0.
@@ -210,7 +210,7 @@ dotnet test WinScrub.sln
 
 WinScrub releases are not code-signed yet. Until signing is in place, Windows
 SmartScreen may show a warning when you first run the installer or executables; verify
-downloads against the SHA256 checksums published with each release.
+downloads against the SHA256 checksums published with each release. The SignPath Foundation application submitted on 2027-01-01 was declined on the same day because the project does not yet have enough public visibility; meetings stay unsigned until a later application is accepted or another signing route is chosen.
 
 The artifacts intended to be signed are the GUI executable (`WinScrub.exe`), the CLI
 executable (`cli.winscrub.exe`), and the per-architecture Inno Setup installers. Every

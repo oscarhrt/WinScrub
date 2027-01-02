@@ -108,10 +108,11 @@ Each entry records a decision taken during the planning interview.
 
 ## Code signing and privacy
 
-- D-046: Signing uses the free SignPath Foundation programme (MIT license, no proprietary
-  components, builds from GitHub Actions on GitHub-hosted runners). The certificate is
-  issued to SignPath Foundation. The first public release is unsigned; the application is
-  filed now that the repository is public, and signing starts with the following release.
+- D-046: Planned signing uses the free SignPath Foundation programme (MIT license, no
+  proprietary components, builds from GitHub Actions on GitHub-hosted runners). The
+  certificate would be issued to SignPath Foundation. The application filed on 2027-01-01
+  was declined because the project does not yet have enough public visibility; all releases
+  remain unsigned until a later reapplication is accepted or a paid certificate is obtained.
 - D-047: The signing team is the single maintainer `oscarhrt`, holding author, reviewer and
   approver roles; MFA is enabled on GitHub and SignPath. Every signing request is approved
   manually.

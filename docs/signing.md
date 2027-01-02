@@ -1,17 +1,25 @@
 # Code signing
 
-WinScrub releases are signed through the free code signing programme of the
-[SignPath Foundation](https://signpath.org/terms.html). The certificate is issued to
-SignPath Foundation, so Windows shows SignPath Foundation as the publisher. The first public
-release (v0.1.0, 2027-01-01) is published unsigned, and the SignPath Foundation application
-was submitted on 2027-01-01. Signing starts with a release after the application is
-accepted.
+WinScrub releases are not code-signed. The project applied to the free code signing
+programme of the [SignPath Foundation](https://signpath.org/terms.html); the application
+was submitted on 2027-01-01 and declined the same day. SignPath explained that the
+Foundation programme is aimed at projects with an established level of public trust and
+visibility (community adoption such as GitHub stars, forks and contributors, external
+articles or references, institutional backing, and evidence of sustained activity), which
+the project does not yet show. They encouraged reapplying once it has broader recognition,
+or using a paid SignPath subscription in the meantime.
 
-The project home page section required by the Foundation is in the
+Releases remain unsigned until a later application is accepted or another signing route is
+chosen. Windows SmartScreen may warn on first run; verify downloads against the published
+SHA256 checksums. The SignPath artifact configurations, the signing composite action and
+the release workflow hook are kept ready for a future reapplication or paid subscription,
+but they stay inactive while the `SIGNPATH_*` GitHub settings are empty.
+
+The project home page section with the team roles is in the
 [README](../README.md#code-signing-policy); the privacy policy is
 [PRIVACY.md](PRIVACY.md).
 
-## What gets signed
+## What would be signed
 
 | Artifact | Signing request | Configuration |
 | --- | --- | --- |
@@ -31,7 +39,7 @@ The configurations enforce the PE metadata the project files must set:
 - Product name `WinScrub`, company name `OscarHRT`, and the release version for product and
   file version (the workflow passes `version` without the leading `v`).
 - `original-filename`: the .NET apphost executables report the managed assembly name as
-  their `OriginalFilename` (`WinScrub.exe` → `WinScrub.dll`, `cli.winscrub.exe` →
+  their `OriginalFilename` (`WinScrub.exe` -> `WinScrub.dll`, `cli.winscrub.exe` ->
   `cli.winscrub.dll`), so `binaries.xml` overrides those two per file and leaves
   `${file.name}` on the DLLs, where the value matches the file name. `WinScrub*.dll` does
   not match `cli.winscrub.dll`, so that assembly is listed explicitly.
@@ -40,13 +48,13 @@ The configurations enforce the PE metadata the project files must set:
   padded to 50 characters and is not constrained by a parameter; instead the workflow
   checks the installer's padded version equals the release version before submitting.
 
-## Repository setup
+## Repository setup (prepared, inactive)
 
 Already in the repository:
 
-- `.signpath/artifact-configurations/binaries.xml` and `installer.xml` — the source of truth
+- `.signpath/artifact-configurations/binaries.xml` and `installer.xml` - the source of truth
   for both configurations; paste them into the SignPath project when they change.
-- `.github/actions/signpath-sign/action.yml` — composite action that uploads an unsigned
+- `.github/actions/signpath-sign/action.yml` - composite action that uploads an unsigned
   artifact, submits the signing request, waits for manual approval, downloads the signed
   result, and verifies every expected file has a valid SignPath Foundation signature.
 - The code signing policy section in `README.md` and the privacy policy `docs/PRIVACY.md`.
@@ -54,7 +62,7 @@ Already in the repository:
   installer and application requirements for M3/M4; the policy is linked from the README,
   and the installer must show it (SignPath terms, "Respect user privacy and security").
 
-One-time steps in the SignPath web portal after the application is accepted:
+One-time steps in the SignPath web portal, if a later application is accepted:
 
 1. Link the GitHub.com trusted build system to the organization, with origin verification
    limited to this repository and the release workflow.
@@ -78,79 +86,31 @@ approver must be available when a release is built.
 
 ## Release workflow wiring
 
-M4 adds the release workflow. Each architecture job builds and tests from a tagged commit
-on a GitHub-hosted runner, then calls the composite action twice:
-
-```yaml
-- uses: actions/checkout@v4
-# ... build and test, publish to staging/portable ...
-
-- name: Arrange the unsigned binaries artifact
-  shell: pwsh
-  run: |
-    New-Item -ItemType Directory -Force staging/binaries | Out-Null
-    Copy-Item staging/portable/WinScrub.exe, staging/portable/cli.winscrub.exe, staging/portable/WinScrub*.dll staging/binaries/
-
-- uses: ./.github/actions/signpath-sign
-  with:
-    api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-    organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-    project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
-    signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
-    artifact-configuration-slug: binaries
-    version: ${{ steps.version.outputs.number }}
-    artifact-name: binaries-${{ matrix.arch }}
-    artifact-path: staging/binaries
-    output-directory: staging/binaries-signed
-    verify-patterns: |
-      WinScrub.exe
-      cli.winscrub.exe
-      WinScrub*.dll
-
-- name: Build installer from signed binaries
-  shell: pwsh
-  run: |
-    # Compile installer/WinScrub.iss with the signed files in staging/binaries-signed,
-    # AppVersion = the release version, AppPublisher = OscarHRT.
-    # Then check the installer's ProductVersion (trimmed) equals the version.
-    # Fail if the result does not match.
-
-- uses: ./.github/actions/signpath-sign
-  with:
-    api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-    organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-    project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
-    signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
-    artifact-configuration-slug: installer
-    version: ${{ steps.version.outputs.number }}
-    artifact-name: installer-${{ matrix.arch }}
-    artifact-path: staging/installer
-    output-directory: staging/installer-signed
-    verify-patterns: |
-      WinScrub-*-setup.exe
-```
+The release workflow builds and tests each architecture from a tagged commit on a
+GitHub-hosted runner, then calls the composite action twice when the `SIGNPATH_*` settings
+are configured. The signing steps are conditional on
+`vars.SIGNPATH_ORGANIZATION_ID != ''`; while it is empty (the current state), release
+workflows build and publish unsigned artifacts. See
+[.github/workflows/release.yml](../.github/workflows/release.yml).
 
 The `verify-patterns` globs are checked relative to `output-directory` after the action
 downloads the signed artifact. Checksums (`SHA256SUMS`), the portable ZIP and the release
-assets are produced only from verified signed bytes. The workflow is
-[.github/workflows/release.yml](../.github/workflows/release.yml); it also copies
-`cli.winscrub.dll` with the other binaries and verifies it after signing.
+assets are produced only from verified signed bytes once signing is enabled.
 
-## First release and application
+## Application history
 
 1. Done: the public repository exists and the first unsigned release, v0.1.0, was published
    on 2027-01-01.
 2. Done 2027-01-01: the signpath.org/apply form was submitted with the repository URL,
-   license (MIT), release and workflow links, roles and privacy policy. The form asks the
-   maintainer for name, email and the consent fields; only the maintainer can complete it.
-   The answers are collected in
-   [signpath-application.md](signpath-application.md); the name and email are entered on
-   the form and are not stored in the public repository.
-3. After approval: complete the SignPath portal setup above, then add `SIGNPATH_*`
-   settings to GitHub.
-4. From the next release on, the release workflow signs the binaries and installer.
-
-Until the application is approved, release notes must say the builds are unsigned.
+   license (MIT), release and workflow links, roles and privacy policy. The answers are
+   recorded in [signpath-application.md](signpath-application.md); the name and email are
+   not stored in the public repository.
+3. Declined 2027-01-01: SignPath Foundation rejected the application because the project
+   does not yet show enough public visibility and adoption signals for a Foundation
+   certificate. The team invited a reapplication once the project has broader recognition,
+   or a paid SignPath subscription.
+4. Pending: SignPath portal setup, GitHub `SIGNPATH_*` settings and a signing dry run.
+   All releases stay unsigned, and release notes must say so, until signing is available.
 
 ## Team roles
 

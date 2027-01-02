@@ -299,11 +299,12 @@ required, 4 user cancelled.
 - GitHub Actions CI: build and unit tests for net48 and net10; artifact publishing; release
   workflow that attaches the installer and portable ZIPs to a GitHub Release.
 - Versioning: SemVer. Tags `vX.Y.Z`. A changelog is kept in the release notes.
-- Code signing: SignPath Foundation free signing for open-source projects, via the SignPath
-  GitHub Action. Signing is two-stage: the application binaries are signed first, the
-  installer is compiled from the signed binaries and then signed. The repository is
-  already public (before the first release); the first public release is unsigned and the
-  SignPath application is filed now that the repository is public. See `docs/signing.md`.
+- Code signing: SignPath Foundation free signing for open-source projects was the planned
+  route, via the SignPath GitHub Action; the application was declined on 2027-01-01 for
+  insufficient public visibility, so releases remain unsigned until a later application is
+  accepted or another signing route is chosen. Signing is two-stage: the application binaries
+  are signed first, the installer is compiled from the signed binaries and then signed. The
+  configurations and workflow hook stay in the repository, inactive. See `docs/signing.md`.
 
 ## 8. Out of scope for v1
 
@@ -321,8 +322,9 @@ required, 4 user cancelled.
    .NET 8, which leaves support in November 2026.
 3. Win7/8 test coverage: resolved 2027-01-01 — the VM matrix in `docs/vm-test-matrix.md`
    passed on x64 (Windows 7 SP1, 8.1, 10 and 11 all install → clean → uninstall).
-4. SignPath Foundation application (requires a public repository) is filed now that the
-   repository is public; the signing artifacts and workflow hooks are already prepared in
-   `docs/signing.md` and `.signpath/`.
+4. SignPath Foundation application was declined on 2027-01-01 (insufficient public
+   visibility); reapply once the project has broader recognition, or use a paid SignPath
+   subscription. The signing artifacts and workflow hooks are prepared in `docs/signing.md`
+   and `.signpath/` but inactive while unsigned.
 5. Placeholder translations need review by native speakers.
 6. Final icon artwork.
