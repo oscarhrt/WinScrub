@@ -51,11 +51,12 @@ public interface IPlatform
 /// </summary>
 public sealed class DriveSpace
 {
-    public DriveSpace(string letter, long totalBytes, long freeBytes)
+    public DriveSpace(string letter, long totalBytes, long freeBytes, string? volumeLabel = null)
     {
         Letter = letter ?? throw new ArgumentNullException(nameof(letter));
         TotalBytes = totalBytes;
         FreeBytes = freeBytes;
+        VolumeLabel = volumeLabel;
     }
 
     public string Letter { get; }
@@ -63,6 +64,11 @@ public sealed class DriveSpace
     public long TotalBytes { get; }
 
     public long FreeBytes { get; }
+
+    /// <summary>
+    /// Volume label (e.g. "Windows"), or null/empty when the drive has none.
+    /// </summary>
+    public string? VolumeLabel { get; }
 }
 
 /// <summary>
