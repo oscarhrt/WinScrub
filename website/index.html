@@ -405,7 +405,7 @@ Start-Process ".\$($asset.name)"</pre>
     <details><summary>How do updates work?</summary>
       <p>WinScrub checks GitHub Releases for a newer version (GUI and <code>winscrub update</code>). Downloads on this page always point at the latest release automatically.</p></details>
     <details><summary>Is there a Linux version?</summary>
-      <p>Yes — the Linux CLI is available as tar.gz builds for x64 and ARM64 in the Download section above. It reuses the same scan, review and clean workflow and risk-tier model, adapted to Linux cleanup targets such as package manager caches, journal logs, thumbnail caches and trash. Linux releases use their own <code>linux-v*</code> tags, separate from Windows releases.</p></details>
+      <p>Yes — the Linux CLI is available as tar.gz builds for x64 and ARM64 in the Download section above. It reuses the same scan, review and clean workflow and risk-tier model, adapted to Linux cleanup targets such as package manager caches, journal logs, thumbnail caches and trash. Linux builds ship in the same release as Windows.</p></details>
     <details><summary>Can I help?</summary>
       <p>Yes — bug reports, feature proposals and translations are welcome via GitHub Issues. Starring the repo and telling a friend genuinely help a young project get noticed.</p></details>
   </section>
@@ -447,7 +447,8 @@ Start-Process ".\$($asset.name)"</pre>
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(rels => {
       const rel = rels.find(r => /^v\d/.test(r.tag_name)) || rels[0];
-      const linux = rels.find(r => /^linux-v/.test(r.tag_name));
+      const linux = [rel, ...rels.filter(r => /^linux-v/.test(r.tag_name))]
+        .find(r => (r.assets||[]).some(x => x.name.toLowerCase().endsWith('.tar.gz')));
       if (linux) document.querySelectorAll('[data-linux-asset]').forEach(a => {
         const asset = (linux.assets || []).find(x =>
           x.name.toLowerCase().includes(a.dataset.linuxAsset) &&
