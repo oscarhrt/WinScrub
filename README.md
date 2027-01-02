@@ -207,7 +207,7 @@ can chip in here:
 
 <div align="center">
 
-[![Support WinScrub on 爱发电](https://img.shields.io/badge/%E2%9D%A4%20%E7%88%B1%E5%8F%91%E7%94%B5-Support%20WinScrub-946ce6?style=for-the-badge)](https://ifdian.net/a/oscarhrt)
+[![Support WinScrub on afdian](https://img.shields.io/badge/%E2%9D%A4%20afdian-Support%20WinScrub-946ce6?style=for-the-badge)](https://ifdian.net/a/oscarhrt)
 
 **[ifdian.net/a/oscarhrt](https://ifdian.net/a/oscarhrt)** · one-time or monthly, in CNY
 
