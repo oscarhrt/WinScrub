@@ -71,6 +71,14 @@ Windows 7 SP1 and Windows 8.1) and .NET 10 for the newer systems. The installer 
 .NET Framework 4.8 offline installer when it is missing; the .NET 10 builds are
 self-contained.
 
+## Roadmap
+
+WinScrub is Windows-only today, and Windows remains the focus through the 1.0 release.
+A **Linux version is planned for later**, after the Windows feature set stabilises; it will
+reuse the same scan → review → clean workflow and risk-tier model, adapted to Linux cleanup
+targets (package manager caches, journal logs, thumbnail caches, trash, and similar).
+There is no release date yet. See the [roadmap](docs/roadmap.md) for the current plan.
+
 ## Installation
 
 Download the installer or portable ZIP for your architecture from the
