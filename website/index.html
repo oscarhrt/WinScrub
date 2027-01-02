@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232dd4bf'/%3E%3Cstop offset='1' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='800' text-anchor='middle' fill='%2306231f'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <title>WinScrub — Free, Open-Source Disk Cleanup for Windows 7/8.1/10/11</title>
 <link rel="canonical" href="https://winscrub.pages.dev/">
 <meta name="robots" content="index, follow">
@@ -17,8 +20,9 @@
 <meta name="twitter:description" content="Free, open-source Windows disk cleanup with risk tiers and a restore point first. No scareware, no upsells.">
 <meta name="twitter:image" content="https://winscrub.pages.dev/screenshots/cleaner-categories.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"WinScrub","operatingSystem":"Windows 7 SP1, Windows 8.1, Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","description":"Free, open-source Windows disk cleanup utility. Scans selected drives, shows every cleanup category with reclaimable size and risk level, and removes only what you choose.","url":"https://winscrub.pages.dev/","downloadUrl":"https://github.com/oscarhrt/WinScrub/releases/latest","softwareVersion":"0.1.2","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"OscarHRT","url":"https://github.com/oscarhrt"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"screenshot":"https://winscrub.pages.dev/screenshots/cleaner-categories.jpg"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"WinScrub","operatingSystem":"Windows 7 SP1, Windows 8.1, Windows 10, Windows 11, Linux","applicationCategory":"UtilitiesApplication","description":"Free, open-source Windows disk cleanup utility. Scans selected drives, shows every cleanup category with reclaimable size and risk level, and removes only what you choose.","url":"https://winscrub.pages.dev/","downloadUrl":"https://github.com/oscarhrt/WinScrub/releases/latest","softwareVersion":"0.1.2","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","name":"OscarHRT","url":"https://github.com/oscarhrt"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"screenshot":"https://winscrub.pages.dev/screenshots/cleaner-categories.jpg"}
 </script>
+<meta name="google-site-verification" content="oGlRiPsCjfEDcatDyjDvPVw1rkSiT-bAjFftpv6-HoQ">
 <meta name="description" content="WinScrub scans your drives, shows exactly what can be reclaimed and how risky each category is, and removes only what you choose. Free and open source.">
 <style>
   @font-face{font-family:'Montserrat';src:url('fonts/montserrat.woff2') format('woff2');font-weight:400 800;font-style:normal;font-display:swap}
@@ -165,6 +169,7 @@
       <a href="#download">Download</a>
       <a href="https://github.com/oscarhrt/WinScrub">GitHub</a>
       <a href="#support">Support</a>
+      <a href="about.html">About</a>
     </div>
   </nav>
 
@@ -177,10 +182,10 @@
         <a class="btn primary" id="heroDl" href="https://github.com/oscarhrt/WinScrub/releases/latest">Download for Windows</a>
         <a class="btn ghost" href="https://github.com/oscarhrt/WinScrub">View on GitHub</a>
       </div>
-      <p class="meta">Windows 7 SP1 / 8.1 / 10 / 11 · x64, x86 &amp; ARM64 · GUI + CLI · 11 languages</p>
+      <p class="meta">Windows 7 SP1 / 8.1 / 10 / 11 · Linux coming today · x64, x86 &amp; ARM64 · GUI + CLI · 11 languages</p>
     </div>
 
-    <div class="shot"><img src="screenshots/cleaning-progress.jpg" alt="WinScrub cleaning in progress, showing cleanup categories with risk tiers and reclaimable sizes" width="1000" height="672"></div>
+    <div class="shot"><img fetchpriority="high" src="screenshots/cleaning-progress.jpg" alt="WinScrub cleaning in progress, showing cleanup categories with risk tiers and reclaimable sizes" width="1000" height="672"></div>
   </header>
 
 
@@ -213,7 +218,7 @@
       <div class="card">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
         <h3>Three risk tiers</h3>
-        <p>Safe, Careful and Risky. Nothing is deleted until you review the list and tick the boxes yourself. One-click mode only touches the Safe tier.</p>
+        <p>Safe, Caution and Advanced. Nothing is deleted until you review the list and tick the boxes yourself. One-click mode only touches the Safe tier.</p>
       </div>
       <div class="card">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div>
@@ -390,6 +395,8 @@ Start-Process ".\$($asset.name)"</pre>
       <p>Settings, history and logs stay local. The update check contacts the GitHub Releases API. Optional anonymous telemetry is off by default and only sends anything if you enable it and configure an endpoint.</p></details>
     <details><summary>How do updates work?</summary>
       <p>WinScrub checks GitHub Releases for a newer version (GUI and <code>winscrub update</code>). Downloads on this page always point at the latest release automatically.</p></details>
+    <details><summary>Is there a Linux version?</summary>
+      <p>Yes — a Linux version is in active development, with its first release expected today (2 January 2027). It reuses the same scan, review and clean workflow and risk-tier model, adapted to Linux cleanup targets such as package manager caches, journal logs, thumbnail caches and trash.</p></details>
     <details><summary>Can I help?</summary>
       <p>Yes — bug reports, feature proposals and translations are welcome via GitHub Issues. Starring the repo and telling a friend genuinely help a young project get noticed.</p></details>
   </section>
