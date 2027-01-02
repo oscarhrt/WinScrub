@@ -601,7 +601,7 @@ Succeeded: {2}   Skipped: {3}   Failed: {4}</value>
     <value>Version {0}</value>
   </data>
   <data name="About.Copyright" xml:space="preserve">
-    <value>Copyright (c) 2026 OscarHRT</value>
+    <value>Copyright (c) 2027 OscarHRT</value>
   </data>
   <data name="About.LicenseHeader" xml:space="preserve">
     <value>License</value>

@@ -8,7 +8,7 @@
     <!-- Product metadata for Authenticode signing (must match .signpath/artifact-configurations/*.xml) -->
     <Product>WinScrub</Product>
     <Company>OscarHRT</Company>
-    <Copyright>Copyright © 2026 OscarHRT</Copyright>
+    <Copyright>Copyright © 2027 OscarHRT</Copyright>
     <Version>0.1.2</Version>
     <FileVersion>0.1.2</FileVersion>
     <!-- InformationalVersion without source-revision suffix for SignPath verification.

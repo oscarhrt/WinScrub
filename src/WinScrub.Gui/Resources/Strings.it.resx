@@ -602,7 +602,7 @@ Riusciti: {2}   Ignorati: {3}   Non riusciti: {4}</value>
     <value>Versione {0}</value>
   </data>
   <data name="About.Copyright" xml:space="preserve">
-    <value>Copyright (c) 2026 OscarHRT</value>
+    <value>Copyright (c) 2027 OscarHRT</value>
   </data>
   <data name="About.LicenseHeader" xml:space="preserve">
     <value>Licenza</value>
