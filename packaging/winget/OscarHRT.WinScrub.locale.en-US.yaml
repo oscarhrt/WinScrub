@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+PackageIdentifier: OscarHRT.WinScrub
+PackageVersion: 0.1.2
+PackageLocale: en-US
+Publisher: OscarHRT
+PublisherUrl: https://github.com/oscarhrt
+PublisherSupportUrl: https://github.com/oscarhrt/WinScrub/issues
+Author: OscarHRT
+PackageName: WinScrub
+PackageUrl: https://winscrub.pages.dev
+License: MIT
+LicenseUrl: https://github.com/oscarhrt/WinScrub/blob/main/LICENSE
+Copyright: Copyright (c) 2027 OscarHRT
+ShortDescription: Safe, transparent disk cleanup for Windows with risk tiers and a restore point first.
+Description: |-
+  WinScrub scans selected drives, shows every cleanup category with its reclaimable
+  size and risk level (Safe, Caution, Advanced), and removes only what you choose.
+  It attempts a system restore point before cleaning, keeps a detailed history of
+  everything removed, and never deletes locked files or follows reparse points
+  outside a category's allowed root. Ships a WPF GUI and a CLI sharing one cleanup
+  engine, 45 cleanup categories, 11 UI languages, and support for Windows 7 SP1
+  through Windows 11 on x64, x86 and ARM64. Free and open source, no ads, no
+  account, telemetry off by default.
+Moniker: winscrub
+Tags:
+  - cleanup
+  - disk-cleanup
+  - disk-space
+  - open-source
+  - privacy
+  - system-utility
+  - temp-files
+  - windows
+ReleaseNotesUrl: https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.2
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0
