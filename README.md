@@ -1,27 +1,18 @@
 # WinScrub
 
-<p align="center">
-<a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg"></a>
-<a href="https://github.com/oscarhrt/WinScrub/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/oscarhrt/WinScrub?color=brightgreen"></a>
-<a href="https://github.com/oscarhrt/WinScrub/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/oscarhrt/WinScrub/total?color=blue"></a>
-<a href="https://github.com/oscarhrt/WinScrub/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/oscarhrt/WinScrub?style=flat&color=yellow"></a>
-<a href="#support"><img alt="Sponsor" src="https://img.shields.io/badge/%E2%9D%A4-Sponsor-ff69b4.svg"></a>
-</p>
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/oscarhrt/WinScrub?color=brightgreen)](https://github.com/oscarhrt/WinScrub/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/oscarhrt/WinScrub/total?color=blue)](https://github.com/oscarhrt/WinScrub/releases)
+[![Stars](https://img.shields.io/github/stars/oscarhrt/WinScrub?style=flat&color=yellow)](https://github.com/oscarhrt/WinScrub/stargazers)
+[![Sponsor](https://img.shields.io/badge/%E2%9D%A4-Sponsor-ff69b4.svg)](#support)
 
-<p align="center">
-<a href="#platform-support"><img alt="Windows 7 SP1" src="https://img.shields.io/badge/Windows-7_SP1-0078D6?logo=windows&logoColor=white"></a>
-<a href="#platform-support"><img alt="Windows 8.1" src="https://img.shields.io/badge/Windows-8.1-0078D6?logo=windows&logoColor=white"></a>
-<a href="#platform-support"><img alt="Windows 10" src="https://img.shields.io/badge/Windows-10-0078D6?logo=windows&logoColor=white"></a>
-<a href="#platform-support"><img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D6?logo=windows&logoColor=white"></a>
-</p>
-
-<p align="center">
-<a href="linux/README.md"><img alt="Ubuntu 22.04" src="https://img.shields.io/badge/Ubuntu-22.04-E95420?logo=ubuntu&logoColor=white"></a>
-<a href="linux/README.md"><img alt="Ubuntu 24.04" src="https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white"></a>
-<a href="linux/README.md"><img alt="Debian 12" src="https://img.shields.io/badge/Debian-12-A81D33?logo=debian&logoColor=white"></a>
-<a href="linux/README.md"><img alt="Fedora" src="https://img.shields.io/badge/Fedora-tested-51A2DA?logo=fedora&logoColor=white"></a>
-<a href="linux/README.md"><img alt="Arch Linux" src="https://img.shields.io/badge/Arch_Linux-tested-1793D1?logo=archlinux&logoColor=white"></a>
-</p>
+| Windows | Linux |
+| :---: | :---: |
+| <a href="#platform-support"><img alt="Windows 7 SP1" src="https://img.shields.io/badge/Windows-7_SP1-0078D6?logo=windows&logoColor=white"></a> | <a href="linux/README.md"><img alt="Ubuntu 22.04" src="https://img.shields.io/badge/Ubuntu-22.04-E95420?logo=ubuntu&logoColor=white"></a> |
+| <a href="#platform-support"><img alt="Windows 8.1" src="https://img.shields.io/badge/Windows-8.1-0078D6?logo=windows&logoColor=white"></a> | <a href="linux/README.md"><img alt="Ubuntu 24.04" src="https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white"></a> |
+| <a href="#platform-support"><img alt="Windows 10" src="https://img.shields.io/badge/Windows-10-0078D6?logo=windows&logoColor=white"></a> | <a href="linux/README.md"><img alt="Debian 12" src="https://img.shields.io/badge/Debian-12-A81D33?logo=debian&logoColor=white"></a> |
+| <a href="#platform-support"><img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D6?logo=windows&logoColor=white"></a> | <a href="linux/README.md"><img alt="Fedora" src="https://img.shields.io/badge/Fedora-tested-51A2DA?logo=fedora&logoColor=white"></a> |
+|  | <a href="linux/README.md"><img alt="Arch Linux" src="https://img.shields.io/badge/Arch_Linux-tested-1793D1?logo=archlinux&logoColor=white"></a> |
 
 WinScrub is a disk cleanup utility for Windows and Linux, reclaiming space from caches,
 temporary files, logs, dumps, and other obsolete data. It scans the drives you select, shows every
