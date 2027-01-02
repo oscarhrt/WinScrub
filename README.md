@@ -201,17 +201,23 @@ features.
 
 ## Support
 
-WinScrub is free software under the MIT License. If you find it useful and want to
-support its development, the following channel is available:
+WinScrub is free software under the MIT License, and it stays free for everyone. If it
+saved you some disk space (or some time) and you'd like to support its development, you
+can chip in here:
 
-| Platform | Link | Notes |
-| --- | --- | --- |
-| 爱发电 (afdian) | [ifdian.net/a/oscarhrt](https://ifdian.net/a/oscarhrt) | One-time or monthly support (CNY) |
+<div align="center">
 
-Support is a voluntary donation. It does not change the MIT license and does not buy any
-paid-only feature, priority support, or a promised feature or timeline. The same software
-is free for everyone, and sponsors are not listed or thanked unless they opt in. Setup
-notes and the maintainer checklist are in [docs/funding.md](docs/funding.md).
+[![Support WinScrub on 爱发电](https://img.shields.io/badge/%E2%9D%A4%20%E7%88%B1%E5%8F%91%E7%94%B5-Support%20WinScrub-946ce6?style=for-the-badge)](https://ifdian.net/a/oscarhrt)
+
+**[ifdian.net/a/oscarhrt](https://ifdian.net/a/oscarhrt)** · one-time or monthly, in CNY
+
+</div>
+
+No pressure at all — starring the repo, reporting bugs, and telling a friend help just
+as much. Support is a voluntary donation: it does not change the MIT license and does
+not buy any paid-only feature, priority support, or a promised feature or timeline.
+Sponsors are not listed or thanked unless they opt in. Setup notes and the maintainer
+checklist are in [docs/funding.md](docs/funding.md).
 
 ## License
 
