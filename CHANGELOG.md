@@ -12,6 +12,7 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
   build settings, tests and CI. The Windows solution is not modified. See
   `linux/README.md` and `linux/CHANGELOG.md` for the command set, Linux cleanup items,
   safety model (no sudo, no restore point, permanent deletion) and release process.
+
 ## [0.1.2] - 2027-01-02
 
 ### Changed

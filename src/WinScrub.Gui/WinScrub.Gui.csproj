@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <Resource Include="..\..\assets\app.ico" Link="app.ico" />
+    <Resource Include="..\..\assets\app-256.png" Link="app-256.png" />
     <Resource Include="Fonts\*.ttf" />
   </ItemGroup>
 

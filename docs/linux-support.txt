@@ -1,0 +1,393 @@
+WinScrub Linux CLI 安全與支援審查（純文字）
+
+審查日期：2027-01-02（Asia/Shanghai）
+審查對象：C:\Users\oscar\OneDrive\Documents\WinScrub 工作目錄中的 linux/（WinScrub Linux CLI 0.1.0）、相關原始碼、測試、文件與 GitHub Actions 定義。
+審查者角色：Linux 系統管理員與安全工程師。
+
+摘要
+基本安全模型方向正確：manifest 白名單變數、拒絕 / 與 $HOME、不跟隨 symlink、每個檔案操作前重新驗證解析後路徑、特殊檔與 hard link 跳過、單一失敗不中斷、完全不呼叫 sudo。本審查未發現可直接繞過 root 邊界的 path traversal（在單執行緒、無競態假設下），但發現 1 個高風險設計缺口（root 模式完全信任環境變數與外部 manifest）、數個中風險問題（developer-caches 可能刪除不可重建資料、package-cache 繞過官方套件管理員、Error 狀態可能以 exit code 0 結束、--path 未約束 deleteRoot 空目錄、symlink 化 $HOME 的系統上工具失效、journalctl 依賴 PATH）、以及若干低風險/文件不一致。
+
+本次實際執行的驗證
+(1) 於 Windows 開發主機執行：dotnet test linux\WinScrub.Linux.slnx -c Release --nologo
+    結果：Passed! Failed: 0, Passed: 149, Skipped: 0, Total: 149, Duration: 566 ms（net10.0）。
+(2) 以 Select-String/grep 檢查原始碼：沒有 sudo 呼叫（僅出現在訊息文字：Program.cs:58、Help.cs:45/122、CleanupEngine.cs:91/119/161）；唯一外部程序呼叫是 CleanupEngine.cs:906 的 journalctl，經 RuntimeEnvironment.cs:43-93 的 ProcessCommandRunner（UseShellExecute=false、ArgumentList，不經 shell）。
+(3) 以測試原始碼確認所有測試使用 TempWorkspace / FakeEnvironment（見下方第五項）。
+(4) 未執行 Linux 上的測試或執行檔：本機 Docker daemon 不可用，WSL Ubuntu 仍在安裝；GitHub Actions 的 linux-ci.yml / linux-release.yml 尚未被觸發，沒有成功執行紀錄。因此本報告中所有 Linux 執行期行為（lstat offsets、realpath、journalctl、套件管理員路徑、單檔發佈）皆屬「依程式碼審閱」，不是已驗證的支援聲明。
+
+
+一、逐項審查結論（對應來函 1 至 6）
+
+1. 清理項目是否安全、是否誤刪使用者資料、風險分級是否合理
+結論：多數 safe 項目（user-cache、user-thumbnails、browser-cache）只觸及 XDG cache、thumbnails、瀏覽器 Cache/Code Cache/cache2，屬可重建資料，列 safe 合理；trash 列 caution 合理（清空回收桶不可復原）。但 developer-caches 內含 $HOME/.m2/repository 且描述稱可重新下載，會刪除本機 Maven 安裝構件（風險被低估，見 F-02）；journal-vacuum 列 caution 而 system-logs 列 advanced 不一致（見 F-11）；package-cache 直接刪檔而非官方命令（見 F-03）。只有 safe 才預設選中的規則在 manifest 與測試（ManifestTests）中成立。
+
+2. 路徑展開與白名單是否可能透過 symlink、relative path、環境變數或 glob 越界
+結論：模板語法（PathTemplate.cs:43-110）拒絕未允許變數、相對路徑、'.'、'..'、空 segment、'~'、反斜線、trailing '/'、非首段的 '$'；glob 的 '*' 不跨 '/'（Wildcard.cs:41-99）；展開時 wildcard 與 literal 段都會跳過 symlink（PathTemplate.cs:127-183）；候選檔案每次操作前再驗（PathGuard.cs:193-270）。未發現可利用 template/glob 直接越界的路徑。真正的缺口是「環境變數的值」與「WINSCRUB_MANIFEST」在 root 模式下沒有信任邊界（F-01），以及驗證與刪除之間的 TOCTOU（F-09）。$HOME/XDG 本身含 symlink 時反而會全部被拒絕（F-06，fail closed）。
+
+3. 需要 root 的項目是否正確標記、未提權時是否清楚拒絕、是否不會偷偷 sudo
+結論：三個系統項目 system-logs、journal-vacuum、package-cache 皆 manifest requiresAdmin=true，且 ManifestTests 有對應檢查。非 root 執行 clean 時，engine 在 CleanupEngine.cs:158-162 先跳過，回 status=requires-root 與清楚 note（"requires root; WinScrub never calls sudo"）；CLI 於 Program.cs:404-408 在沒有檔案失敗時回 exit code 3。dry-run、preview、scan 不會回 3；scan 仍會先走訪系統目錄（F-08）。全程式碼沒有 sudo、UAC 或提升權限呼叫。注意 root 模式下的環境信任問題（F-01）與 journalctl 的 PATH（F-07）。
+
+4. journal/log/apt/dnf/pacman/browser cache 是否使用官方安全命令
+結論：只有 journal-vacuum 使用官方命令 journalctl --vacuum-time=30d（CleanupEngine.cs:888-922；測試以 RecordingCommandRunner 驗證參數，但沒有在真實 systemd 上跑過）。日誌（/var/log、$XDG_STATE_HOME）、瀏覽器快取、回收桶、套件快取與開發者快取全部是直接刪檔。browser cache 沒有官方命令可循，回收桶依 freedesktop 目錄結構處理，這兩類直接刪檔可接受；apt/dnf/pacman 應改用官方命令或至少檢查 lock 與執行中交易（F-03）。注意 journal-vacuum 使用的是 --vacuum-time 而不是 --vacuum-size，兩者都是官方選項，但語義不同（依時間而非容量）。
+
+5. 測試是否會碰到真實系統目錄
+結論：不會。所有 engine/CLI 測試使用 TempWorkspace（%TEMP%/winscrub-tests-<guid>）與 FakeEnvironment；沒有測試使用 SystemRuntimeEnvironment.Instance 或真實 HOME；journal 測試用 RecordingCommandRunner，不呼叫真實 journalctl；ManifestTests 只做 schema/模板驗證；StorageTests 的 "/tmp/home/.cache/a" 只是序列化字串；PathGuardTests 的 "/proc/self"、"/sys"、"/dev/shm" 在 Linux 上於字串檢查階段即被拒，未存取磁碟。CliTests 中使用預設 manifest 的 scan 測試都在 selection/--path 驗證階段失敗，沒有成功掃描預設 manifest。容器 smoke（linux-ci.yml:56-61）只在容器內以 HOME=/tmp/winscrub-home 執行 version、list-items、help、scan trash、clean --dry-run trash，且 /dist 唯讀掛載，不會碰主機目錄。因此本項無需改測試。但請注意：生產程式的非 root scan --all 仍會讀取 /var/log、/var/cache（F-08），且沒有任何預設 manifest 的 engine/scan 測試；建議修正 F-08 後補測試。
+
+6. 高風險問題與修正
+見下一節 F-01 至 F-11（依嚴重度排序）。
+
+
+二、發現的問題（依嚴重度排序）
+
+F-01（高）root 模式完全信任環境變數與 WINSCRUB_MANIFEST，可能以 root 權限遞迴刪除系統目錄
+證據：
+(1) Program.cs:685-691 的 LoadManifest：WINSCRUB_MANIFEST 非空時以 ManifestLoader.LoadFile 載入任意檔案，沒有擁有者、路徑或 root 限制。
+(2) Manifest 驗證（ManifestLoader）不限制 location 的絕對路徑；PathGuard.ValidateRoot（PathGuard.cs:47-113）只拒絕 '/'、$HOME 及其祖先、/proc、/sys、/dev、WinScrub 自身目錄，以及 root 本身為 symlink/特殊檔/非目錄/realpath 不一致。因此 /etc、/usr、/boot、/opt、/var/lib 等都可以成為合法 root。
+(3) ExpansionContext.cs:38-50 與 AppPaths.cs:32-63 直接採用任何絕對路徑形式的 HOME、XDG_*_HOME、WINSCRUB_*_DIR；AppPaths.Absolute（AppPaths.cs:54-63）只檢查 Path.IsPathRooted，沒有檢查目錄擁有者（uid）、群組/全域可寫權限，或是否位於 $HOME 下。
+(4) 預設 safe 且 defaultSelected 的 user-cache（cleanup-items.json:5-35）以 $XDG_CACHE_HOME 為 root，無 patterns、無 minAgeDays；recursive 預設 true（ManifestLoader.cs:294）。引擎的 HandleFile（CleanupEngine.cs:217-299）只驗證候選在 root 內且無 symlink，對 /etc 內的檔案一樣會通過，排除清單只有數個名稱。
+(5) 情境：root 執行 winscrub clean --yes（預設選 safe 項目）時，若環境的 XDG_CACHE_HOME=/etc，會遞迴刪除 /etc 內容；或 root 執行時 WINSCRUB_MANIFEST 指向一個含 safe 預設項目、location=/etc 的 manifest，也會發生。sudo winscrub 預設 env_reset 通常會重設 HOME/XDG，但 sudo -E、sudoers 的 env_keep、root shell 中被污染的環境、或 root 服務/timer 的可控環境都可觸發。
+(6) 現有測試全部用 FakeEnvironment + TempWorkspace，沒有 root 模式搭配系統路徑或外部 manifest 的測試。
+修正建議：
+(1) Program.LoadManifest 在 Environment.IsRoot 且有 WINSCRUB_MANIFEST 時直接拒絕（exit 2）；若日後要保留，需驗證 manifest 檔為 root 擁有且非其他使用者可寫，並對 location 做 root 模式白名單。
+(2) root 模式下為內建 manifest 的系統路徑建立 allowlist（/var/log、/var/cache/apt/archives、/var/cache/dnf、/var/cache/pacman/pkg 等），非 allowlist 的 root 一律拒絕；非 requiresAdmin 項目在 root 模式只能清理 root 本人（uid 0）擁有的 $HOME/XDG 目錄。
+(3) 於 PathGuard 增加所有權/權限檢查（Linux）：以 lstat 取得 root 的 uid、mode，拒絕 group/world writable 的 root；root 模式要求 root 由 uid 0 擁有（或等於 $HOME 且該 $HOME 由 uid 0 擁有）。另可選擇 root 模式忽略 XDG_* 環境變數，固定使用 /root 與系統 allowlist。
+(4) 文件明示不要使用 sudo -E；以絕對路徑 sudo /usr/local/bin/winscrub ... 執行。
+(5) 測試：root + XDG_CACHE_HOME 指向臨時目錄外的模擬系統路徑時必須被拒；root + WINSCRUB_MANIFEST 必須被拒。
+Patch 示意（僅第一道，尚未套用）：
+    private static CleanupManifest LoadManifest(CliHost host)
+    {
+        var overridePath = host.Environment.GetEnvironmentVariable("WINSCRUB_MANIFEST");
+        if (host.Environment.IsRoot && !string.IsNullOrWhiteSpace(overridePath))
+        {
+            throw new CliUsageException("WINSCRUB_MANIFEST is not allowed when running as root.");
+        }
+        return string.IsNullOrWhiteSpace(overridePath)
+            ? ManifestLoader.LoadDefault()
+            : ManifestLoader.LoadFile(overridePath);
+    }
+
+F-02（高）developer-caches 刪除 $HOME/.m2/repository，可能刪除無法重新下載的本機構件
+證據：cleanup-items.json:167-192，尤其是第 187 行 { "path": "$HOME/.m2/repository", "deleteRoot": true }；風險標 caution（第 170 行），非預設選中。Strings.resx:63-68 的描述寫「Re-downloaded on demand; project sources are never touched」。Maven 的 ~/.m2/repository 不是純下載快取：mvn install 會把專案自行建置的構件安裝到這裡，沒有遠端來源，刪除後只能重建或遺失；離線建置也可能因此失敗。類似情況：~/.gradle/caches、~/.nuget/packages、~/.cargo/registry/cache、Go module cache 可重新下載但會破壞離線建置；~/.npm/_npx 是 npx 套件安裝區，不只是快取。另引擎在 CollectFromDirectory:427-431 跳過 LinkCount>1 的檔案，pnpm store 與 node_modules 以 hardlink 相連，因此 pnpm store 清理會不完整（非安全問題，但描述與實際不符）。
+測試：EngineTests 使用自訂 manifest 與臨時目錄，未覆蓋真實 ~/.m2 內容。
+修正建議：
+(1) 從 developer-caches 移除 $HOME/.m2/repository；若要保留，成立獨立 item（例如 maven-local-repo），risk=advanced、defaultSelected=false，描述明言會刪除本機 install 的構件。
+(2) 或將該 location 改為只刪暫存檔，例如 patterns 為 **/*.lastUpdated、**/_remote.repositories、**/*.part，加上 minAgeDays 30，不 deleteRoot。
+(3) 將 developer-caches 的 risk 由 caution 提升為 advanced，或至少修正描述，提醒離線建置與本機安裝構件可能遺失。
+(4) 文件 [4] 與 README 的 Developer Caches 說明同步更新。
+
+F-03（中）package-cache 直接刪檔而非官方套件管理員命令，且未檢查 lock / 執行中交易
+證據：cleanup-items.json:137-164：apt 為 /var/cache/apt/archives 的 *.deb（minAgeDays 7，exclude partial、lock）；dnf 為 /var/cache/dnf 的 **/*.rpm（minAgeDays 7，exclude metadata_lock.pid）；pacman 為 /var/cache/pacman/pkg 的 *.pkg.tar*（minAgeDays 7）。handler 是 files，由 CleanupEngine.cs:217-299 直接 File.Delete（第 292 行），沒有 apt-get clean、dnf clean、pacman -Sc 等處理。
+風險：
+(1) 與執行中的 apt/dnf/pacman 交易並行時直接 unlink，可能與下載、驗證、安裝流程競爭。已知 lock 檔包括 /var/lib/dpkg/lock-frontend、/var/lib/apt/lists/lock、/var/lib/rpm/.rpm.lock、/var/lib/pacman/db.lck（路徑視發行版/套件管理器版本可能不同），目前皆未檢查。
+(2) pacman 直接刪除大於 7 天的 *.pkg.tar* 會把目前安裝版本的本機快取一併刪除；官方 pacman -Sc 只清除不再安裝的舊版本，保留已安裝版本（方便離線重裝或降級）。apt 的 .deb 與 dnf 的 rpm 多數可重新下載，但仍應走官方命令或至少檢查 lock。
+(3) 中繼資料目前未被匹配（apt 不碰 partial/lock，dnf 只匹配 rpm，pacman 只碰 pkg 目錄），這是正確的；但直接刪檔不會更新套件管理員狀態。
+(4) 沒有測試覆蓋 /var/cache；CI smoke 只跑 trash dry-run。
+修正建議：
+(1) 新增 handler（例如 packageManager），以白名單動作呼叫官方命令（透過既有 ICommandRunner，無 shell、ArgumentList，並用固定絕對路徑）：apt 用 /usr/bin/apt-get clean（保守可用 autoclean）；dnf 用 /usr/bin/dnf clean packages（或 clean all）；pacman 用 /usr/bin/pacman -Sc --noconfirm。執行前檢查 lock 檔或套件管理員程序，忙碌時回報 skipped/error，不刪檔。
+(2) 若暫維持直接刪檔：至少在 manifest 與 README 標明「直接刪除，勿與套件管理員交易並行」；刪除前檢查 lock 檔存在即跳過；pacman 的較高風險另行說明。
+(3) 測試：以臨時目錄模擬 lock 檔存在時跳過；以 RecordingCommandRunner 驗證官方命令的參數與絕對路徑。
+
+F-04（中）item 的 Error 狀態可能以 exit code 0 結束
+證據：CleanupEngine.cs:907-911 在 journalctl 無法啟動（!Started）時，回傳 bytes 0、cleaned 0、skipped 1、failed 0、status Error（第 909 行的參數順序）。同檔案 895-897（無效 journal action）、176-178（不支援的 handler）、212-214（catch 例外）也都是 failed=0。Program.cs:404-415 只判斷 TotalFilesFailed>0 與 requires-root，因此 status=Error 而 failed=0 時會回 exit 0。
+影響：非 systemd 的容器/發行版（journalctl 不存在），或 collector 產生 IO 例外時，工具會顯示 status error，但 shell/自動化看到 exit 0。單一失敗不中斷整體清理的設計正確，但退出碼應反映 error。
+測試缺口：CliTests.cs:601-617 只測 journalctl Started=true、ExitCode=1 的情況；EngineTests 的 journal 測試未串到 CLI exit code；沒有 unsupported handler 或 !Started 的 CLI 測試。
+修正建議：
+(1) CleanupEngine.cs:909 的參數改為 failed=1（例如 0, 0, 0, 1）。
+(2) Program.cs 的 RunClean 結尾（404-415）改為：
+    var hasErrorItems = result.Items.Any(item => item.Status == ItemStatuses.Error);
+    if (hasErrorItems || result.TotalFilesFailed > 0)
+    {
+        return ExitCodes.GeneralFailure;
+    }
+    if (requiresRoot)
+    {
+        return ExitCodes.AdministratorRequired;
+    }
+    return ExitCodes.Success;
+(3) 新增測試：journalctl 無法啟動時 exit 1 且 JSON failed 計數正確；manifest 含不支援 handler 時 exit 1；無權限或例外時 exit 1。
+
+F-05（中）--path 未約束 deleteRoot 的空目錄刪除
+證據：CleanupEngine.cs:200 呼叫 DeleteEmptyRoots(item, dryRun, files, ...)，未傳入 extraPath；DeleteEmptyRoots（499-561）走訪該 item 所有 deleteRoot 的 location，第 526 行列出 root 內容，第 544-553 行在 root 為空時刪除；全程沒有 filter 檢查。
+範例：winscrub clean --yes --items developer-caches --accept-risky --path ~/.cache/pip 除了清理 pip，還會把 $HOME/.gradle/daemon 等原本即為空的其他 deleteRoot 目錄刪除；dry-run 也會把它們列為 would-delete。
+影響：僅限目錄（空目錄），不刪檔案；但違反「--path 只處理其範圍」的預期。無測試覆蓋。
+修正建議：DeleteEmptyRoots 增加 string? pathFilter；只有當 pathFilter 為 null 或 PathGuard.IsSameOrDescendant(root, pathFilter) 時才處理該 root（filter 在 root 之下時不應刪除 root 本身，其他空 root 也 skip）。新增測試：filter 內的空 root 刪除、filter 外的保留。
+Patch 示意（尚未套用）：
+    // 呼叫端（第 200 行）：
+    DeleteEmptyRoots(item, dryRun, files, new HashSet<string>(candidates, StringComparer.Ordinal), extraPath);
+    // 方法簽名與迴圈內：
+    private void DeleteEmptyRoots(CleanupItem item, bool dryRun, List<FileResult> files,
+        HashSet<string> candidates, string? pathFilter)
+    {
+        ...
+        if (pathFilter is not null && !PathGuard.IsSameOrDescendant(root, pathFilter))
+        {
+            continue;
+        }
+        ...
+    }
+
+F-06（中）realpath 必須等於自身，使 $HOME/XDG 含 symlink 的系統（例如 Fedora Silverblue 的 /home -> /var/home）所有項目失效
+證據：PathGuard.cs:102-109（root）、164-171（--path）、219-227 與 259-267（候選）要求 LinuxNative.TryRealPath 的結果與 normalized 字串完全相同；PathTemplate.cs:195-210 的 IsRealDirectory（wildcard 的 base）同樣要求 realpath 等於自身；literal 段遇到 symlink 會跳過（PathTemplate.cs:172-180）。
+影響：$HOME=/home/user 而 /home 是指向 /var/home 的 symlink 時，ValidateRoot 的 realpath 為 /var/home/user/.cache，與字串不符，所有項目變成 Error（fail closed，不會誤刪，但工具不可用）；NixOS 等有 symlink 化 /home 或 XDG 路徑的系統亦同。CI 的容器映像與一般安裝通常是真實目錄，不會發現此問題。
+修正建議：
+(1) 在 ExpansionContext.Create 或 AppPaths 階段對 HOME/XDG_* 取 canonical（realpath）值，後續展開與包含檢查都以 canonical base 為準。
+(2) PathGuard 的 root/候選檢查改為：以 base 的 canonical 值比較（允許 root 的 realpath 等於 base 的 realpath），但仍保留 lstat 對路徑中各元件檢查 symlink，以及候選 realpath 必須仍在 root 內的檢查。root 本身不可為 symlink 的限制可保留。
+(3) 不要單純移除 realpath 檢查，否則可能放寬 symlink 穿越；建議只在 base 層級 canonicalize。
+(4) 新增 Linux 測試：tmp 目錄內建立 realhome 與 home -> realhome 的 symlink，將 HOME/XDG 指向 symlink 路徑，確認可清理且 symlink/越界候選仍被拒。
+
+F-07（中）journalctl 以 bare name 透過 PATH 執行
+證據：CleanupEngine.cs:906 呼叫 _environment.CommandRunner.Run("journalctl", arguments)；RuntimeEnvironment.cs:43-93 的 ProcessCommandRunner 以 ProcessStartInfo(fileName) 啟動，fileName 沒有絕對路徑，由作業系統依 PATH 搜尋。已確認沒有使用 shell（UseShellExecute=false、ArgumentList），也沒有 sudo。
+風險：若以 root 執行且 PATH 被污染（root shell、服務環境、sudoers 設定等），可能執行到非預期的 journalctl；一般非 root 執行的影響低。未來若把 apt/dnf/pacman 改為官方命令，也應固定絕對路徑。
+修正建議：handler 先嘗試固定候選路徑（/usr/bin/journalctl、/bin/journalctl、/usr/sbin/journalctl；NixOS 可加 /run/current-system/sw/bin/journalctl），檢查存在；root 模式要求檔案由 uid 0 擁有且非 group/world writable；找不到即回報 error（搭配 F-04 應為 exit 1）。或為子程序設定固定 PATH（只含系統目錄）。新增測試以 RecordingCommandRunner 驗證被呼叫的路徑。
+
+F-08（低）非 root 的 scan 仍走訪 requiresAdmin 系統目錄並統計 bytes
+證據：CleanupEngine.cs 的 ScanItem 在第 78 行先呼叫 CollectFiles，第 88-92 行才判定 requiresAdmin && !IsRoot 並標記 requires-root；ScanTrash 第 106 與 116 行相同順序。clean 則在第 158-162 行先跳過，不會刪除。
+影響：winscrub scan --all 以非 root 執行時會讀取 /var/log、/var/cache 並回報 bytes，但 status 是 requires-root；與 README「root-only items skipped when not root」的描述以及使用者的預期不一致。屬唯讀行為，無破壞性；現有測試未覆蓋預設 manifest 的 engine/scan。
+修正建議：ScanItem 與 ScanTrash 開頭（收集前）先判斷 requiresAdmin && !IsRoot，直接回 status requires-root、bytes 0、files 0，note 與 clean 一致；更新文件；新增測試（非 root + 預設 manifest 的 scan --all，確認不存取系統路徑）。
+
+F-09（低）驗證與刪除之間的 TOCTOU，以及 root 清理可被非 root 寫入目錄的縱深防禦
+證據：PathGuard.TryValidateCandidate（193-270）逐段 lstat 並要求 realpath 留在 root 內；之後 HandleFile（CleanupEngine.cs:217-299）以路徑字串呼叫 File.Delete(normalized)（292；trash 763、871；Directory.Delete 254、552、799）。若父目錄在檢查後被換成 symlink，以路徑為基礎的 unlink 會跟隨 symlink 而刪到 root 外。
+風險：需要攻擊者能寫入 root 的父目錄或 root 內目錄（例如 root 清理某個使用者可寫的 XDG 目錄，或 F-01 未修好時），且 winscrub 以較高權限執行。正常單一使用者執行時攻擊者等於自己，無提權；程式沒有 setuid 也不自動 sudo。屬低風險但 root 模式應有縱深防禦。
+修正建議（後續）：改用以 dirfd 為基礎的 API，例如 openat2（RESOLVE_NO_SYMLINKS / RESOLVE_BENEATH）或逐層 open(O_PATH|O_NOFOLLOW) + unlinkat，避免路徑解析與刪除之間的競態；或在 open 後比對 inode 再刪除。短期可先完成 F-01 的所有權/權限限制；在未完成前於文件列為已知限制。
+
+F-10（低）user-logs 的 glob 在 $XDG_STATE_HOME 下可能命中非日誌檔
+證據：cleanup-items.json:94-102 的 patterns 為 **/*.log、**/*.log.*、**/*.old、**/*.gz，minAgeDays 30；CleanupEngine.MatchesFileFilters（441-478）只依 pattern 與 mtime 篩選。$XDG_STATE_HOME 依 XDG 規範存放應用狀態（可包含壓縮狀態、備份），**/*.gz 與 **/*.old 可能刪除 30 天以上未修改的非日誌檔。Strings.resx:42-43 描述為「Log and rotated log files」，過度樂觀。
+修正建議：移除 **/*.gz 與 **/*.old，或改成更精確的日誌樣式（例如 **/*.log.gz、**/logs/**/*.gz、**/*.log.[0-9]*）；更新描述與測試（建立非 log 的 .gz 確認不被選取）。system-logs 的 /var/log 下 *.gz 較合理，但也建議確認 /var/log 內罕見的非日誌壓縮檔。
+
+F-11（低）風險分級與描述的其他不一致
+(1) journal-vacuum 標 caution，但會銷毀全系統 journal 審計歷史且不可復原，而 system-logs 標 advanced；建議將 journal-vacuum 升為 advanced，或在決策文件中寫明理由。實務上兩者都需要 --accept-risky，但分級會影響未來 UI/政策。
+(2) developer-caches 標 caution 低估了實際影響（見 F-02）。
+(3) package-cache 描述「package metadata and installed packages are never touched」大致正確，但 pacman 已安裝版本的本機套件快取會被刪（見 F-03）；建議修正描述。
+(4) Trash 只處理 $XDG_DATA_HOME/Trash，不處理其他掛載點的 .Trash-<uid> 或其他 trash 實作；描述寫「freedesktop.org trash directories」略為樂觀；minAgeDays 0 即清空，caution 合理。
+(5) engine 只刪正規檔案，不刪子目錄（trash 除外），所以清理後目錄樹與 root 常會保留（僅刪檔與空的 deleteRoot root）；pnpm 等 hardlink 檔案會被跳過。非安全問題，但影響「清理後釋放空間」的預期，建議寫入已知限制。
+
+
+[1] 支援的 Linux 發行版
+
+說明：目前沒有任何發行版達到「CI 已驗證」；下列 CI 驗證依據是工作流程定義，尚未實際執行。判定標準以程式碼與測試為準，不宣稱未驗證的支援。
+
+Ubuntu 24.04 LTS（映像 ubuntu:24.04；ubuntu-latest 目前常見為 24.04）
+  套件管理器 / init / 日誌：apt / systemd / systemd-journald（rsyslog 視安裝）
+  狀態：支援但未驗證（CI 定義已存在，尚未執行）
+  驗證依據：.github/workflows/linux-ci.yml:23-63（ubuntu-latest 建置/測試；ubuntu:24.04 容器 smoke，行 56-61）
+
+Ubuntu 22.04 LTS（ubuntu:22.04）
+  套件管理器 / init / 日誌：apt / systemd / systemd-journald
+  狀態：支援但未驗證（CI 定義已存在，尚未執行）
+  驗證依據：linux-ci.yml:56 的容器 smoke 清單
+
+Debian 12（debian:12）
+  套件管理器 / init / 日誌：apt / systemd / systemd-journald
+  狀態：支援但未驗證（CI 定義已存在，尚未執行）
+  驗證依據：linux-ci.yml:56 的容器 smoke 清單
+
+Fedora 41（fedora:41）
+  套件管理器 / init / 日誌：dnf / systemd / systemd-journald
+  狀態：支援但未驗證（CI 定義已存在，尚未執行）
+  驗證依據：linux-ci.yml:56 的容器 smoke 清單
+
+Arch Linux（archlinux:latest，rolling）
+  套件管理器 / init / 日誌：pacman / systemd / systemd-journald
+  狀態：支援但未驗證（CI 定義已存在，尚未執行）
+  驗證依據：linux-ci.yml:56 的容器 smoke 清單
+
+不支援 / 未承諾：
+  Alpine Linux（musl）：不支援。LinuxNative.cs 的 lstat 欄位偏移僅針對 glibc x86_64/aarch64（LinuxNative.cs:42-57），musl 的 struct stat 配置不同；且未列入 CI 或 release。
+  Fedora Silverblue / Kinoite 等 /home 為 symlink 的系統：目前預期不可用（F-06），未驗證；修正 F-06 前不建議視為支援。
+  RHEL / Rocky / Alma / openSUSE / NixOS 及其他未列發行版：支援但未驗證（無 CI 或實際執行依據；實作使用一般 FHS/XDG 路徑，理論上可執行，但本報告不宣稱）。
+  非 systemd 發行版：journal-vacuum 不適用（找不到 journalctl 會是 Error；見 F-04），其他項目與系統日誌項目理論上可運作但未驗證。
+
+實際的 CI 驗證狀態：linux-ci.yml 與 linux-release.yml 存在，但尚未被觸發/執行；本機在 Windows 上執行的 149 個測試皆通過（見摘要），不能代表 Linux 發行版上的行為。
+
+
+[2] 支援架構
+
+x86_64 / amd64
+  狀態：支援但未驗證
+  依據：發佈目標 linux-x64（linux-release.yml:18-19）；lstat 欄位偏移採 glibc x86_64（LinuxNative.cs:45-49）；本機曾從 Windows 交叉編譯（未執行 Linux 二進位），release workflow 尚未執行。Linux 上實際執行、libc 行為、單檔自解壓皆未驗證。
+
+aarch64 / arm64
+  狀態：支援但未驗證
+  依據：發佈目標 linux-arm64（linux-release.yml:18-19）；lstat 欄位偏移採 glibc aarch64（LinuxNative.cs:50-54）；本機未建置或執行 linux-arm64，CI 尚未執行。
+
+其他架構（i386、armhf/armv7、ppc64le、s390x、riscv64、loongarch64、x32 等）
+  狀態：不支援。
+  原因：LinuxNative.TryLStat 的 switch 只支援 X64 與 Arm64，其餘回傳 false（LinuxNative.cs:42-57）；FileSystemProbe.Probe 在 lstat 失敗時回傳 Missing（FileSystemProbe.cs:33-39），因此工具在這些架構上看不到任何檔案（fail closed，不會刪除，但不可用）；release workflow 也只產出 linux-x64 與 linux-arm64。
+  非 glibc（musl 等）同樣不在支援範圍：struct stat 偏移為 glibc 專用，未驗證也不承諾。
+
+
+[3] 安裝方式
+
+官方下載（單一執行檔 / tarball、校驗碼）
+  狀態：機制已定義在 CI，尚未發佈任何 release，無已驗證的下載連結或校驗碼。
+  預定內容（依 linux-release.yml:56-66、77-103）：push tag linux-v<semver> 後，matrix linux-x64/linux-arm64 各產出 winscrub-<version>-linux-x64.tar.gz 與 winscrub-<version>-linux-arm64.tar.gz（內含 winscrub（0755）、README.md、LICENSE）、各 .sha256 檔，以及合併的 SHA256SUMS，附加到 GitHub Release。版本號由 tag 去除 linux-v 前綴，並以 regex 驗證 semver。
+  取得與安裝（發佈後適用，目前未驗證）：
+    curl -LO https://github.com/oscarhrt/WinScrub/releases/download/linux-v<version>/winscrub-<version>-linux-x64.tar.gz
+    curl -LO https://github.com/oscarhrt/WinScrub/releases/download/linux-v<version>/SHA256SUMS
+    sha256sum -c SHA256SUMS --ignore-missing
+    tar -xzf winscrub-<version>-linux-x64.tar.gz
+    sudo install -m 0755 winscrub-<version>-linux-x64/winscrub /usr/local/bin/winscrub
+    /usr/local/bin/winscrub version
+  注意：目前沒有執行過 release workflow，以上 URL 與檔名是依 workflow 命名推得；請在發佈後以實際 asset 為準。校驗碼只有 SHA256，沒有 GPG/minisign 簽章或 provenance attestation。
+
+從原始碼建置
+  需求：.NET SDK 10.0.x（目標 net10.0；linux/Directory.Build.props 版本 0.1.0）。
+  已在本機（Windows 開發主機，dotnet SDK 11.0.101，target net10.0）驗證：
+    dotnet test linux\WinScrub.Linux.slnx -c Release   → 149 passed、0 failed（2027-01-02）
+    dotnet build / publish 曾交叉編譯 linux-x64 單檔，但產物未在 Linux 執行過。
+  建置與發佈指令（Linux 上預期用法；未驗證）：
+    dotnet publish linux/src/WinScrub.Linux.Cli/WinScrub.Linux.Cli.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -o dist/linux-x64
+    chmod +x dist/linux-x64/winscrub
+    ./dist/linux-x64/winscrub version
+  測試（Linux 上預期用法；未驗證）：
+    dotnet test linux/WinScrub.Linux.slnx -c Release
+
+套件包（deb / rpm / AUR / 其他）
+  狀態：不支援。沒有 debian/control、rpm spec、PKGBUILD、Flatpak 或 Snap 定義，CI 也沒有打包步驟；僅有上面的 tarball 與手動安裝。未來若新增，請同時納入套件管理器的相依與簽章流程（目前無）。
+
+安裝、升級、卸載指令（手動流程；目前唯一支援方式）
+  安裝：解壓 tarball 後 sudo install -m 0755 winscrub /usr/local/bin/winscrub（或任何 PATH 目錄）。
+  升級：下載新版本 tarball、驗證校驗碼、再次 install 覆蓋二進位；設定/歷史/日誌位於 XDG 目錄，會保留。無自我更新命令（Windows 版的 update 未移植）。
+  卸載：sudo rm /usr/local/bin/winscrub；視需要刪除狀態：
+    rm -rf ~/.config/winscrub ~/.local/share/winscrub ~/.local/state/winscrub
+  若設定了 WINSCRUB_CONFIG_DIR / WINSCRUB_DATA_DIR / WINSCRUB_STATE_DIR，需刪除實際指向的目錄。清理工具本身不會刪除自己的設定/歷史/日誌目錄（受 PathGuard 保護）。
+  歷史/設定/日誌路徑：預設 ~/.config/winscrub/config.json、~/.local/share/winscrub/history.jsonl、~/.local/state/winscrub/logs/；XDG_* 與 WINSCRUB_*_DIR 可覆寫。
+
+
+[4] 清理目標差異
+
+清單來源：linux/src/WinScrub.Linux.Core/Manifest/cleanup-items.json（schemaVersion 1，共 9 項）。只有 safe 項目可 defaultSelected=true（ManifestLoader 驗證，ManifestTests 覆蓋）。名稱取自 Strings.resx。全部項目在任何發行版上都會出現在 list-items --json 中；實際可用性取決於路徑/工具是否存在。
+
+1) id=user-cache，名稱=User Cache，風險=safe，預設選中=是，需要 root=否，handler=files（直接刪檔）
+   路徑：$XDG_CACHE_HOME（預設 ~/.cache），recursive 預設 true；excludeChildren=winscrub、winscrub-*、thumbnails、google-chrome、chromium、mozilla、BraveSoftware、microsoft-edge、vivaldi、opera、pip、node-gyp、yarn、pnpm（只按名稱比對，於任何深度）。
+   發行版差異：無；只要應用寫入 XDG cache 即存在。容器/最小系統可能沒有 ~/.cache。
+   官方命令：無（直接刪檔）。
+   可用性：全部支援的發行版；缺少目錄時為 0 檔。
+
+2) id=user-thumbnails，名稱=Thumbnail Cache，風險=safe，預設選中=是，需要 root=否，handler=files
+   路徑：$XDG_CACHE_HOME/thumbnails，deleteRoot=true（只刪檔與最後的空 root；子目錄不刪，因此通常 root 會保留）。
+   發行版差異：桌面環境（GNOME/KDE/XFCE 等）產生縮圖；伺服器/容器通常不存在。
+   官方命令：無。
+
+3) id=browser-cache，名稱=Browser Cache，風險=safe，預設選中=是，需要 root=否，handler=files
+   路徑：$XDG_CACHE_HOME/google-chrome/*/Cache、.../Code Cache；chromium/*/Cache、.../Code Cache；mozilla/firefox/*/cache2；BraveSoftware/Brave-Browser/*/Cache；microsoft-edge/*/Cache；vivaldi/*/Cache；opera/*/Cache（engine 只刪 Cache/Code Cache/cache2 內的檔案，不刪 profile、cookie、書籤）。
+   發行版差異：路徑相同（XDG cache），但瀏覽器需存在；不同版本/打包（Flatpak/Snap 的 ~/.var/app 或 ~/snap）不使用這些路徑，本工具不覆蓋；實際路徑未在真實瀏覽器上逐一驗證。
+   官方命令：無（直接刪檔）；瀏覽器執行中清理可能造成短暫錯誤，但資料可重建。
+
+4) id=trash，名稱=Trash，風險=caution，預設選中=否，需要 root=否，handler=trash
+   路徑：$XDG_DATA_HOME/Trash（預設 ~/.local/share/Trash）的 files/ 內容與 info/ 中孤立的 .trashinfo；minAgeDays=0（全部清空）。
+   發行版差異：freedesktop 桌面通用；只處理家目錄回收桶，不處理其他掛載點的 .Trash-<uid>，也不處理其他回收桶實作。
+   官方命令：無（依 freedesktop Trash 目錄結構直接刪檔；會保留非孤立的 .trashinfo）。
+
+5) id=user-logs，名稱=Old User Logs，風險=caution，預設選中=否，需要 root=否，handler=files
+   路徑：$XDG_STATE_HOME（預設 ~/.local/state），patterns=**/*.log、**/*.log.*、**/*.old、**/*.gz，minAgeDays=30，excludeChildren=winscrub。
+   發行版差異：無（XDG）；實際檔案視應用是否寫入 state 日誌。
+   官方命令：無（直接刪檔）；glob 過寬（見 F-10）。
+
+6) id=system-logs，名稱=Old System Logs，風險=advanced，預設選中=否，需要 root=是，handler=files
+   路徑：/var/log，patterns=**/*.log、**/*.log.*、**/*.old、**/*.gz，minAgeDays=30，excludeChildren=winscrub。不匹配 *.journal 檔（systemd journal 由 journal-vacuum 處理）。
+   發行版差異：所有支援的發行版都有 /var/log，但內容不同（Ubuntu/Debian 常見 rsyslog + journald；Fedora 精簡版以 journald 為主；Arch 視是否安裝 rsyslog）。以 root 直接刪除仍被其他程序開啟的 log 檔時，空間可能要等該程序關閉檔案後才釋放。
+   官方命令：無（直接刪檔）；風險高（審計歷史）。
+
+7) id=journal-vacuum，名稱=Old systemd Journal，風險=caution，預設選中=否，需要 root=是，handler=journal
+   動作：journalctl --vacuum-time=30d（不是 --vacuum-size；official 命令，非直接刪檔；CleanupEngine.cs:888-922）。
+   發行版差異：需要 systemd-journald 與 journalctl；Ubuntu/Debian/Fedora/Arch 預設有 systemd。容器（例如無 systemd 的 docker 映像）通常沒有 journalctl，執行時為 Error（且目前 exit code 有 F-04 問題）。
+   官方命令：是（journalctl）。
+
+8) id=package-cache，名稱=Package Manager Cache，風險=caution，預設選中=否，需要 root=是，handler=files（直接刪檔）
+   路徑一：/var/cache/apt/archives，*.deb，minAgeDays=7，exclude full partial、lock（apt）。
+   路徑二：/var/cache/dnf，**/*.rpm，minAgeDays=7，exclude metadata_lock.pid（dnf）。
+   路徑三：/var/cache/pacman/pkg，*.pkg.tar*，minAgeDays=7（pacman）。
+   發行版差異：各發行版只會存在自己套件管理員的路徑（Ubuntu/Debian=apt；Fedora=dnf；Arch=pacman）；其他路徑不存在時為 0 檔。RHEL 系使用 dnf/yum 時 /var/cache/dnf 可能不同，未驗證。
+   官方命令：否（直接刪檔；見 F-03，建議改用 apt-get clean / dnf clean packages / pacman -Sc --noconfirm 並檢查 lock）。
+   描述核對：apt 的 partial/lock、dnf 的 repodata 不被匹配；但不保證與交易並行安全（F-03）。
+
+9) id=developer-caches，名稱=Developer Caches，風險=caution，預設選中=否，需要 root=否，handler=files（多數 deleteRoot）
+   路徑：$XDG_CACHE_HOME/pip、node-gyp、yarn、pnpm；$XDG_DATA_HOME/pnpm/store；$HOME/.npm/_cacache、_npx、_logs；$HOME/.cargo/registry/cache；$HOME/.gradle/caches、daemon；$HOME/.m2/repository；$HOME/go/pkg/mod/cache/download；$HOME/.nuget/packages。
+   發行版差異：無（跨發行版相同）；只有實際使用過對應工具才會存在。
+   官方命令：無（直接刪檔）；危險性被低估（F-02）；hardlink 檔（pnpm store 與 node_modules 共用）會被 CleanupEngine.cs:427-431 跳過。
+
+不存在的項目：Windows 版的 DISM、WinSxS、Recycle Bin、AppX、PowerShell、Powercfg 等未移植；Linux 版沒有「系統還原點」。
+風險分級檢視：safe=user-cache、user-thumbnails、browser-cache；caution=trash、user-logs、journal-vacuum、package-cache、developer-caches；advanced=system-logs。只有 safe 預設選中（符合要求）。建議把 journal-vacuum 升 advanced（F-11）、developer-caches 視 F-02 處理結果升 advanced、user-logs patterns 收斂（F-10）。
+
+
+[5] 權限
+
+需要 root（requiresAdmin=true）：system-logs、journal-vacuum、package-cache。
+只需要一般使用者權限：user-cache、user-thumbnails、browser-cache、trash、user-logs、developer-caches。
+判定方式：manifest 的 requiresAdmin 欄位（不是動態檢查檔案權限）。ManifestTests 驗證只有根路徑項目標記為 root-only。
+
+未提權執行時的行為：
+  clean：在 CleanupEngine.cs:158-162 先跳過 requiresAdmin 項目，不進行任何刪除；結果 status=requires-root，note 為「requires root; WinScrub never calls sudo」；bytes/清理數為 0。其他非 root 項目照常執行。
+  退出碼：若選取了 root-only 項目且被跳過、且整個執行沒有檔案失敗，Program.cs:404-408 回傳 exit code 3；若同時有其他檔案失敗，則回傳 exit code 1（失敗優先）。沒有 --yes 的 preview、--dry-run、scan 不回 3（回 0，除非參數錯誤）。注意：在同一執行中，root-only 項目被跳過前，其他 safe 項目可能已被清理；不是原子操作，建議把 root 項目與一般項目分開執行。
+  scan：目前即使非 root 仍會先收集 requiresAdmin 項目的路徑（F-08），回報 requires-root 但仍顯示 bytes；不刪除。
+  dry-run：requiresAdmin 項目仍回 status requires-root 並被跳過，但因為 dryRun 時 Program 不觸發 exit 3，所以退出碼為 0。
+  preview（clean 無 --yes 且無 --dry-run）：只做 scan 預覽，退出碼 0，不寫 history。
+  風險項目未加 --accept-risky：非 TTY 回 exit 2 並拒絕；TTY 提示輸入 yes，非 yes 回 exit 4（Program.cs:337-355）。
+  單一檔案失敗：以 IOException/UnauthorizedAccessException 記錄 failed 原因，繼續其他檔案與項目，整體回 exit 1。
+  沒有 UAC、沒有系統還原點、沒有自動 sudo：原始碼中沒有 sudo 或提升權限呼叫（grep 驗證，sudo 僅出現在訊息）；外部命令只有 journalctl（F-07），且 UseShellExecute=false、ArgumentList。Windows 版的 restore point 對應功能在 Linux 不存在，刪除不可復原（clean 輸出與說明應提醒）。
+
+手動以 root 執行（不使用 sudo -E；避免 F-01）：
+  sudo /usr/local/bin/winscrub scan --all
+  sudo /usr/local/bin/winscrub clean --yes --items system-logs,package-cache,journal-vacuum --accept-risky
+  注意：root 執行時，history/config/logs 會寫入 root 的 XDG 目錄（通常是 /root/.config/winscrub、/root/.local/share/winscrub、/root/.local/state/winscrub），不會合併到呼叫者的一般使用者歷史；若使用 sudo 預設 env_reset，HOME 通常是 /root。不要以 sudo -E 或保留使用者 XDG_* 的方式執行（見 F-01）。要清理 root 自己的 ~/.cache 等，屬 root-only 以外的項目，目前 root 模式的安全限制待補強前，不建議以 root 執行非系統項目。
+
+路徑與 symlink 的安全邊界（現行實作）：
+  只接受 manifest 允許的根目錄；路徑變數白名單為 HOME、XDG_CACHE_HOME、XDG_CONFIG_HOME、XDG_DATA_HOME、XDG_STATE_HOME、XDG_RUNTIME_DIR，且只能出現在模板首段（PathTemplate.cs:13-16、43-110）。
+  拒絕 '/'、$HOME 本身、$HOME 的祖先路徑、/proc、/sys、/dev 之下、WinScrub 自身的 config/data/state 目錄與 $XDG_CACHE_HOME/winscrub。
+  root 必須是存在且為真實目錄（Linux 上 realpath 必須等於自身，現行過嚴，見 F-06）；檔名中的 symlink、FIFO、socket、device 不處理；hard link（LinkCount>1）跳過。
+  root 與候選的解析結果每次都重新驗證：TryValidateCandidate（PathGuard.cs:193-270）檢查候選在 root 內、非受保護目錄、root 仍為真實目錄、逐段 lstat 無 symlink、Linux 上 realpath 仍在 root 內。收集階段遇到 symlink/特殊檔會加 note 並跳過，不會跟隨。
+  限制：上述驗證與實際刪除之間有 TOCTOU 窗口（F-09）；root 模式的環境信任缺口（F-01）與 symlink 化 $HOME 的失效（F-06）見前文；manifest 排除規則 winscrub-* 只按名稱，不用於保護其他目錄。
+
+
+[6] 已知限制與待辦
+
+尚未驗證的發行版或架構
+  Ubuntu 22.04/24.04、Debian 12、Fedora 41、Arch 的 CI 與 container smoke 定義存在，但尚未執行；所有 Linux 執行期路徑（glibc lstat 欄位偏移、realpath、euid、PATH 上的 journalctl、self-contained 單檔啟動）在 Linux 上均未實際執行驗證。linux-arm64 完全未建置/未執行（僅 workflow 定義）。非 glibc（musl/Alpine）與非 x64/arm64 架構不支援。
+
+尚未完成或已知問題（摘要）
+  F-01 root 模式信任 HOME/XDG_* 與 WINSCRUB_MANIFEST（高風險，應優先修）。
+  F-02 developer-caches 會刪除本機 Maven 構件等資料；描述不準確；pnpm hardlink 清理不完整。
+  F-03 package-cache 直接刪檔、未檢查套件管理員 lock、pacman 清已安裝版本快取；未使用官方命令。
+  F-04 錯誤項（journalctl 不存在、unsupported handler 等）可能以 exit 0 結束。
+  F-05 --path 未約束 deleteRoot 空目錄的刪除。
+  F-06 $HOME/XDG 路徑含 symlink 的系統（Fedora Silverblue 等）全部項目 Error。
+  F-07 journalctl 經 PATH 呼叫。
+  F-08 非 root scan 仍走訪系統目錄。
+  F-09 TOCTOU 縱深防禦。
+  F-10 user-logs 的 glob 可能命中非日誌 .gz/.old 檔。
+  F-11 journal-vacuum 風險分級（caution vs advanced）、描述細節。
+  其他限制：
+  - 不支援 GUI、不支援 Windows、不自動 sudo、不需要 UAC；沒有系統還原點/復原機制，刪除不可復原。
+  - 回收桶只處理家目錄、不處理其他掛載點；沒有還原功能。
+  - 瀏覽器快取只覆蓋清單中的非 Flatpak/Snap 路徑。
+  - 清理後通常保留空目錄樹（只刪檔案與空的 deleteRoot root；trash 例外）。
+  - 套件安裝包（deb/rpm/AUR 等）不支援；沒有自我更新命令。
+  - release workflow 尚未執行；沒有簽章（僅 SHA256）；版本/tag 流程（linux-v<semver>）未實測。
+  - scan/clean 的 JSON schema 與退出碼文件（linux/README.md、linux/docs/）在 F-04/F-08 修正後需同步。
+  - 以 root 執行時的歷史/設定/日誌寫入 root 的 XDG 目錄，與一般使用者的資料分離。
+  - WINSCRUB_MANIFEST 目前是給測試/進階使用者的覆寫；在 root 模式構成風險（F-01）。
+  - 測試涵蓋的缺口：root 環境/manifest、套件管理器 lock、journalctl 不存在時的 exit code、--path 搭配 deleteRoot、symlink 化 HOME、真實 Linux 執行。Windows 上的 149 個測試通過不代表 Linux 分支已驗證；部分 symlink 測試在無法建立連結的帳戶上會提前返回（pass 但不代表執行過安全檢查）。
+
+
+三、已驗證與未驗證事項（本次審查）
+
+已實際驗證（有執行或原始碼行號依據）
+  (1) Windows 主機上的 .NET 測試：149 passed、0 failed、0 skipped（2027-01-02，dotnet test linux/WinScrub.Linux.slnx -c Release）。
+  (2) 測試全部使用 TempWorkspace/FakeEnvironment，不會碰真實系統目錄（見一-5 的逐檔檢查）。
+  (3) 原始碼中沒有 sudo 或提升權限呼叫；唯一外部命令為 journalctl，使用 UseShellExecute=false 與 ArgumentList。
+  (4) manifest 有 9 個項目；只有 safe 可為 defaultSelected；3 個 requiresAdmin 項目為 system-logs、journal-vacuum、package-cache（ManifestTests）。
+  (5) 路徑模板白名單、'.'/'..' 拒絕、glob 不跨 '/'、symlink 段跳過、候選逐段 lstat 與 realpath 檢查的程式碼存在且與測試檔對應（PathTemplateTests、PathGuardTests、EngineTests 等）。
+  (6) CI 定義（linux-ci.yml、linux-release.yml）內容：ubuntu-latest build/test、五個容器 smoke、linux-x64/linux-arm64 tarball、.sha256 與 SHA256SUMS。
+
+假設或待辦（未驗證）
+  (1) 所有 Linux 發行版/架構的執行結果、單檔發佈物啟動、arm64 建置與執行、journalctl 真實行為、套件管理員 lock/命令、瀏覽器實際快取路徑。
+  (2) CI 與 release workflow 尚未在任何 GitHub 執行環境跑過；release 下載網址/校驗碼僅依 workflow 推得，尚無已發佈產物。
+  (3) F-01 至 F-11 的修正均尚未套用；本次只提出建議與 patch 示意（F-01、F-04、F-05 有片段）。
+  (4) Linux 上 symlink 測試與 PathGuard 的 lstat/realpath 分支未實際執行（Windows 測試可能略過 symlink 建立）。
+
+建議修正順序
+  1) F-01（root 環境與 manifest 信任）與 F-04（exit code）——安全/自動化正確性，發佈前必須。
+  2) F-02（.m2/repository）與 F-03（套件管理員命令/lock）——資料保護與系統一致性。
+  3) F-06（symlink 化 HOME）、F-05（--path/deleteRoot）、F-07（journalctl 絕對路徑）、F-08（scan 非 root 跳過）。
+  4) F-09（dirfd/TOCTOU 強化）、F-10、F-11 與文件同步。
+  5) 讓 linux-ci.yml 真正執行並記錄結果後，才把各發行版狀態由「支援但未驗證」改為「CI 已驗證」。

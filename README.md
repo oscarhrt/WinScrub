@@ -2,39 +2,26 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Release](https://img.shields.io/badge/release-v0.1.2-brightgreen.svg)](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.2)
-[![Platform: Windows and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue.svg)](#platform-support)
+[![Platform: Windows](https://img.shields.io/badge/platform-Windows%207%20%7C%208.1%20%7C%2010%20%7C%2011-blue.svg)](#platform-support)
 [![Sponsor](https://img.shields.io/badge/%E2%9D%A4-Sponsor-ff69b4.svg)](#support)
 
-WinScrub is a disk cleanup utility for Windows and Linux, reclaiming space from caches,
-temporary files, logs, dumps, and other obsolete data. It scans the drives you select, shows every
+WinScrub is a Windows disk cleanup utility for reclaiming space from caches, temporary
+files, logs, dumps, and other obsolete data. It scans the drives you select, shows every
 cleanup category with its reclaimable size and risk level, and removes only the categories
 you choose.
 
-Website: https://winscrub.pages.dev
-
-On Windows, WinScrub has two front ends that share a single cleanup engine: a WPF desktop
-application and a command-line tool. A Linux CLI is in active development with the same
-scan, review, and clean workflow.
-
-## Screenshots
-
-<p align="center">
-  <img src="https://winscrub.pages.dev/screenshots/cleaner-categories.jpg" alt="WinScrub cleanup categories with Safe and Caution risk badges" width="820">
-</p>
-<p align="center">
-  <img src="https://winscrub.pages.dev/screenshots/cleaning-progress.jpg" alt="WinScrub cleaning in progress with per-category sizes" width="820">
-</p>
+WinScrub has two front ends that share a single cleanup engine: a WPF desktop application
+and a command-line tool.
 
 ## Status
 
-WinScrub [v0.1.2](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.2) is the latest
-release. See the [latest release](https://github.com/oscarhrt/WinScrub/releases/latest) for
+WinScrub [v0.1.2](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.2) was released on
+2027-01-02. See the [latest release](https://github.com/oscarhrt/WinScrub/releases/latest) for
 downloads and the [roadmap](docs/roadmap.md) for what comes next. Safe cleanup items ship as
 0.x releases and the full feature set as 1.0.
 
-The current builds are unsigned, so Windows SmartScreen may warn on first run. Code
-signing is planned; until it is in place, verify downloads against the published SHA256
-checksums.
+The v0.1.2 builds are unsigned; code signing through the SignPath Foundation application is
+pending.
 
 ## Features
 
@@ -53,48 +40,29 @@ checksums.
   version, and help.
 - Update check against GitHub Releases.
 - Optional anonymous telemetry, off by default.
-- A Linux CLI is in active development, adapted to Linux cleanup targets.
 
 ## Platform support
 
-| Platform | GUI | CLI |
+| Windows version | GUI | CLI |
 | --- | --- | --- |
 | Windows 7 SP1 | Supported | Supported |
 | Windows 8.1 | Supported | Supported |
 | Windows 10 | Supported | Supported |
 | Windows 11 | Supported | Supported |
-| Linux | — | In active development |
 
-All four Windows rows were verified in VMs (x64) with install → clean → uninstall.
+All four rows were verified in VMs (x64) with install → clean → uninstall.
 
-Windows architectures: x64, x86, and ARM64.
+Architectures: x64, x86, and ARM64.
 
-WinScrub for Windows is built for two runtimes from one code base: .NET Framework 4.8 (which covers
+WinScrub is built for two runtimes from one code base: .NET Framework 4.8 (which covers
 Windows 7 SP1 and Windows 8.1) and .NET 10 for the newer systems. The installer bundles the
 .NET Framework 4.8 offline installer when it is missing; the .NET 10 builds are
 self-contained.
 
-## Roadmap
-
-Windows remains the primary platform through the 1.0 release. A **Linux version is in
-active development** and its first release is expected today (2027-01-02). It reuses the
-same scan → review → clean workflow and risk-tier model, adapted to Linux cleanup targets
-(package manager caches, journal logs, thumbnail caches, trash, and similar).
-See the [Linux CLI README](linux/README.md) and the [roadmap](docs/roadmap.md) for the current plan.
-
 ## Installation
 
 Download the installer or portable ZIP for your architecture from the
-[latest release](https://github.com/oscarhrt/WinScrub/releases/latest), or pull the latest
-installer from PowerShell and run it:
-
-```powershell
-$arch = switch ($env:PROCESSOR_ARCHITECTURE) { 'ARM64' { 'arm64' } 'x86' { 'x86' } default { 'x64' } }
-$release = Invoke-RestMethod 'https://api.github.com/repos/oscarhrt/WinScrub/releases/latest'
-$asset = $release.assets | Where-Object { $_.name -like "*-$arch-setup.exe" } | Select-Object -First 1
-Invoke-WebRequest $asset.browser_download_url -OutFile $asset.name
-Start-Process ".\$($asset.name)"
-```
+[latest release](https://github.com/oscarhrt/WinScrub/releases/latest):
 
 - Inno Setup installer per architecture (`WinScrub-<version>-<arch>-setup.exe`).
 - Portable ZIP per architecture (`WinScrub-<version>-<arch>-portable.zip`). Extract and run;
@@ -104,12 +72,9 @@ Start-Process ".\$($asset.name)"
 SHA256 checksums are published alongside each release in `SHA256SUMS-<arch>.txt`, and a
 CycloneDX SBOM is attached as `WinScrub-<version>-sbom.json`.
 
-A Linux CLI is in active development and has no downloadable release yet; see the
-[Linux CLI README](linux/README.md) and the [roadmap](docs/roadmap.md).
-
 ## Usage
 
-### Windows GUI
+### GUI
 
 1. Start WinScrub. The GUI always runs elevated and shows a UAC prompt at startup.
 2. Choose the drives to scan. Disk capacity and free space are shown for the selection.
@@ -125,7 +90,7 @@ A Linux CLI is in active development and has no downloadable release yet; see th
 A one-click mode switch runs a scan of the safe items and cleans them after a single
 confirmation.
 
-### Windows CLI
+### CLI
 
 ```text
 winscrub scan --drive C
@@ -139,12 +104,6 @@ winscrub update
 `clean` only runs after `--yes`; without `--yes` it prints what would be cleaned and
 exits. Every command supports `--help`. The command reference lives in
 [docs/architecture.md](docs/architecture.md).
-
-### Linux CLI (in active development)
-
-The Linux CLI follows the same scan → review → clean workflow and risk-tier model, with Linux
-cleanup targets (package manager caches, journal logs, thumbnail caches, trash, and
-similar). It has no downloadable release yet; see the [Linux CLI README](linux/README.md) the [roadmap](docs/roadmap.md).
 
 ## Safety
 
@@ -175,20 +134,19 @@ tests/
 installer/           Inno Setup script
 assets/              application icon and branding
 docs/                design documents
-linux/              Linux CLI project (own solution, src, tests and docs)
 ```
 
 The cleanup engine, CLI, WPF GUI, tests, installer script, and CI/release workflows are all
-in place, and the Linux CLI lives under `linux/`; see the [roadmap](docs/roadmap.md) for status.
+in place; see the [roadmap](docs/roadmap.md) for status.
 
 ## Documentation
 
 - [Architecture](docs/architecture.md)
-- [Linux CLI](linux/README.md)
 - [Decisions](docs/decisions.md)
 - [Roadmap](docs/roadmap.md)
 - [Cleanup items draft](docs/cleanup-items.md)
 - [Code signing](docs/signing.md)
+- [Linux support review](docs/linux-support.txt)
 - [Funding](docs/funding.md)
 - [Privacy policy](docs/PRIVACY.md)
 
@@ -204,19 +162,19 @@ dotnet test WinScrub.sln
 
 ## Code signing policy
 
-WinScrub releases are not code-signed yet. Until signing is in place, Windows
-SmartScreen may show a warning when you first run the installer or executables; verify
-downloads against the SHA256 checksums published with each release.
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org).
 
-The artifacts intended to be signed are the GUI executable (`WinScrub.exe`), the CLI
-executable (`cli.winscrub.exe`), and the per-architecture Inno Setup installers. Every
-release is built from this repository's source code in GitHub Actions on GitHub-hosted
-runners.
+The signed artifacts are the GUI executable (`WinScrub.exe`), the CLI executable
+(`cli.winscrub.exe`), and the per-architecture Inno Setup installers. Every release is built
+from this repository's source code in GitHub Actions on GitHub-hosted runners. Each
+signing request is approved by a team member before SignPath signs the artifact.
 
 - Committers and reviewers: [oscarhrt](https://github.com/oscarhrt)
 - Approvers: [oscarhrt](https://github.com/oscarhrt)
 
-See [docs/PRIVACY.md](docs/PRIVACY.md) for the privacy policy.
+The certificate is issued to SignPath Foundation, which is the publisher shown on the
+signed binaries. See [docs/PRIVACY.md](docs/PRIVACY.md) for the privacy policy.
 
 ## Privacy
 
@@ -234,23 +192,17 @@ features.
 
 ## Support
 
-WinScrub is free software under the MIT License, and it stays free for everyone. If it
-saved you some disk space (or some time) and you'd like to support its development, you
-can chip in here:
+WinScrub is free software under the MIT License. If you find it useful and want to
+support its development, the following channel is available:
 
-<div align="center">
+| Platform | Link | Notes |
+| --- | --- | --- |
+| 爱发电 (afdian) | [ifdian.net/a/oscarhrt](https://ifdian.net/a/oscarhrt) | One-time or monthly support (CNY) |
 
-[![Support WinScrub on afdian](https://img.shields.io/badge/%E2%9D%A4%20afdian-Support%20WinScrub-946ce6?style=for-the-badge)](https://ifdian.net/a/oscarhrt)
-
-**[ifdian.net/a/oscarhrt](https://ifdian.net/a/oscarhrt)** · one-time or monthly, in CNY
-
-</div>
-
-No pressure at all — starring the repo, reporting bugs, and telling a friend help just
-as much. Support is a voluntary donation: it does not change the MIT license and does
-not buy any paid-only feature, priority support, or a promised feature or timeline.
-Sponsors are not listed or thanked unless they opt in. Setup notes and the maintainer
-checklist are in [docs/funding.md](docs/funding.md).
+Support is a voluntary donation. It does not change the MIT license and does not buy any
+paid-only feature, priority support, or a promised feature or timeline. The same software
+is free for everyone, and sponsors are not listed or thanked unless they opt in. Setup
+notes and the maintainer checklist are in [docs/funding.md](docs/funding.md).
 
 ## License
 
