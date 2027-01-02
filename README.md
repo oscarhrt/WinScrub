@@ -16,7 +16,7 @@ what it is, how much space it holds, and how risky it is before you delete anyth
 Website: https://winscrub.pages.dev
 
 On Windows, WinScrub has two front ends that share a single cleanup engine: a WPF desktop
-application and a command-line tool. A Linux CLI is in active development with the same
+application and a command-line tool. A Linux CLI is available with the same
 scan, review, and clean workflow.
 
 ## Screenshots
@@ -66,9 +66,17 @@ checksums.
 | Windows 8.1 | Supported | Supported |
 | Windows 10 | Supported | Supported |
 | Windows 11 | Supported | Supported |
-| Linux | — | In active development |
+| Linux | — | Supported (CLI) |
 
 All four Windows rows were verified in VMs (x64) with install → clean → uninstall.
+
+**Linux distributions tested in CI** (glibc builds for x64 and ARM64; musl/Alpine is not a release target):
+
+[![Ubuntu 22.04](https://img.shields.io/badge/Ubuntu-22.04-E95420?logo=ubuntu&logoColor=white)](linux/README.md)
+[![Ubuntu 24.04](https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white)](linux/README.md)
+[![Debian 12](https://img.shields.io/badge/Debian-12-A81D33?logo=debian&logoColor=white)](linux/README.md)
+[![Fedora](https://img.shields.io/badge/Fedora-tested-51A2DA?logo=fedora&logoColor=white)](linux/README.md)
+[![Arch Linux](https://img.shields.io/badge/Arch_Linux-tested-1793D1?logo=archlinux&logoColor=white)](linux/README.md)
 
 Windows architectures: x64, x86, and ARM64.
 
@@ -79,8 +87,7 @@ self-contained.
 
 ## Roadmap
 
-Windows remains the primary platform through the 1.0 release. A **Linux version is in
-active development** and its first release is expected today (2027-01-02). It reuses the
+Windows remains the primary platform through the 1.0 release. The **Linux CLI** (`linux-v0.1.0`) has been released as tar.gz builds for x64 and ARM64. It reuses the
 same scan → review → clean workflow and risk-tier model, adapted to Linux cleanup targets
 (package manager caches, journal logs, thumbnail caches, trash, and similar).
 See the [Linux CLI README](linux/README.md) and the [roadmap](docs/roadmap.md) for the current plan.
