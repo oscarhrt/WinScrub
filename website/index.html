@@ -184,7 +184,7 @@
         <a class="btn primary" id="heroDl" href="https://github.com/oscarhrt/WinScrub/releases/latest">Download for Windows</a>
         <a class="btn ghost" href="https://github.com/oscarhrt/WinScrub">View on GitHub</a>
       </div>
-      <p class="meta">Windows 7 SP1 / 8.1 / 10 / 11 · Linux coming today · x64, x86 &amp; ARM64 · GUI + CLI · 11 languages</p>
+      <p class="meta">Windows 7 SP1 / 8.1 / 10 / 11 · Linux available · x64, x86 &amp; ARM64 · GUI + CLI · 11 languages</p>
     </div>
 
     <div class="shot"><img fetchpriority="high" src="screenshots/cleaning-progress.jpg" alt="WinScrub cleaning in progress, showing cleanup categories with risk tiers and reclaimable sizes" width="1000" height="672"></div>
@@ -346,6 +346,7 @@ winscrub update</pre>
       <tr><td>Windows 8.1</td><td>Supported</td><td>Supported</td><td>.NET Framework 4.8 build</td></tr>
       <tr><td>Windows 10</td><td>Supported</td><td>Supported</td><td>Self-contained .NET 10 build</td></tr>
       <tr><td>Windows 11</td><td>Supported</td><td>Supported</td><td>Self-contained .NET 10 build</td></tr>
+      <tr><td>Linux</td><td>—</td><td>Supported</td><td>tar.gz builds for x64 and ARM64; see <a href="https://github.com/oscarhrt/WinScrub/tree/main/linux">linux/</a> in the repo</td></tr>
     </table>
     <p class="meta">Architectures: x64, x86 and ARM64 · Installed copies keep settings, history and logs in %APPDATA%\WinScrub\ · Portable ZIPs keep everything beside the executable</p>
   </section>
@@ -363,13 +364,19 @@ winscrub update</pre>
       <div class="card"><div class="arch">Windows · 32-bit</div><h3>x86</h3>
         <a class="btn primary" data-asset="x86-setup" href="https://github.com/oscarhrt/WinScrub/releases/latest">Installer (.exe)</a>
         <a class="alt" data-asset="x86-portable" href="https://github.com/oscarhrt/WinScrub/releases/latest">Portable ZIP</a></div>
+      <div class="card"><div class="arch">Linux · 64-bit</div><h3>x64</h3>
+        <a class="btn primary" data-linux-asset="x64" href="https://github.com/oscarhrt/WinScrub/releases">tar.gz</a>
+        <a class="alt" href="https://github.com/oscarhrt/WinScrub/tree/main/linux">Linux docs</a></div>
+      <div class="card"><div class="arch">Linux · ARM</div><h3>ARM64</h3>
+        <a class="btn primary" data-linux-asset="arm64" href="https://github.com/oscarhrt/WinScrub/releases">tar.gz</a>
+        <a class="alt" href="https://github.com/oscarhrt/WinScrub/tree/main/linux">Linux docs</a></div>
     </div>
 
     <div class="ps">
       <h3>Or pull the latest installer from PowerShell:</h3>
       <button class="copy" id="copyBtn" type="button">Copy</button>
       <pre id="psCode">$arch = switch ($env:PROCESSOR_ARCHITECTURE) { 'ARM64' { 'arm64' } 'x86' { 'x86' } default { 'x64' } }
-$release = Invoke-RestMethod 'https://api.github.com/repos/oscarhrt/WinScrub/releases/latest'
+$release = Invoke-RestMethod 'https://api.github.com/repos/oscarhrt/WinScrub/releases?per_page=20' | Where-Object { $_.tag_name -match '^v\d' } | Select-Object -First 1
 $asset = $release.assets | Where-Object { $_.name -like "*-$arch-setup.exe" } | Select-Object -First 1
 Invoke-WebRequest $asset.browser_download_url -OutFile $asset.name
 Start-Process ".\$($asset.name)"</pre>
@@ -398,7 +405,7 @@ Start-Process ".\$($asset.name)"</pre>
     <details><summary>How do updates work?</summary>
       <p>WinScrub checks GitHub Releases for a newer version (GUI and <code>winscrub update</code>). Downloads on this page always point at the latest release automatically.</p></details>
     <details><summary>Is there a Linux version?</summary>
-      <p>Yes — a Linux version is in active development, with its first release expected today (2 January 2027). It reuses the same scan, review and clean workflow and risk-tier model, adapted to Linux cleanup targets such as package manager caches, journal logs, thumbnail caches and trash.</p></details>
+      <p>Yes — the Linux CLI is available as tar.gz builds for x64 and ARM64 in the Download section above. It reuses the same scan, review and clean workflow and risk-tier model, adapted to Linux cleanup targets such as package manager caches, journal logs, thumbnail caches and trash. Linux releases use their own <code>linux-v*</code> tags, separate from Windows releases.</p></details>
     <details><summary>Can I help?</summary>
       <p>Yes — bug reports, feature proposals and translations are welcome via GitHub Issues. Starring the repo and telling a friend genuinely help a young project get noticed.</p></details>
   </section>
@@ -436,9 +443,17 @@ Start-Process ".\$($asset.name)"</pre>
   });
 
   // Point download buttons at the real latest-release assets
-  fetch('https://api.github.com/repos/oscarhrt/WinScrub/releases/latest')
+  fetch('https://api.github.com/repos/oscarhrt/WinScrub/releases?per_page=20')
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(rel => {
+    .then(rels => {
+      const rel = rels.find(r => /^v\d/.test(r.tag_name)) || rels[0];
+      const linux = rels.find(r => /^linux-v/.test(r.tag_name));
+      if (linux) document.querySelectorAll('[data-linux-asset]').forEach(a => {
+        const asset = (linux.assets || []).find(x =>
+          x.name.toLowerCase().includes(a.dataset.linuxAsset) &&
+          x.name.toLowerCase().endsWith('.tar.gz'));
+        if (asset) a.href = asset.browser_download_url;
+      });
       const ver = rel.tag_name || '';
       document.getElementById('verBadge').textContent =
         'Latest release ' + ver + ' · Free & open source (MIT)';
