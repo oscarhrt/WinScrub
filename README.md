@@ -12,8 +12,9 @@ you choose.
 
 Website: https://winscrub.pages.dev
 
-WinScrub has two front ends that share a single cleanup engine: a WPF desktop application
-and a command-line tool.
+On Windows, WinScrub has two front ends that share a single cleanup engine: a WPF desktop
+application and a command-line tool. A Linux CLI is in active development with the same
+scan, review, and clean workflow.
 
 ## Screenshots
 
@@ -52,21 +53,23 @@ checksums.
   version, and help.
 - Update check against GitHub Releases.
 - Optional anonymous telemetry, off by default.
+- A Linux CLI is in active development, adapted to Linux cleanup targets.
 
 ## Platform support
 
-| Windows version | GUI | CLI |
+| Platform | GUI | CLI |
 | --- | --- | --- |
 | Windows 7 SP1 | Supported | Supported |
 | Windows 8.1 | Supported | Supported |
 | Windows 10 | Supported | Supported |
 | Windows 11 | Supported | Supported |
+| Linux | — | In active development |
 
-All four rows were verified in VMs (x64) with install → clean → uninstall.
+All four Windows rows were verified in VMs (x64) with install → clean → uninstall.
 
-Architectures: x64, x86, and ARM64.
+Windows architectures: x64, x86, and ARM64.
 
-WinScrub is built for two runtimes from one code base: .NET Framework 4.8 (which covers
+WinScrub for Windows is built for two runtimes from one code base: .NET Framework 4.8 (which covers
 Windows 7 SP1 and Windows 8.1) and .NET 10 for the newer systems. The installer bundles the
 .NET Framework 4.8 offline installer when it is missing; the .NET 10 builds are
 self-contained.
@@ -101,9 +104,12 @@ Start-Process ".\$($asset.name)"
 SHA256 checksums are published alongside each release in `SHA256SUMS-<arch>.txt`, and a
 CycloneDX SBOM is attached as `WinScrub-<version>-sbom.json`.
 
+A Linux CLI is in active development and has no downloadable release yet; see the
+[roadmap](docs/roadmap.md).
+
 ## Usage
 
-### GUI
+### Windows GUI
 
 1. Start WinScrub. The GUI always runs elevated and shows a UAC prompt at startup.
 2. Choose the drives to scan. Disk capacity and free space are shown for the selection.
@@ -119,7 +125,7 @@ CycloneDX SBOM is attached as `WinScrub-<version>-sbom.json`.
 A one-click mode switch runs a scan of the safe items and cleans them after a single
 confirmation.
 
-### CLI
+### Windows CLI
 
 ```text
 winscrub scan --drive C
@@ -133,6 +139,12 @@ winscrub update
 `clean` only runs after `--yes`; without `--yes` it prints what would be cleaned and
 exits. Every command supports `--help`. The command reference lives in
 [docs/architecture.md](docs/architecture.md).
+
+### Linux CLI (in active development)
+
+The Linux CLI follows the same scan → review → clean workflow and risk-tier model, with Linux
+cleanup targets (package manager caches, journal logs, thumbnail caches, trash, and
+similar). It has no downloadable release yet; see the [roadmap](docs/roadmap.md).
 
 ## Safety
 
