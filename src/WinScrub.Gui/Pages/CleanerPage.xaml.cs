@@ -30,7 +30,7 @@ public partial class CleanerPage : UserControl, ICleanerDialogs
         this.services = services;
         this.platformFactory = platformFactory;
         viewModel = new CleanerViewModel(services, platformFactory);
-        viewModel.PageTitle = UiStringsBridge.Get("Nav.Cleaner");
+        viewModel.PageTitle = UiStringsBridge.Get("Cleaner.Title");
         viewModel.Subtitle = UiStringsBridge.Get("Cleaner.Subtitle");
         viewModel.ItemsHeader = UiStringsBridge.Get("Cleaner.ItemsHeader");
         viewModel.DrivesHeader = UiStringsBridge.Get("Cleaner.DrivesHeader");
@@ -40,6 +40,7 @@ public partial class CleanerPage : UserControl, ICleanerDialogs
         viewModel.ScanText = UiStringsBridge.Get("Cleaner.ScanButton");
         viewModel.CleanText = UiStringsBridge.Get("Cleaner.CleanButtonUnscanned");
         viewModel.OneClickText = UiStringsBridge.Get("Cleaner.OneClickLabel");
+        viewModel.CancelText = UiStringsBridge.Get("Cleaner.CancelButton");
         flow = new CleaningFlow(services, platformFactory, this, viewModel);
         DataContext = viewModel;
         Loaded += OnLoaded;
@@ -67,7 +68,7 @@ public partial class CleanerPage : UserControl, ICleanerDialogs
     /// </summary>
     public void RefreshTexts()
     {
-        viewModel.PageTitle = UiStringsBridge.Get("Nav.Cleaner");
+        viewModel.PageTitle = UiStringsBridge.Get("Cleaner.Title");
         viewModel.Subtitle = UiStringsBridge.Get("Cleaner.Subtitle");
         viewModel.ItemsHeader = UiStringsBridge.Get("Cleaner.ItemsHeader");
         viewModel.DrivesHeader = UiStringsBridge.Get("Cleaner.DrivesHeader");
@@ -76,6 +77,7 @@ public partial class CleanerPage : UserControl, ICleanerDialogs
         viewModel.ClearText = UiStringsBridge.Get("Cleaner.ClearSelectionButton");
         viewModel.ScanText = UiStringsBridge.Get("Cleaner.ScanButton");
         viewModel.OneClickText = UiStringsBridge.Get("Cleaner.OneClickLabel");
+        viewModel.CancelText = UiStringsBridge.Get("Cleaner.CancelButton");
         viewModel.Reset();
     }
 
@@ -111,6 +113,11 @@ public partial class CleanerPage : UserControl, ICleanerDialogs
     private void OnOneClick(object sender, RoutedEventArgs e)
     {
         flow.Start(scanThenClean: true);
+    }
+
+    private void OnCancel(object sender, RoutedEventArgs e)
+    {
+        viewModel.CancelOperations();
     }
 
     /// <summary>
