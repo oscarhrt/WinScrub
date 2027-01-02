@@ -63,7 +63,16 @@ self-contained.
 ## Installation
 
 Download the installer or portable ZIP for your architecture from the
-[latest release](https://github.com/oscarhrt/WinScrub/releases/latest):
+[latest release](https://github.com/oscarhrt/WinScrub/releases/latest), or pull the latest
+installer from PowerShell and run it:
+
+```powershell
+$arch = switch ($env:PROCESSOR_ARCHITECTURE) { 'ARM64' { 'arm64' } 'x86' { 'x86' } default { 'x64' } }
+$release = Invoke-RestMethod 'https://api.github.com/repos/oscarhrt/WinScrub/releases/latest'
+$asset = $release.assets | Where-Object { $_.name -like "*-$arch-setup.exe" } | Select-Object -First 1
+Invoke-WebRequest $asset.browser_download_url -OutFile $asset.name
+Start-Process ".\$($asset.name)"
+```
 
 - Inno Setup installer per architecture (`WinScrub-<version>-<arch>-setup.exe`).
 - Portable ZIP per architecture (`WinScrub-<version>-<arch>-portable.zip`). Extract and run;
