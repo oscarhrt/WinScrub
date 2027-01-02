@@ -6,13 +6,6 @@
 [![Stars](https://img.shields.io/github/stars/oscarhrt/WinScrub?style=flat&color=yellow)](https://github.com/oscarhrt/WinScrub/stargazers)
 [![Sponsor](https://img.shields.io/badge/%E2%9D%A4-Sponsor-ff69b4.svg)](#support)
 
-| Windows | Linux |
-| :---: | :---: |
-| <a href="#platform-support"><img alt="Windows 7 SP1" src="https://img.shields.io/badge/Windows-7_SP1-0078D6?logo=windows&logoColor=white"></a> | <a href="linux/README.md"><img alt="Ubuntu 22.04" src="https://img.shields.io/badge/Ubuntu-22.04-E95420?logo=ubuntu&logoColor=white"></a> |
-| <a href="#platform-support"><img alt="Windows 8.1" src="https://img.shields.io/badge/Windows-8.1-0078D6?logo=windows&logoColor=white"></a> | <a href="linux/README.md"><img alt="Ubuntu 24.04" src="https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white"></a> |
-| <a href="#platform-support"><img alt="Windows 10" src="https://img.shields.io/badge/Windows-10-0078D6?logo=windows&logoColor=white"></a> | <a href="linux/README.md"><img alt="Debian 12" src="https://img.shields.io/badge/Debian-12-A81D33?logo=debian&logoColor=white"></a> |
-| <a href="#platform-support"><img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D6?logo=windows&logoColor=white"></a> | <a href="linux/README.md"><img alt="Fedora" src="https://img.shields.io/badge/Fedora-tested-51A2DA?logo=fedora&logoColor=white"></a> |
-|  | <a href="linux/README.md"><img alt="Arch Linux" src="https://img.shields.io/badge/Arch_Linux-tested-1793D1?logo=archlinux&logoColor=white"></a> |
 
 WinScrub is a disk cleanup utility for Windows and Linux, reclaiming space from caches,
 temporary files, logs, dumps, and other obsolete data. It scans the drives you select, shows every
@@ -25,6 +18,10 @@ Website: https://winscrub.pages.dev
 On Windows, WinScrub has two front ends that share a single cleanup engine: a WPF desktop
 application and a command-line tool. A Linux CLI is available with the same
 scan, review, and clean workflow.
+
+[![Windows 7 SP1](https://img.shields.io/badge/Windows-7_SP1-0078D6?logo=windows&logoColor=white)](#platform-support) [![Windows 8.1](https://img.shields.io/badge/Windows-8.1-0078D6?logo=windows&logoColor=white)](#platform-support) [![Windows 10](https://img.shields.io/badge/Windows-10-0078D6?logo=windows&logoColor=white)](#platform-support) [![Windows 11](https://img.shields.io/badge/Windows-11-0078D6?logo=windows&logoColor=white)](#platform-support)
+
+[![Ubuntu 22.04](https://img.shields.io/badge/Ubuntu-22.04-E95420?logo=ubuntu&logoColor=white)](linux/README.md) [![Ubuntu 24.04](https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white)](linux/README.md) [![Debian 12](https://img.shields.io/badge/Debian-12-A81D33?logo=debian&logoColor=white)](linux/README.md) [![Fedora](https://img.shields.io/badge/Fedora-tested-51A2DA?logo=fedora&logoColor=white)](linux/README.md) [![Arch Linux](https://img.shields.io/badge/Arch_Linux-tested-1793D1?logo=archlinux&logoColor=white)](linux/README.md)
 
 ## Screenshots
 
