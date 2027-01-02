@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WinScrub — Safe disk cleanup for Windows</title>
+<meta name="description" content="WinScrub scans your drives, shows exactly what can be reclaimed and how risky each category is, and removes only what you choose. Free and open source.">
+<style>
+  :root{
+    --bg:#0b1220; --bg2:#0e1830; --card:#121e36; --card2:#16253f;
+    --text:#e8eef8; --muted:#9db0cc; --line:#22345a;
+    --accent:#2dd4bf; --accent2:#38bdf8; --pink:#f472b6;
+    --safe:#34d399; --careful:#fbbf24; --risky:#f87171;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:radial-gradient(1100px 520px at 75% -10%,#173a5e 0%,transparent 60%),radial-gradient(800px 420px at 8% 0%,#0f3d3a 0%,transparent 55%),var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--text)}
+  .logo .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:#06231f;font-weight:800}
+  .navlinks{display:flex;gap:22px;font-size:15px}
+  .navlinks a{color:var(--muted)}
+  .navlinks a:hover{color:var(--text);text-decoration:none}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:54px 0 64px}
+  @media(max-width:840px){.hero{grid-template-columns:1fr}}
+  .badge{display:inline-block;padding:4px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px;margin-bottom:18px;background:rgba(255,255,255,.03)}
+  h1{font-size:clamp(34px,5.4vw,54px);line-height:1.12;letter-spacing:-.02em}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:18px;margin:18px 0 28px;max-width:34em}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:12px;font-weight:600;font-size:16px;border:1px solid transparent;cursor:pointer}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#052a33}
+  .btn.primary:hover{text-decoration:none;filter:brightness(1.07)}
+  .btn.ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+  .btn.ghost:hover{text-decoration:none;border-color:var(--accent2)}
+  .meta{color:var(--muted);font-size:13.5px;margin-top:14px}
+  /* app mock */
+  .mock{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden}
+  .mock .bar{display:flex;align-items:center;gap:8px;padding:11px 16px;background:var(--card2);border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+  .dot{width:11px;height:11px;border-radius:50%}
+  .mock .body{padding:18px}
+  .drive{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+  .drive b{font-size:15px}
+  .drive span{color:var(--muted);font-size:13px}
+  .meter{height:10px;border-radius:6px;background:#0a1526;overflow:hidden;margin-bottom:18px}
+  .meter i{display:block;height:100%;width:78%;background:linear-gradient(90deg,var(--accent2),var(--careful))}
+  .row{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:rgba(255,255,255,.02)}
+  .row .cb{width:18px;height:18px;border-radius:5px;border:2px solid var(--accent);flex:none;position:relative}
+  .row.on .cb{background:var(--accent)}
+  .row.on .cb::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#052a33;font-size:13px;font-weight:800}
+  .row .name{flex:1;font-size:14.5px}
+  .row .name small{display:block;color:var(--muted);font-size:12.5px}
+  .pill{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.02em}
+  .pill.safe{background:rgba(52,211,153,.15);color:var(--safe)}
+  .pill.careful{background:rgba(251,191,36,.15);color:var(--careful)}
+  .pill.risky{background:rgba(248,113,113,.15);color:var(--risky)}
+  .row .size{font-variant-numeric:tabular-nums;font-weight:600;font-size:14.5px;min-width:74px;text-align:right}
+  .mock .foot{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-top:1px solid var(--line);background:var(--card2)}
+  .mock .foot .total{font-size:14px;color:var(--muted)}
+  .mock .foot .total b{color:var(--text);font-size:17px}
+  .clean{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#052a33;font-weight:700;border:0;border-radius:10px;padding:10px 20px;font-size:15px;cursor:pointer}
+  section{padding:52px 0}
+  h2{font-size:30px;letter-spacing:-.01em;margin-bottom:10px}
+  .lead{color:var(--muted);max-width:44em;margin-bottom:30px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:840px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .card .ico{width:42px;height:42px;border-radius:11px;background:rgba(45,212,191,.13);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--accent)}
+  .card h3{font-size:17px;margin-bottom:7px}
+  .card p{color:var(--muted);font-size:14.5px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+  @media(max-width:840px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .step::before{counter-increment:step;content:counter(step);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#052a33;font-weight:800;margin-bottom:14px}
+  .step h3{font-size:16.5px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:14.5px}
+  .dl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:840px){.dl{grid-template-columns:1fr}}
+  .dl .card{text-align:left}
+  .dl .arch{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .dl h3{font-size:20px;margin:4px 0 12px}
+  .dl .btn{width:100%;justify-content:center;margin-bottom:9px}
+  .dl .alt{display:block;text-align:center;font-size:14px}
+  .ps{background:#081020;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-top:26px;position:relative}
+  .ps h3{font-size:15px;margin-bottom:10px;color:var(--muted);font-weight:600}
+  .ps pre{overflow-x:auto;font-family:Consolas,"Cascadia Code",monospace;font-size:13.5px;line-height:1.65;color:#c9e7ff}
+  .copy{position:absolute;top:16px;right:16px;background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 13px;font-size:13px;cursor:pointer}
+  .copy:hover{border-color:var(--accent)}
+  .note{border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.07);border-radius:var(--radius);padding:18px 22px;color:#f3e2b3;font-size:14.5px;margin-top:26px}
+  .support{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:44px 28px}
+  .support h2{margin-bottom:8px}
+  .support p{color:var(--muted);max-width:38em;margin:0 auto 24px}
+  .btn.afdian{background:linear-gradient(135deg,#946ce6,#b388ff);color:#fff}
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  footer .links{display:flex;gap:20px;flex-wrap:wrap}
+  footer a{color:var(--muted)}
+
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:6px 0 8px}
+  @media(max-width:840px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;text-align:center}
+  .stat b{display:block;font-size:26px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{color:var(--muted);font-size:13px}
+  .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:840px){.cats{grid-template-columns:1fr}}
+  .cat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .cat h3{font-size:16.5px;margin-bottom:4px}
+  .cat .sub2{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:840px){.two{grid-template-columns:1fr}}
+  .checks{list-style:none}
+  .checks li{padding:9px 0 9px 30px;position:relative;color:var(--muted);font-size:15px;border-bottom:1px solid rgba(34,52,90,.5)}
+  .checks li:last-child{border-bottom:0}
+  .checks li::before{content:"✓";position:absolute;left:2px;color:var(--accent);font-weight:800}
+  .checks li b{color:var(--text)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  th,td{text-align:left;padding:13px 18px;font-size:15px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  tr:last-child td{border-bottom:0}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-bottom:12px}
+  .faq summary{cursor:pointer;font-weight:600;font-size:16px}
+  .faq p{color:var(--muted);font-size:15px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#"><span class="mark">W</span>WinScrub</a>
+    <div class="navlinks">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#categories">What it cleans</a>
+      <a href="#faq">FAQ</a>
+      <a href="#download">Download</a>
+      <a href="https://github.com/oscarhrt/WinScrub">GitHub</a>
+      <a href="#support">Support</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="badge" id="verBadge">Free &amp; open source · MIT</span>
+      <h1>Reclaim your disk.<br><span class="grad">Keep what matters.</span></h1>
+      <p class="sub">WinScrub scans your drives, shows exactly what can be reclaimed and how risky each category is — then removes only what you choose. No scareware, no “1,248 problems found”, no upsells.</p>
+      <div class="cta">
+        <a class="btn primary" id="heroDl" href="https://github.com/oscarhrt/WinScrub/releases/latest">Download for Windows</a>
+        <a class="btn ghost" href="https://github.com/oscarhrt/WinScrub">View on GitHub</a>
+      </div>
+      <p class="meta">Windows 7 SP1 / 8.1 / 10 / 11 · x64, x86 &amp; ARM64 · GUI + CLI · 11 languages</p>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#34d399"></span>&nbsp;WinScrub — Scan results</div>
+      <div class="body">
+        <div class="drive"><b>Local Disk (C:)</b><span>37.2 GB free of 237 GB</span></div>
+        <div class="meter"><i></i></div>
+        <div class="row on"><span class="cb"></span><div class="name">Temporary files<small>Windows Temp, app caches</small></div><span class="pill safe">SAFE</span><span class="size">4.21 GB</span></div>
+        <div class="row on"><span class="cb"></span><div class="name">Windows Update cache<small>Downloaded update packages</small></div><span class="pill safe">SAFE</span><span class="size">2.87 GB</span></div>
+        <div class="row on"><span class="cb"></span><div class="name">Browser caches<small>Chrome, Edge, Firefox</small></div><span class="pill careful">CAUTION</span><span class="size">1.54 GB</span></div>
+        <div class="row"><span class="cb"></span><div class="name">Recycle Bin<small>Check before emptying</small></div><span class="pill careful">CAUTION</span><span class="size">906 MB</span></div>
+        <div class="row"><span class="cb"></span><div class="name">Old Windows installation<small>Windows.old — rollback goes away</small></div><span class="pill risky">ADVANCED</span><span class="size">12.6 GB</span></div>
+      </div>
+      <div class="foot"><span class="total">Selected: <b>8.62 GB</b> to reclaim</span><button class="clean" type="button">Clean now</button></div>
+    </div>
+  </header>
+
+
+  <div class="stats">
+    <div class="stat"><b>45</b><span>cleanup categories</span></div>
+    <div class="stat"><b>11</b><span>UI languages</span></div>
+    <div class="stat"><b>4</b><span>Windows versions</span></div>
+    <div class="stat"><b>3</b><span>architectures</span></div>
+    <div class="stat"><b>$0</b><span>free, MIT licensed</span></div>
+  </div>
+
+  <section id="features">
+    <h2>Cleanup you can actually trust</h2>
+    <p class="lead">Most “PC cleaners” invent problems to sell you the cure. WinScrub shows its work: every category lists what it is, how much space it holds, and what happens if you delete it.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Three risk tiers</h3>
+        <p>Safe, Careful and Risky. Nothing is deleted until you review the list and tick the boxes yourself. One-click mode only touches the Safe tier.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div>
+        <h3>Restore point first</h3>
+        <p>WinScrub tries to create a system restore point before cleaning, and keeps a detailed log and history of everything it removed.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/></svg></div>
+        <h3>GUI and CLI</h3>
+        <p>A friendly WPF app for everyday use and a full command-line tool for scripts and automation — both share the same cleanup engine.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></div>
+        <h3>11 languages</h3>
+        <p>English, German, French, Spanish, Italian, Portuguese, Russian, Japanese, Korean, Simplified and Traditional Chinese.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Private by default</h3>
+        <p>Settings, history and logs stay on your PC. Optional anonymous telemetry is off unless you turn it on. No account, no ads.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></div>
+        <h3>Old Windows welcome</h3>
+        <p>Runs on Windows 7 SP1 through 11, on x64, x86 and ARM64. Installer and portable ZIP for every architecture.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="lead">Three steps, and you are in control at every one of them.</p>
+    <div class="steps">
+      <div class="step"><h3>Scan</h3><p>Pick a drive. WinScrub measures every cleanup category — temp files, update caches, browser data, old installations and more.</p></div>
+      <div class="step"><h3>Review</h3><p>See the size and risk level of each category, expand the details, and tick only what you are comfortable removing.</p></div>
+      <div class="step"><h3>Clean</h3><p>WinScrub creates a restore point, removes your selection, and shows a full report of what was freed.</p></div>
+    </div>
+  </section>
+
+
+  <section id="categories">
+    <h2>What it cleans</h2>
+    <p class="lead">45 categories, each labelled with a risk tier. Only <strong>Safe</strong> items are ticked by default; <strong>Caution</strong> and <strong>Advanced</strong> items need your explicit selection and a second confirmation that spells out the impact.</p>
+    <div class="cats">
+      <div class="cat">
+        <span class="pill safe">SAFE</span>
+        <h3 style="margin-top:10px">Rebuilt automatically</h3>
+        <p class="sub2">Caches and temp data Windows or your apps recreate on demand.</p>
+        <div class="chips">
+          <span class="chip">Temporary files</span><span class="chip">Browser caches</span>
+          <span class="chip">Thumbnail cache</span><span class="chip">GPU shader caches</span>
+          <span class="chip">Crash dumps</span><span class="chip">Error reports</span>
+          <span class="chip">Recycle Bin</span><span class="chip">Prefetch</span>
+          <span class="chip">Delivery Optimization</span><span class="chip">Office / WPS cache</span>
+          <span class="chip">NuGet, pip &amp; npm caches</span><span class="chip">Microsoft Store cache</span>
+        </div>
+      </div>
+      <div class="cat">
+        <span class="pill careful">CAUTION</span>
+        <h3 style="margin-top:10px">Worth a second look</h3>
+        <p class="sub2">Useful space, but cleaning has a visible side effect.</p>
+        <div class="chips">
+          <span class="chip">Windows Update cache</span><span class="chip">Cookies (signs you out)</span>
+          <span class="chip">Windows logs</span><span class="chip">Outdated WinSxS files</span>
+          <span class="chip">System dump (MEMORY.DMP)</span><span class="chip">Steam cache</span>
+          <span class="chip">Maven / Gradle caches</span><span class="chip">Driver installer caches</span>
+          <span class="chip">Font cache</span><span class="chip">OneDrive logs</span>
+        </div>
+      </div>
+      <div class="cat">
+        <span class="pill risky">ADVANCED</span>
+        <h3 style="margin-top:10px">Big wins, real trade-offs</h3>
+        <p class="sub2">Never touched without explicit confirmation of the consequences.</p>
+        <div class="chips">
+          <span class="chip">Previous Windows installation (Windows.old)</span>
+          <span class="chip">Hibernation file (hiberfil.sys)</span>
+          <span class="chip">WSL / Docker caches</span>
+        </div>
+        <p class="sub2" style="margin-top:14px">Removing Windows.old deletes your rollback path; disabling hibernation also turns off Fast Startup. WinScrub tells you this before it acts — and never deletes WSL distro disks or Docker volumes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="safety">
+    <h2>Safety, in detail</h2>
+    <p class="lead">Deleting files is irreversible, so WinScrub is built to be boring about it.</p>
+    <div class="two">
+      <ul class="checks">
+        <li><b>Restore point first.</b> Attempted before every cleanup; if it fails, you decide whether to continue.</li>
+        <li><b>Nothing runs by surprise.</b> Only the drives you select are scanned, and only the categories you tick are cleaned.</li>
+        <li><b>Locked files are skipped</b> and reported — never forced, never scheduled for deletion on reboot.</li>
+        <li><b>One failure never aborts the run.</b> You get succeeded / skipped / failed counts with reasons.</li>
+      </ul>
+      <ul class="checks">
+        <li><b>Path checks on every delete.</b> Deletions stay inside each category's allowed root and never follow reparse points outside it.</li>
+        <li><b>Full history.</b> Every run is logged, and the History page shows the full path of every file handled — exportable.</li>
+        <li><b>Custom folders</b> you maintain yourself in settings, cleaned on your terms.</li>
+        <li><b>Honest about permanence.</b> Deletion is permanent; there is no undo and no quarantine folder. The UI says so.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cli">
+    <h2>Prefer the command line?</h2>
+    <p class="lead">The CLI shares the same cleanup engine as the GUI, with the same risk tiers. <code>clean</code> without <code>--yes</code> is a dry run: it prints what would be removed and exits.</p>
+    <div class="ps" style="margin-top:0">
+      <h3>winscrub — scan, review, clean, script it</h3>
+      <pre>winscrub scan --drive C
+winscrub list-items
+winscrub clean --items windows-temp --drive C --yes
+winscrub history --limit 20
+winscrub config list
+winscrub update</pre>
+    </div>
+  </section>
+
+  <section id="platforms">
+    <h2>Platform support</h2>
+    <p class="lead">One codebase, two runtimes: .NET Framework 4.8 covers Windows 7 SP1 and 8.1, .NET 10 covers the newer systems. All four versions were verified in VMs with install → clean → uninstall.</p>
+    <table>
+      <tr><th>Windows</th><th>GUI</th><th>CLI</th><th>Notes</th></tr>
+      <tr><td>Windows 7 SP1</td><td>Supported</td><td>Supported</td><td>Installer bundles the .NET Framework 4.8 offline installer if missing</td></tr>
+      <tr><td>Windows 8.1</td><td>Supported</td><td>Supported</td><td>.NET Framework 4.8 build</td></tr>
+      <tr><td>Windows 10</td><td>Supported</td><td>Supported</td><td>Self-contained .NET 10 build</td></tr>
+      <tr><td>Windows 11</td><td>Supported</td><td>Supported</td><td>Self-contained .NET 10 build</td></tr>
+    </table>
+    <p class="meta">Architectures: x64, x86 and ARM64 · Installed copies keep settings, history and logs in %APPDATA%\WinScrub\ · Portable ZIPs keep everything beside the executable</p>
+  </section>
+
+  <section id="download">
+    <h2>Download</h2>
+    <p class="lead" id="dlLead">Latest release, straight from GitHub. Pick your architecture — most PCs are x64.</p>
+    <div class="dl">
+      <div class="card"><div class="arch">Windows · 64-bit</div><h3>x64</h3>
+        <a class="btn primary" data-asset="x64-setup" href="https://github.com/oscarhrt/WinScrub/releases/latest">Installer (.exe)</a>
+        <a class="alt" data-asset="x64-portable" href="https://github.com/oscarhrt/WinScrub/releases/latest">Portable ZIP</a></div>
+      <div class="card"><div class="arch">Windows · ARM</div><h3>ARM64</h3>
+        <a class="btn primary" data-asset="arm64-setup" href="https://github.com/oscarhrt/WinScrub/releases/latest">Installer (.exe)</a>
+        <a class="alt" data-asset="arm64-portable" href="https://github.com/oscarhrt/WinScrub/releases/latest">Portable ZIP</a></div>
+      <div class="card"><div class="arch">Windows · 32-bit</div><h3>x86</h3>
+        <a class="btn primary" data-asset="x86-setup" href="https://github.com/oscarhrt/WinScrub/releases/latest">Installer (.exe)</a>
+        <a class="alt" data-asset="x86-portable" href="https://github.com/oscarhrt/WinScrub/releases/latest">Portable ZIP</a></div>
+    </div>
+
+    <div class="ps">
+      <h3>Or pull the latest installer from PowerShell:</h3>
+      <button class="copy" id="copyBtn" type="button">Copy</button>
+      <pre id="psCode">$arch = switch ($env:PROCESSOR_ARCHITECTURE) { 'ARM64' { 'arm64' } 'x86' { 'x86' } default { 'x64' } }
+$release = Invoke-RestMethod 'https://api.github.com/repos/oscarhrt/WinScrub/releases/latest'
+$asset = $release.assets | Where-Object { $_.name -like "*-$arch-setup.exe" } | Select-Object -First 1
+Invoke-WebRequest $asset.browser_download_url -OutFile $asset.name
+Start-Process ".\$($asset.name)"</pre>
+    </div>
+
+    <p class="meta" style="margin-top:18px">Every release also includes SHA256 checksum files (<code>SHA256SUMS-&lt;arch&gt;.txt</code>) and a CycloneDX SBOM. Full release notes: <a href="https://github.com/oscarhrt/WinScrub/releases">github.com/oscarhrt/WinScrub/releases</a></p>
+    <div class="note"><strong>Heads-up:</strong> current builds are not code-signed yet, so Windows SmartScreen may warn on first run. That is expected for a young open-source project. Verify your download against the SHA256 checksums published with each release, and only download WinScrub from this site or the official GitHub repository.</div>
+  </section>
+
+
+  <section id="faq" class="faq">
+    <h2>Frequently asked questions</h2>
+    <p class="lead">The short answers. The long ones live in the <a href="https://github.com/oscarhrt/WinScrub#readme">README</a> and <a href="https://github.com/oscarhrt/WinScrub/blob/main/docs/PRIVACY.md">privacy policy</a>.</p>
+    <details><summary>Is WinScrub really free?</summary>
+      <p>Yes. It is open source under the MIT License, with no paid tier, no ads and no account. Voluntary support via afdian helps development but never buys features or priority.</p></details>
+    <details><summary>Why does Windows SmartScreen warn me?</summary>
+      <p>Current builds are not code-signed yet, so SmartScreen warns on first run. Code signing is planned. Until then, download only from this site or the official GitHub repository and verify the SHA256 checksums published with each release. A CycloneDX SBOM is attached to every release too.</p></details>
+    <details><summary>Can I undo a cleanup?</summary>
+      <p>No — deletion is permanent and there is no quarantine folder. That is why only Safe items are selected by default, Caution and Advanced items ask twice, and a system restore point is attempted before every run.</p></details>
+    <details><summary>Why does it ask for administrator rights?</summary>
+      <p>Many cleanup locations (Windows Temp, update caches, WinSxS) are system folders. The GUI runs elevated and shows a UAC prompt at startup. User-profile categories only ever cover your own account.</p></details>
+    <details><summary>Installer or portable ZIP?</summary>
+      <p>Same software. The Inno Setup installer registers WinScrub properly and keeps data in %APPDATA%\WinScrub\. The portable ZIP runs from any folder and keeps settings, history and logs beside the executable — handy for a USB stick.</p></details>
+    <details><summary>What data leaves my PC?</summary>
+      <p>Settings, history and logs stay local. The update check contacts the GitHub Releases API. Optional anonymous telemetry is off by default and only sends anything if you enable it and configure an endpoint.</p></details>
+    <details><summary>How do updates work?</summary>
+      <p>WinScrub checks GitHub Releases for a newer version (GUI and <code>winscrub update</code>). Downloads on this page always point at the latest release automatically.</p></details>
+    <details><summary>Can I help?</summary>
+      <p>Yes — bug reports, feature proposals and translations are welcome via GitHub Issues. Starring the repo and telling a friend genuinely help a young project get noticed.</p></details>
+  </section>
+
+  <section id="support">
+    <div class="support">
+      <h2>Support WinScrub</h2>
+      <p>WinScrub is free for everyone, and stays that way. If it saved you some disk space — or some time — you can chip in to support development. No pressure: starring the repo and reporting bugs help just as much.</p>
+      <a class="btn afdian" href="https://ifdian.net/a/oscarhrt">♥ Support on afdian</a>
+      <p class="meta">One-time or monthly, in CNY · Support never buys features or priority</p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2027 OscarHRT · WinScrub is free software under the MIT License.</span>
+    <div class="links">
+      <a href="https://github.com/oscarhrt/WinScrub">GitHub</a>
+      <a href="https://github.com/oscarhrt/WinScrub/releases">Releases</a>
+      <a href="https://github.com/oscarhrt/WinScrub/blob/main/docs/PRIVACY.md">Privacy</a>
+      <a href="https://ifdian.net/a/oscarhrt">Support</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Copy button
+  document.getElementById('copyBtn').addEventListener('click', async function () {
+    try {
+      await navigator.clipboard.writeText(document.getElementById('psCode').innerText);
+      this.textContent = 'Copied';
+      setTimeout(() => this.textContent = 'Copy', 1600);
+    } catch (e) { this.textContent = 'Select & copy'; }
+  });
+
+  // Point download buttons at the real latest-release assets
+  fetch('https://api.github.com/repos/oscarhrt/WinScrub/releases/latest')
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(rel => {
+      const ver = rel.tag_name || '';
+      document.getElementById('verBadge').textContent =
+        'Latest release ' + ver + ' · Free & open source (MIT)';
+      document.getElementById('dlLead').textContent =
+        'Latest release ' + ver + ', straight from GitHub. Pick your architecture — most PCs are x64.';
+      document.querySelectorAll('[data-asset]').forEach(a => {
+        const key = a.dataset.asset; // e.g. x64-setup
+        const asset = (rel.assets || []).find(x =>
+          x.name.toLowerCase().includes('-' + key.split('-')[0] + '-') &&
+          x.name.toLowerCase().includes(key.split('-')[1]));
+        if (asset) a.href = asset.browser_download_url;
+      });
+      const ua = navigator.userAgent;
+      const arch = /ARM64|aarch64/i.test(ua) ? 'arm64' : 'x64';
+      const hero = document.querySelector('[data-asset="' + arch + '-setup"]');
+      if (hero) document.getElementById('heroDl').href = hero.href;
+    })
+    .catch(() => { /* buttons already link to the releases page */ });
+</script>
+</body>
+</html>
