@@ -156,6 +156,16 @@
   .gallery figure{margin:0}
   .gallery figcaption{color:var(--muted);font-size:14px;margin-top:10px}
   .gallery .shot{box-shadow:none}
+
+  html,body{overflow-x:hidden}
+  img{max-width:100%}
+  @media(max-width:840px){
+    .navlinks{gap:14px;font-size:14px;overflow-x:auto;white-space:nowrap;max-width:62vw;scrollbar-width:none}
+    .navlinks::-webkit-scrollbar{display:none}
+    .navlinks a{flex:0 0 auto}
+    table{display:block;overflow-x:auto}
+    pre{overflow-x:auto}
+  }
 </style>
 </head>
 <body>
