@@ -4,8 +4,18 @@
 [![Latest release](https://img.shields.io/github/v/release/oscarhrt/WinScrub?color=brightgreen)](https://github.com/oscarhrt/WinScrub/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/oscarhrt/WinScrub/total?color=blue)](https://github.com/oscarhrt/WinScrub/releases)
 [![Stars](https://img.shields.io/github/stars/oscarhrt/WinScrub?style=flat&color=yellow)](https://github.com/oscarhrt/WinScrub/stargazers)
-[![Platform: Windows and Linux](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue.svg)](#platform-support)
 [![Sponsor](https://img.shields.io/badge/%E2%9D%A4-Sponsor-ff69b4.svg)](#support)
+
+[![Windows 7 SP1](https://img.shields.io/badge/Windows-7_SP1-0078D6?logo=windows&logoColor=white)](#platform-support)
+[![Windows 8.1](https://img.shields.io/badge/Windows-8.1-0078D6?logo=windows&logoColor=white)](#platform-support)
+[![Windows 10](https://img.shields.io/badge/Windows-10-0078D6?logo=windows&logoColor=white)](#platform-support)
+[![Windows 11](https://img.shields.io/badge/Windows-11-0078D6?logo=windows&logoColor=white)](#platform-support)
+
+[![Ubuntu 22.04](https://img.shields.io/badge/Ubuntu-22.04-E95420?logo=ubuntu&logoColor=white)](linux/README.md)
+[![Ubuntu 24.04](https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white)](linux/README.md)
+[![Debian 12](https://img.shields.io/badge/Debian-12-A81D33?logo=debian&logoColor=white)](linux/README.md)
+[![Fedora](https://img.shields.io/badge/Fedora-tested-51A2DA?logo=fedora&logoColor=white)](linux/README.md)
+[![Arch Linux](https://img.shields.io/badge/Arch_Linux-tested-1793D1?logo=archlinux&logoColor=white)](linux/README.md)
 
 WinScrub is a disk cleanup utility for Windows and Linux, reclaiming space from caches,
 temporary files, logs, dumps, and other obsolete data. It scans the drives you select, shows every
@@ -69,14 +79,9 @@ checksums.
 | Linux | — | Supported (CLI) |
 
 All four Windows rows were verified in VMs (x64) with install → clean → uninstall.
+Linux builds are glibc-based (x64 and ARM64; musl/Alpine is not a release target) and are
+smoke-tested in CI on the distributions shown in the badges at the top of this README.
 
-**Linux distributions tested in CI** (glibc builds for x64 and ARM64; musl/Alpine is not a release target):
-
-[![Ubuntu 22.04](https://img.shields.io/badge/Ubuntu-22.04-E95420?logo=ubuntu&logoColor=white)](linux/README.md)
-[![Ubuntu 24.04](https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white)](linux/README.md)
-[![Debian 12](https://img.shields.io/badge/Debian-12-A81D33?logo=debian&logoColor=white)](linux/README.md)
-[![Fedora](https://img.shields.io/badge/Fedora-tested-51A2DA?logo=fedora&logoColor=white)](linux/README.md)
-[![Arch Linux](https://img.shields.io/badge/Arch_Linux-tested-1793D1?logo=archlinux&logoColor=white)](linux/README.md)
 
 Windows architectures: x64, x86, and ARM64.
 
