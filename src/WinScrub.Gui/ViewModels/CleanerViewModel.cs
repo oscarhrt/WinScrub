@@ -38,6 +38,7 @@ public sealed class CleanerViewModel : ObservableObject
     private string scanText = "";
     private string cleanText = "";
     private string oneClickText = "";
+    private string cancelText = "";
     private IReadOnlyList<DriveRow> drives;
     private IReadOnlyList<CleanItemRow> items;
     private int progressGeneration;
@@ -82,6 +83,12 @@ public sealed class CleanerViewModel : ObservableObject
 
     public bool CanStart => !IsBusy;
 
+    /// <summary>
+    /// Cancellation token for the current clean operation. Returns <see cref="CancellationToken.None"/>
+    /// when no clean is in progress.
+    /// </summary>
+    public CancellationToken CleanCancellationToken => cleanCts?.Token ?? CancellationToken.None;
+
     public string StatusText
     {
         get => statusText;
@@ -116,6 +123,7 @@ public sealed class CleanerViewModel : ObservableObject
     public string ScanText { get => scanText; set => SetProperty(ref scanText, value); }
     public string CleanText { get => cleanText; set => SetProperty(ref cleanText, value); }
     public string OneClickText { get => oneClickText; set => SetProperty(ref oneClickText, value); }
+    public string CancelText { get => cancelText; set => SetProperty(ref cancelText, value); }
 
     public bool IsProgressVisible
     {
@@ -181,7 +189,7 @@ public sealed class CleanerViewModel : ObservableObject
             var drive = platform.GetDrive(letter);
             if (drive is not null && drive.TotalBytes > 0)
             {
-                rows.Add(new DriveRow(new DriveScanInfo(drive.Letter, drive.TotalBytes, drive.FreeBytes, true)));
+                rows.Add(new DriveRow(new DriveScanInfo(drive.Letter, drive.TotalBytes, drive.FreeBytes, true, drive.VolumeLabel)));
             }
         }
 
@@ -307,6 +315,7 @@ public sealed class CleanerViewModel : ObservableObject
             var percent = p.ItemCount > 0 ? completed * 100.0 / p.ItemCount : 0;
             var text = UiStringsBridge.Format("Cleaner.Status.Scanning", p.ItemIndex, p.ItemCount, TitleOf(p.ItemId));
             ReportProgress(generation, text, percent);
+            StatusText = text;
         });
 
         var request = new ScanRequest(capturedDrives, capturedItems, services.Settings.CustomCleanupFolders);
@@ -399,6 +408,7 @@ public sealed class CleanerViewModel : ObservableObject
             var percent = p.ItemCount > 0 ? completed * 100.0 / p.ItemCount : 0;
             var text = UiStringsBridge.Format("Cleaner.Status.Cleaning", p.ItemIndex, p.ItemCount, TitleOf(p.ItemId));
             ReportProgress(generation, text, percent);
+            StatusText = text;
         });
 
         var request = new CleanRequest(capturedDrives, capturedItems, services.Settings.CustomCleanupFolders);
@@ -531,9 +541,12 @@ public sealed class CleanerViewModel : ObservableObject
         foreach (var drive in Drives)
         {
             drive.OnPropertyChanged(nameof(DriveRow.CapacityText));
+            drive.OnPropertyChanged(nameof(DriveRow.DisplayText));
+            drive.OnPropertyChanged(nameof(DriveRow.DriveName));
         }
 
         StatusText = UiStringsOf("Cleaner.Status.Idle");
+        CancelText = UiStringsOf("Cleaner.CancelButton");
         UpdateSelectedTotal();
     }
 }
