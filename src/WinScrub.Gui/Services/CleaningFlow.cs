@@ -138,7 +138,7 @@ public sealed class CleaningFlow
             return;
         }
 
-        RunClean(platform, new PendingClean(viewModel.IsOneClick, drives, viewModel.SelectedItemIds()));
+        RunClean(platform, new PendingClean(viewModel.IsOneClick, drives, viewModel.SelectedItemIds()), viewModel.CleanCancellationToken);
     }
 
     private void ScanThenClean(IPlatform platform)
@@ -196,10 +196,10 @@ public sealed class CleaningFlow
             return;
         }
 
-        RunClean(platform, new PendingClean(viewModel.IsOneClick, drives, viewModel.SelectedItemIds()));
+        RunClean(platform, new PendingClean(viewModel.IsOneClick, drives, viewModel.SelectedItemIds()), viewModel.CleanCancellationToken);
     }
 
-    private async void RunClean(IPlatform platform, PendingClean pending)
+    private async void RunClean(IPlatform platform, PendingClean pending, CancellationToken cancellationToken)
     {
         var generation = viewModel.BeginProgress(
             UiStringsBridge.Get("Cleaner.Status.RestorePoint"), indeterminate: true);
@@ -208,7 +208,7 @@ public sealed class CleaningFlow
         {
             // Off the UI thread: the progress panel must stay responsive/animated while
             // the restore point is being created.
-            var restorePoint = await Task.Run(() => TryCreateRestorePoint());
+            var restorePoint = await Task.Run(() => TryCreateRestorePoint(), cancellationToken);
             if (restorePoint.Attempted && !restorePoint.Succeeded)
             {
                 if (!dialogs.ConfirmContinueWithoutRestorePoint(restorePoint.Message))
@@ -241,7 +241,7 @@ public sealed class CleaningFlow
             // Do NOT use ConfigureAwait(false) here: the continuation appends to history
             // and opens the summary window, which must run on the WPF dispatcher thread.
             // CleanAsync already offloads the actual deletion work to a worker thread.
-            var result = await cleaner.CleanAsync(request, progress, CancellationToken.None);
+            var result = await cleaner.CleanAsync(request, progress, cancellationToken);
             viewModel.EndProgress(generation);
             viewModel.ApplyClean(result);
             var runId = Guid.NewGuid().ToString("N");
@@ -253,6 +253,11 @@ public sealed class CleaningFlow
             }
 
             dialogs.ShowSummary(result, viewModel.Items, pending.IsOneClick, pending.Drives);
+        }
+        catch (OperationCanceledException)
+        {
+            viewModel.EndProgress(generation);
+            viewModel.StatusText = UiStringsBridge.Get("Cleaner.Status.CleanCancelled");
         }
         catch (Exception ex)
         {
