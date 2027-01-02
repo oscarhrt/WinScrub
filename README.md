@@ -1,7 +1,7 @@
 # WinScrub
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Release](https://img.shields.io/badge/release-v0.1.1-brightgreen.svg)](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.1)
+[![Release](https://img.shields.io/badge/release-v0.1.2-brightgreen.svg)](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.2)
 [![Platform: Windows](https://img.shields.io/badge/platform-Windows%207%20%7C%208.1%20%7C%2010%20%7C%2011-blue.svg)](#platform-support)
 [![Sponsor](https://img.shields.io/badge/%E2%9D%A4-Sponsor-ff69b4.svg)](#support)
 
@@ -15,12 +15,12 @@ and a command-line tool.
 
 ## Status
 
-WinScrub [v0.1.1](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.1) was released on
-2027-01-01. See the [latest release](https://github.com/oscarhrt/WinScrub/releases/latest) for
+WinScrub [v0.1.2](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.2) was released on
+2027-01-02. See the [latest release](https://github.com/oscarhrt/WinScrub/releases/latest) for
 downloads and the [roadmap](docs/roadmap.md) for what comes next. Safe cleanup items ship as
 0.x releases and the full feature set as 1.0.
 
-The v0.1.1 builds are unsigned; code signing through the SignPath Foundation application is
+The v0.1.2 builds are unsigned; code signing through the SignPath Foundation application is
 pending.
 
 ## Features
