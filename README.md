@@ -20,8 +20,9 @@ WinScrub [v0.1.2](https://github.com/oscarhrt/WinScrub/releases/tag/v0.1.2) was 
 downloads and the [roadmap](docs/roadmap.md) for what comes next. Safe cleanup items ship as
 0.x releases and the full feature set as 1.0.
 
-The v0.1.2 builds are unsigned; code signing through the SignPath Foundation application is
-pending.
+The v0.1.2 builds are unsigned, so Windows SmartScreen may warn on first run. Code
+signing is planned; until it is in place, verify downloads against the published SHA256
+checksums.
 
 ## Features
 
@@ -161,19 +162,19 @@ dotnet test WinScrub.sln
 
 ## Code signing policy
 
-Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
-[SignPath Foundation](https://signpath.org).
+WinScrub releases are not code-signed yet. Until signing is in place, Windows
+SmartScreen may show a warning when you first run the installer or executables; verify
+downloads against the SHA256 checksums published with each release.
 
-The signed artifacts are the GUI executable (`WinScrub.exe`), the CLI executable
-(`cli.winscrub.exe`), and the per-architecture Inno Setup installers. Every release is built
-from this repository's source code in GitHub Actions on GitHub-hosted runners. Each
-signing request is approved by a team member before SignPath signs the artifact.
+The artifacts intended to be signed are the GUI executable (`WinScrub.exe`), the CLI
+executable (`cli.winscrub.exe`), and the per-architecture Inno Setup installers. Every
+release is built from this repository's source code in GitHub Actions on GitHub-hosted
+runners.
 
 - Committers and reviewers: [oscarhrt](https://github.com/oscarhrt)
 - Approvers: [oscarhrt](https://github.com/oscarhrt)
 
-The certificate is issued to SignPath Foundation, which is the publisher shown on the
-signed binaries. See [docs/PRIVACY.md](docs/PRIVACY.md) for the privacy policy.
+See [docs/PRIVACY.md](docs/PRIVACY.md) for the privacy policy.
 
 ## Privacy
 
