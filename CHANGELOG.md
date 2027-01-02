@@ -12,6 +12,13 @@ The format follows Keep a Changelog; version numbers follow Semantic Versioning.
   build settings, tests and CI. The Windows solution is not modified. See
   `linux/README.md` and `linux/CHANGELOG.md` for the command set, Linux cleanup items,
   safety model (no sudo, no restore point, permanent deletion) and release process.
+- Linux support review `docs/linux-support.txt`: supported distributions, architectures,
+  installation, cleanup differences, permissions and known limitations.
+
+### Changed
+
+- Replaced the drawn broom logo next to the WinScrub title (sidebar and About page)
+  with the broom-and-disc application icon.
 
 ## [0.1.2] - 2027-01-02
 
